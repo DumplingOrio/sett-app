@@ -455,7 +455,12 @@
      now unselectable (and startRoDrag clears any selection that slipped in). */
   #rosheet, #rosheet *{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
   .draghandle{touch-action:none; cursor:grab; color:var(--faint); font-size:20px; line-height:1;
-    padding:2px 8px 2px 0; margin-right:2px; align-self:center; user-select:none;}
+    padding:2px 8px 2px 0; margin-right:2px; align-self:center;
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}   /* iOS only reads the -webkit- form */
+  /* F100, second pass (FB-2026-12-30-2): a hold on an unselectable handle can still
+     select the NEAREST text (exercise name, set numbers), so while any reorder drag
+     is live nothing on the page is selectable. */
+  body.reordering, body.reordering *{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
   .draghandle:active{cursor:grabbing; color:var(--accent);}
   .excard.dragging{opacity:.92; box-shadow:0 14px 34px rgba(0,0,0,.55);}
   /* inline icons */
@@ -757,6 +762,10 @@
 'use strict';
 /* ============================== constants ============================== */
 const APP_VERSION='0.9.38';
+/* Test-build suffix: 'b3' while sw.js CACHE is sett-vX.Y.Z-b3, '' on a confirmed
+   release (REG 174 keeps the two equal). Shown in the footer and stamped on
+   feedback, so a report says exactly which build it came from. */
+const BUILD='b3', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1347,6 +1356,9 @@ const STRINGS={
     'fb.intro':'Notes stay on this phone until you send them.',
     'fb.to':'Send to','fb.toPh':'your@email.com','fb.send':'Send unsent notes by email ({0})',
     'fb.sendSub':'Opens your mail app with every unsent note. Nothing leaves your phone until you press send there. Add screenshots to the email if they help.',
+    'fb.data':'Your gym data','fb.dataSend':'Send gym data (CSV)','fb.dataNone':'No finished workouts to send yet',
+    'fb.dataSub':'Makes a file with every finished workout: sets, notes, gyms and bodyweight. Pick Mail, then send it to yourself.',
+    'fb.dataSaved':'File saved — attach it to an email',
     'fb.nothing':'No unsent notes','fb.needTo':'Add the email address to send to first',
     'fb.sentMarked':'Mail opened — notes marked as sent',
     'fb.unsentH':'Not sent yet','fb.sentH':'Sent','fb.sentOn':'sent {0}',
@@ -1605,6 +1617,9 @@ const STRINGS={
     'fb.intro':'Notatene blir på telefonen til du sender dem.',
     'fb.to':'Send til','fb.toPh':'din@epost.no','fb.send':'Send usendte notater på e-post ({0})',
     'fb.sendSub':'Åpner e-postappen med alle usendte notater. Ingenting forlater telefonen før du trykker send der. Legg ved skjermbilder i e-posten hvis det hjelper.',
+    'fb.data':'Treningsdataene dine','fb.dataSend':'Send treningsdata (CSV)','fb.dataNone':'Ingen fullførte økter å sende ennå',
+    'fb.dataSub':'Lager en fil med alle fullførte økter: sett, notater, treningssentre og kroppsvekt. Velg Mail, og send den til deg selv.',
+    'fb.dataSaved':'Filen er lagret – legg den ved en e-post',
     'fb.nothing':'Ingen usendte notater','fb.needTo':'Legg inn e-postadressen du vil sende til først',
     'fb.sentMarked':'E-post åpnet – notatene er merket som sendt',
     'fb.unsentH':'Ikke sendt ennå','fb.sentH':'Sendt','fb.sentOn':'sendt {0}',
@@ -3353,12 +3368,17 @@ function openReorder(){
   openModal(h,{rewire:wireRoList});
   wireRoList();
 }
+/* F100, second pass: cancelling touchstart is what actually stops the iOS
+   long-press (selection, loupe, callout). Pointer events still fire, and the
+   handles/rows have no tap action or native scroll to lose. */
+function noHoldSelect(el){el.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault();},{passive:false});}
+function clearSelection(){try{const sel=window.getSelection&&window.getSelection();if(sel&&sel.removeAllRanges)sel.removeAllRanges();}catch(_){}}
 function wireRoList(){
   // ⠿ handle: drag immediately. Row body: hold ~200ms to arm (scroll wins otherwise).
   document.querySelectorAll('#rolist [data-rodrag]').forEach(hd=>
     hd.addEventListener('pointerdown',e=>{e.stopPropagation();startRoDrag(e,hd.closest('[data-ro]'),hd);}));
-  document.querySelectorAll('#rolist [data-ro]').forEach(row=>
-    row.addEventListener('pointerdown',e=>armRoHold(e,row)));
+  document.querySelectorAll('#rolist [data-ro]').forEach(row=>{noHoldSelect(row);
+    row.addEventListener('pointerdown',e=>armRoHold(e,row));});
 }
 let roHold=null;
 function armRoHold(e,row){
@@ -3417,7 +3437,7 @@ function startRoDrag(e,row,captureEl){
   const from=+row.dataset.ro;
   const rowH=row.getBoundingClientRect().height;
   /* F100: drop any selection the arming hold managed to start */
-  try{const sel=window.getSelection&&window.getSelection();if(sel&&sel.removeAllRanges)sel.removeAllRanges();}catch(_){}
+  clearSelection();document.body.classList.add('reordering');
   const ov=$('overlay');
   roDrag={from,row,y0:e.clientY,y:e.clientY,target:from,rows,rowH,slot:from,
     ov,sc0:ov?ov.scrollTop:0,raf:0,
@@ -3453,14 +3473,19 @@ function roEdgeSpeed(y,top,bottom){
   if(y>bottom-ROEDGE)return Math.ceil(ROSPEED*Math.min(1,(y-(bottom-ROEDGE))/ROEDGE));
   return 0;
 }
+/* One frame of edge scrolling for a live drag d ({ov: its scroller, y, scMax}).
+   Shared by the reorder sheet and the workout cards. True = it scrolled. */
+function edgeScrollStep(d){
+  const ov=d.ov;if(!ov)return false;
+  const r=ov.getBoundingClientRect(),top=Math.max(0,r.top),bottom=Math.min(window.innerHeight||r.bottom,r.bottom);
+  const v=roEdgeSpeed(d.y,top,bottom);if(!v)return false;
+  const before=ov.scrollTop;ov.scrollTop=Math.max(0,Math.min(d.scMax,before+v));
+  return ov.scrollTop!==before;   // false = hit the end of the list, stop asking
+}
 function roAutoScroll(){
   if(!roDrag)return;
   roDrag.raf=0;
-  const ov=roDrag.ov;if(!ov)return;
-  const r=ov.getBoundingClientRect(),top=Math.max(0,r.top),bottom=Math.min(window.innerHeight||r.bottom,r.bottom);
-  const v=roEdgeSpeed(roDrag.y,top,bottom);if(!v)return;
-  const before=ov.scrollTop;ov.scrollTop=Math.max(0,Math.min(roDrag.scMax,before+v));
-  if(ov.scrollTop===before)return;   // hit the end of the list — stop asking
+  if(!edgeScrollStep(roDrag))return;
   roApply();
   roDrag.raf=requestAnimationFrame(roAutoScroll);
 }
@@ -3496,6 +3521,7 @@ function roApply(){
 }
 function roDragEnd(){
   if(!roDrag)return;
+  document.body.classList.remove('reordering');
   if(roDrag.raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(roDrag.raf);
   document.removeEventListener('pointermove',roDragMove);
   document.removeEventListener('touchmove',roTouchBlock);
@@ -3741,7 +3767,12 @@ function startDrag(e,handle){
   if(!store.active)return;
   const card=handle.closest('.excard');if(!card)return;
   const cards=dragCards();
-  drag={pid:e.pointerId,card,from:+card.dataset.ei,startY:e.clientY,
+  /* F101, second pass (FB-2026-12-30-1): R30 gave auto-scroll to the reorder SHEET
+     only; this ⠿ drag on the cards had none. Same edge scroll here, on #main. */
+  const ov=$('main');
+  clearSelection();document.body.classList.add('reordering');
+  drag={pid:e.pointerId,card,from:+card.dataset.ei,startY:e.clientY,y:e.clientY,
+    ov,sc0:ov.scrollTop,scMax:Math.max(0,ov.scrollHeight-ov.clientHeight),raf:0,
     centers:cards.map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2;}),target:+card.dataset.ei};
   try{handle.setPointerCapture(e.pointerId);}catch(_){}
   card.classList.add('dragging');
@@ -3752,10 +3783,25 @@ function startDrag(e,handle){
 }
 function onDragMove(e){
   if(!drag)return;e.preventDefault();
+  drag.y=e.clientY;
+  cardApply();
+  if(!drag.raf)drag.raf=requestAnimationFrame(cardAutoScroll);
+}
+function cardAutoScroll(){
+  if(!drag)return;
+  drag.raf=0;
+  if(!edgeScrollStep(drag))return;
+  cardApply();
+  drag.raf=requestAnimationFrame(cardAutoScroll);
+}
+/* Like roApply: positions are in start-of-drag coordinates, so what #main has
+   scrolled since is added to the finger. */
+function cardApply(){
+  const y=drag.y+drag.ov.scrollTop-drag.sc0;
   drag.card.style.transition='none';
-  drag.card.style.transform='translateY('+(e.clientY-drag.startY)+'px)';
+  drag.card.style.transform='translateY('+(y-drag.startY)+'px)';
   drag.card.style.position='relative';drag.card.style.zIndex='20';
-  let ti=0;for(const c of drag.centers)if(e.clientY>c)ti++;
+  let ti=0;for(const c of drag.centers)if(y>c)ti++;
   ti=Math.max(0,Math.min(drag.centers.length,ti));drag.target=ti;
   const f=drag.from, slot=drag.card.offsetHeight+24; // card height + vertical margin
   dragCards().forEach((c,i)=>{
@@ -3769,6 +3815,8 @@ function onDragMove(e){
 }
 function onDragEnd(){
   if(!drag)return;
+  if(drag.raf)cancelAnimationFrame(drag.raf);
+  document.body.classList.remove('reordering');
   document.removeEventListener('pointermove',onDragMove);
   document.removeEventListener('pointerup',onDragEnd);
   document.removeEventListener('pointercancel',onDragEnd);
@@ -5450,7 +5498,7 @@ function fbUnsent(){return fbNotes().filter(n=>!n.sent);}
 function addFeedback(kind,text,where){
   text=String(text||'').trim();if(!text)return null;
   const n={id:'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:nowStr(),
-    kind:kind==='idea'?'idea':'bug',text:text.slice(0,4000),v:APP_VERSION,where:String(where||'')};
+    kind:kind==='idea'?'idea':'bug',text:text.slice(0,4000),v:BUILD_LABEL,where:String(where||'')};
   store.feedback=[...fbNotes(),n];save();
   return n;
 }
@@ -5465,8 +5513,8 @@ function fbMail(notes){
   const bugs=notes.filter(n=>n.kind==='bug').length,ideas=notes.length-bugs,parts=[];
   if(bugs)parts.push(bugs+(bugs===1?' bug':' bugs'));
   if(ideas)parts.push(ideas+(ideas===1?' idea':' ideas'));
-  const subject=FB_TAG+' '+parts.join(', ')+' — v'+APP_VERSION;
-  const L=['Sett v'+APP_VERSION+' · '+platformOS()+' · '+(isStandalone()?'installed app':'browser tab')+' · sent '+nowStr(),''];
+  const subject=FB_TAG+' '+parts.join(', ')+' — v'+BUILD_LABEL;
+  const L=['Sett v'+BUILD_LABEL+' · '+platformOS()+' · '+(isStandalone()?'installed app':'browser tab')+' · sent '+nowStr(),''];
   for(const n of notes){
     L.push('--- '+String(n.kind).toUpperCase()+' · '+n.t+' · v'+(n.v||'?')+(n.where?' · '+n.where:''));
     L.push(n.text,'');
@@ -5558,6 +5606,9 @@ function feedbackBody(){
       '<input id="fbto" type="email" autocomplete="email" inputmode="email" style="width:100%;margin:0 0 10px" maxlength="120" placeholder="'+T('fb.toPh')+'" value="'+esc(to)+'" onchange="setFeedbackTo(this.value)">'+
       '<button class="btn primary wide"'+(unsent.length?'':' disabled')+' onclick="sendFeedback()">'+T('fb.send',unsent.length)+'</button>'+
       '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>'+
+    '<div class="card">'+head(T('fb.data'))+
+      '<button class="btn wide" onclick="sendGymData()">'+T('fb.dataSend')+'</button>'+
+      '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>'+
     (sent.length?'<details class="card"><summary class="small muted" style="cursor:pointer">'+T('fb.sentH')+' ('+sent.length+')</summary>'+
       sent.slice().reverse().map(row).join('')+'</details>':'');
 }
@@ -5688,7 +5739,7 @@ function renderSettings(){
   // F60c: the hidden Diagnostics card, shown only while dev mode is on.
   if(store.settings&&store.settings.devMode)h+=renderDiagCard();
   // F49/F60c: the version footer — seven taps unlock developer mode. Unchanged.
-  h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+APP_VERSION+'</p>';
+  h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+BUILD_LABEL+'</p>';
   return h;
 }
 /* F60c: the diagnostics panel body. Recent errors (danger colour, wrapping),
@@ -5965,18 +6016,39 @@ function restoreBackupText(t){
     return true;
   }catch(e){return false;}
 }
-function exportCsv(){
-  diagCount('csvExported');
+/* full = the owner's "send gym data" file: the RepCount columns plus gym and set
+   type. The plain export stays RepCount-shaped. */
+function csvText(full){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  let rows=['Workout Start;Workout End;Exercise;Weight;Reps;Notes;Kcal;Distance;Duration;Category;Name;Bodyweight'];
+  let rows=['Workout Start;Workout End;Exercise;Weight;Reps;Notes;Kcal;Distance;Duration;Category;Name;Bodyweight'+(full?';Gym;Set type':'')];
   for(const w of [...store.workouts].sort((a,b)=>a.start<b.start?1:-1))
     for(const e of w.entries)for(const s of e.sets)
       rows.push([w.start,w.end,q(e.name),s.w??'',s.r??'',q(s.note||e.note||''),'',s.dist??'',s.dur??'',
-        (store.ex[e.name]||{}).cat||'Other',q(w.routine||''),w.bw??''].join(';'));
-  const blob=new Blob(['﻿'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
+        (store.ex[e.name]||{}).cat||'Other',q(w.routine||''),w.bw??'',
+        ...(full?[q(w.gym?gymName(w.gym):''),s.warmup?'warmup':s.drop?'drop':'']:[])].join(';'));
+  return '﻿'+rows.join('\n');
+}
+function saveCsv(text,name){
+  const blob=new Blob([text],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download='sett-export-'+nowStr().slice(0,10)+'.csv';a.click();
+  a.download=name;a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+function exportCsv(){
+  diagCount('csvExported');
+  saveCsv(csvText(false),'sett-export-'+nowStr().slice(0,10)+'.csv');
+}
+/* F102 (R31): send the training log to yourself so a session can read it. A mailto
+   link can't carry an attachment, so this uses the share sheet. Only the file is
+   shared: the fixed name is what the resume ritual searches the mailbox for. */
+function sendGymData(){
+  if(!store.workouts.length){toast(T('fb.dataNone'));return;}
+  const text=csvText(true),name='sett-data-'+nowStr().slice(0,10)+'.csv';
+  const save=()=>{saveCsv(text,name);toast(T('fb.dataSaved'));};
+  let data=null;
+  try{data={files:[new File([text],name,{type:'text/csv'})]};}catch(e){}
+  if(!data||!navigator.share||!navigator.canShare||!navigator.canShare(data)){save();return;}
+  navigator.share(data).catch(e=>{if(!e||e.name!=='AbortError')save();});   // AbortError = he closed the sheet
 }
 function wipeAll(){
   confirmDialog({title:T('set.wipeQ'),
@@ -6648,7 +6720,7 @@ function wireInputs(){
     const f=el.dataset.rf;
     s[f]=el.value===''?null:(f==='tw'?numv(el.value):parseInt(el.value,10));
   }));
-  document.querySelectorAll('#main .draghandle').forEach(h=>h.addEventListener('pointerdown',e=>startDrag(e,h)));
+  document.querySelectorAll('#main .draghandle').forEach(h=>{noHoldSelect(h);h.addEventListener('pointerdown',e=>startDrag(e,h));});
   document.querySelectorAll('#main [data-ex]').forEach(el=>el.onclick=()=>openExercise(el.dataset.ex));
   const csv=$('csvfile');if(csv)csv.onchange=()=>{
     const f=csv.files[0];if(!f)return;
