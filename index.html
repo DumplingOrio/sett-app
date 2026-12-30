@@ -210,6 +210,10 @@
   /* F108: what happened to a report */
   .fbst{font-size:12px; font-weight:700; color:var(--muted); margin-top:3px;} .fbst.done{color:var(--accent);} .fbst.testing,.fbst.planned{color:var(--text);}
   .fbans{background:var(--card2); border-radius:12px; padding:11px 14px; margin:0 0 14px; font-size:14px; line-height:1.45;} .fbans b{display:block; margin-bottom:2px;} .fbans.done b{color:var(--accent);}
+  /* F109: writing a report */
+  .fbpriv{margin-top:6px;font-size:13px;color:var(--muted)}.fbpriv summary{cursor:pointer;padding:10px 0;font-weight:600}.fbpriv p{margin:0 0 10px;line-height:1.45}.fbpriv b{display:block;color:var(--text)}
+.fbdet{display:flex; align-items:center; gap:12px; margin:0 0 10px;} .fbdet div{flex:1; min-width:0;} .fbdet b{display:block; font-size:15px; font-weight:600;} .fbdet small{color:var(--muted); font-size:13px;}
+  .fbok{display:flex; align-items:center; gap:12px; margin:0 0 14px;} .fbok .ico{width:24px; height:24px; color:var(--accent); flex:none;} .fbok b{display:block; font-size:15px;} .fbok small{color:var(--muted); font-size:13px;}
   /* F107: update notes, grouped by kind */
   .clh{font-size:14px; font-weight:700; margin:14px 0 4px;} .clh.new{color:var(--accent);} .clh.fixed{color:var(--muted);}
   .cll{margin:0; padding-left:18px; font-size:14px; line-height:1.45; color:var(--text);} .cll li{margin:6px 0;} .cll li::marker{color:var(--faint);}
@@ -794,7 +798,7 @@ const APP_VERSION='0.9.38';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b4', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b5', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1426,6 +1430,13 @@ const STRINGS={
     'set.imgsAll':'Offline: pictures for all {0} of your exercises are saved on this phone.',
     'set.imgsSome':'Offline: pictures for {0} of {1} exercises saved so far — the rest download next time you open Sett online.',
     'fb.stSent':'Sent','fb.stFixed':'Fixed in v{0}','fb.stAdded':'Added in v{0}','fb.st_planned':'Planned','fb.st_testing':'Being tested','fb.st_no':'Not planned','fb.older':'Older ({0})','fb.newsFixed':'A bug you reported is fixed','fb.newsAdded':'An idea you sent in was added','fb.newsNo':'There’s an answer to your feedback','fb.newsMany':'{0} of your reports have news','u.update.one':'update','u.update.many':'updates',
+    'ob.welcomeSub1Box':'A private workout log — your workouts stay on this device.','fb.sendNow':'Send','fb.sending':'Sending…','fb.det':'Add technical details','fb.detSub':'App version, phone type and recent errors','fb.boxIntro':'Goes to the person who makes Sett. Your workouts, name and email are not sent.',
+    'fb.pMore':'What gets sent and kept','fb.pSentH':'What is sent','fb.pSent':'What you write, and whether it’s a bug or an idea. With technical details on: also the app version, phone type, which screen you were on and recent error messages.',
+    'fb.pNeverH':'What is never sent','fb.pNever':'Your workouts, exercises, gyms, bodyweight, name and email are never sent, unless you write them yourself.',
+    'fb.pWhereH':'Where it is kept','fb.pWhere':'In Sett’s own inbox, stored in Europe by Cloudflare. Only the person who makes Sett reads it. As with any website, Cloudflare sees your IP address. Sett keeps only a scrambled code made from it, to stop spam, and deletes it within two days.',
+    'fb.pLongH':'For how long','fb.pLong':'Until 12 months after your report is closed.',
+    'fb.pDelH':'Deleting it','fb.pDel':'Open the report under “Your reports” and press Delete report. That deletes it from the inbox too.','fb.okT':'Sent. Thank you!','fb.okSub':'You’ll see here when something happens with it.','fb.waitT':'Saved on your phone','fb.waitSub':'It sends by itself the next time Sett is open with internet.','fb.badT':'That didn’t send','fb.badSub':'It’s saved below. Open it to try again.','fb.again':'Write another',
+    'fb.mine':'Your reports','fb.stWaitNet':'Waiting for internet, sends by itself','fb.stWait':'Waiting, tries again by itself','fb.stNot':'Not sent','fb.byMail':'Send by email instead','fb.delRep':'Delete report','fb.delSub':'Deletes it from Sett’s inbox too.',
     'fb.sumUnsent':'{0} unsent',
     'fb.bug':'Bug','fb.idea':'Idea','fb.ph':'What happened, or what would you like?',
     'fb.save':'Save note','fb.saved':'Note saved','fb.savedLater':'Saved — send it from Settings → Send feedback',
@@ -1685,6 +1696,13 @@ const STRINGS={
     'set.imgsAll':'Frakoblet: bilder for alle {0} øvelsene dine er lagret på telefonen.',
     'set.imgsSome':'Frakoblet: bilder for {0} av {1} øvelser er lagret så langt – resten lastes ned neste gang du åpner Sett på nett.',
     'fb.stSent':'Sendt','fb.stFixed':'Fikset i v{0}','fb.stAdded':'Lagt til i v{0}','fb.st_planned':'Planlagt','fb.st_testing':'Testes nå','fb.st_no':'Ikke planlagt','fb.older':'Eldre ({0})','fb.newsFixed':'En feil du meldte fra om er fikset','fb.newsAdded':'En idé du sendte inn er lagt til','fb.newsNo':'Du har fått svar på tilbakemeldingen din','fb.newsMany':'Det er nytt om {0} av meldingene dine','u.update.one':'nyhet','u.update.many':'nyheter',
+    'ob.welcomeSub1Box':'En privat treningslogg — øktene dine blir på denne enheten.','fb.sendNow':'Send','fb.sending':'Sender …','fb.det':'Legg ved tekniske detaljer','fb.detSub':'Appversjon, telefontype og nylige feil','fb.boxIntro':'Går til den som lager Sett. Øktene, navnet og e-posten din sendes ikke.',
+    'fb.pMore':'Hva som sendes og lagres','fb.pSentH':'Dette sendes','fb.pSent':'Det du skriver, og om det er en feil eller en idé. Med tekniske detaljer på: også appversjonen, telefontypen, hvilken skjerm du var på og nylige feilmeldinger.',
+    'fb.pNeverH':'Dette sendes aldri','fb.pNever':'Økter, øvelser, treningssentre, kroppsvekt, navn og e-post sendes aldri, med mindre du skriver det selv.',
+    'fb.pWhereH':'Hvor det lagres','fb.pWhere':'I Setts egen innboks, lagret i Europa hos Cloudflare. Bare den som lager Sett, leser den. Som på alle nettsider ser Cloudflare IP-adressen din. Sett beholder bare en kryptert kode laget av den, for å stoppe spam, og sletter den innen to dager.',
+    'fb.pLongH':'Hvor lenge','fb.pLong':'Til 12 måneder etter at meldingen er avsluttet.',
+    'fb.pDelH':'Slette','fb.pDel':'Åpne meldingen under «Dine meldinger» og trykk Slett melding. Da slettes den fra innboksen også.','fb.okT':'Sendt. Tusen takk!','fb.okSub':'Du ser det her når det skjer noe med den.','fb.waitT':'Lagret på telefonen','fb.waitSub':'Den sendes av seg selv neste gang Sett er åpen med nett.','fb.badT':'Den ble ikke sendt','fb.badSub':'Den er lagret under. Åpne den for å prøve igjen.','fb.again':'Skriv en til',
+    'fb.mine':'Dine meldinger','fb.stWaitNet':'Venter på nett, sendes av seg selv','fb.stWait':'Venter, prøver igjen av seg selv','fb.stNot':'Ikke sendt','fb.byMail':'Send på e-post i stedet','fb.delRep':'Slett melding','fb.delSub':'Sletter den fra innboksen til Sett også.',
     'fb.sumUnsent':'{0} ikke sendt',
     'fb.bug':'Feil','fb.idea':'Idé','fb.ph':'Hva skjedde, eller hva ønsker du deg?',
     'fb.save':'Lagre notat','fb.saved':'Notat lagret','fb.savedLater':'Lagret – send det fra Innstillinger → Send tilbakemelding',
@@ -1972,6 +1990,12 @@ function normalizeStore(){
   else{const n=store.feedback.length;
     store.feedback=store.feedback.filter(f=>f&&typeof f==='object'&&typeof f.text==='string'&&f.id);
     if(store.feedback.length!==n)changed=true;}
+  /* F109: the inbox fields on a note, and reports still to be deleted there */
+  for(const f of store.feedback){
+    if('key' in f&&!/^[0-9a-f]{32}$/.test(f.key)){delete f.key;delete f.q;delete f.box;changed=true;}
+    if('st' in f&&!fbAnswer(f.st)){delete f.st;changed=true;}
+    if('det' in f&&(!f.det||typeof f.det!=='object')){delete f.det;changed=true;}}
+  if('feedbackDel' in store&&!Array.isArray(store.feedbackDel)){store.feedbackDel=[];changed=true;}
   /* R22 (audit 2026-07-08 A): same bar for routines — a restored backup whose
      routine lacks .exercises (or whose routine exercise lacks .sets) threw in
      renderRoutines and confirmStartInfo, bricking the Routines tab and Home's
@@ -2608,6 +2632,7 @@ const ICO={
   refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
   /* weight plate seen face-on — outer rim + centre hole (plate calculator, 2026-07-09) */
   plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   /* speech bubble — the feedback inbox (R29) */
   chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
 };
@@ -5751,7 +5776,7 @@ function consistencyGridHtml(){
    inline-onclick pattern (rule 7). The version footer (7-tap devTap gate) and the
    hidden Diagnostics card sit at the bottom of the LIST. */
 let setListTop=0;
-function openSet(id){if(id==='feedback')fbMarkSeen();const m=$('main');setListTop=(m&&m.scrollTop)||0;state.setSection=id;render();if(m)m.scrollTop=0;}
+function openSet(id){if(id==='feedback'){fbMarkSeen();fbAfter=null;fbSync();fbPoll(true);}const m=$('main');setListTop=(m&&m.scrollTop)||0;state.setSection=id;render();if(m)m.scrollTop=0;}
 function closeSet(){state.setSection=null;render();const m=$('main');if(m)m.scrollTop=setListTop;}
 function flipHtml(on,label,call){return '<button class="flip'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+esc(label)+'" onclick="'+call+'"><i></i></button>';}
 /* How long since a backup was saved. warn = over a week, or never with workouts to lose. */
@@ -5766,7 +5791,7 @@ function backupAge(){
    Bug/idea notes written in the app (Settings → Feedback, or "Report a problem" in
    a workout exercise's ⋯ menu). They live in store.feedback, so they ride the JSON
    backup too, and go out as ONE email the user sends from their own mail app.
-   Sett itself uploads nothing — the on-device promise stands. The address is
+   In this email version Sett itself uploads nothing (F109 below is the inbox version). The address is
    settings.feedbackTo, saved on the device and never in code (the deploy repo is
    public). The email is plain English in a fixed shape: the session-resume
    ritual searches Gmail for FB_TAG and reads these notes back (owner 2026-10-24). */
@@ -5787,7 +5812,7 @@ const FB_STATUS={
 function fbKey(n){const s=n.kind+'|'+n.t+'|'+n.v;let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 'k'+h.toString(36);}
 function fbStatus(n){
   if(!n||!n.sent)return null;
-  const e=FB_STATUS[n.id]||FB_STATUS[fbKey(n)];
+  const e=n.st?{s:n.st.s,v:n.st.v,en:n.st.text,no:n.st.text}:FB_STATUS[n.id]||FB_STATUS[fbKey(n)];
   if(!e)return {s:'sent',label:T('fb.stSent'),text:''};
   const label=e.s==='done'?T(n.kind==='idea'?'fb.stAdded':'fb.stFixed',e.v):T('fb.st_'+e.s);
   return {s:e.s,label,text:lang()==='no'?e.no:e.en,mark:e.s+(e.v||'')};
@@ -5865,6 +5890,7 @@ function saveFeedbackNote(){
 }
 function openFeedbackFromWorkout(ei){
   fbKind='bug';
+  if(INBOX_URL){fbDet=true;openModal('<h2>'+T('fb.reportTitle')+'</h2>'+fbCompose('sendFromWorkout('+ei+')'));const x=$('fbtext');if(x)x.focus();return;}
   openModal('<h2>'+T('fb.reportTitle')+'</h2>'+
     '<p class="tiny muted" style="margin:2px 0 10px">'+T('fb.intro')+'</p>'+fbSegHtml()+
     '<textarea id="fbtext" class="howto" maxlength="4000" placeholder="'+T('fb.ph')+'" style="margin-bottom:10px"></textarea>'+
@@ -5883,7 +5909,7 @@ function sendFeedback(){
   if(!notes.length){toast(T('fb.nothing'));return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){toast(T('fb.needTo'));if(inp)inp.focus();return;}
   const url=fbMailto(to,fbMail(notes));
-  const at=nowStr();for(const n of notes)n.sent=at;save();
+  const at=nowStr();for(const n of notes){n.sent=at;delete n.q;delete n.det;}save();
   fbOpen(url);
   render();toast(T('fb.sentMarked'));
 }
@@ -5894,13 +5920,156 @@ function openFeedbackNote(id){
       '<span class="tiny muted grow">'+esc(n.t)+(n.sent?' · '+T('fb.sentOn',esc(n.sent)):'')+'</span></div>'+
     (n.where?'<p class="tiny muted" style="margin:0 0 8px">'+esc(n.where)+'</p>':'')+
     '<p class="small" style="white-space:pre-wrap;word-break:break-word;margin:0 0 14px">'+esc(n.text)+'</p>'+
+    (INBOX_URL&&!n.sent?'<button class="btn primary wide" style="margin-bottom:8px" data-f="'+esc(id)+'" onclick="fbSendSaved(this.dataset.f)">'+T('fb.sendNow')+'</button>':'')+
     (st&&st.s!=='sent'?'<div class="fbans '+st.s+'"><b>'+esc(st.label)+'</b>'+esc(st.text)+'</div>':'')+
-    (n.sent?'<button class="btn wide" style="margin-bottom:8px" data-f="'+esc(id)+'" onclick="fbMarkUnsent(this.dataset.f)">'+T('fb.markUnsent')+'</button>':'')+
-    '<button class="btn wide" style="color:var(--bad)" data-f="'+esc(id)+'" onclick="fbDelete(this.dataset.f)">'+T('fb.delete')+'</button>');
+    (n.sent&&!n.box?'<button class="btn wide" style="margin-bottom:8px" data-f="'+esc(id)+'" onclick="fbMarkUnsent(this.dataset.f)">'+T('fb.markUnsent')+'</button>':'')+
+    '<button class="btn wide" style="color:var(--bad)" data-f="'+esc(id)+'" onclick="fbDelete(this.dataset.f)">'+T(n.key?'fb.delRep':'fb.delete')+'</button>'+
+    (n.key?'<p class="tiny muted" style="margin:8px 0 0;text-align:center">'+T('fb.delSub')+'</p>':''));
 }
 function fbMarkUnsent(id){const n=fbNotes().find(x=>x.id===id);if(!n)return;delete n.sent;save();closeModal();render();}
-function fbDelete(id){store.feedback=fbNotes().filter(x=>x.id!==id);save();closeModal();render();}
+function fbDelete(id){
+  const n=fbNotes().find(x=>x.id===id);
+  if(n&&n.key)store.feedbackDel=[...(store.feedbackDel||[]),{id:n.id,key:n.key}];   // F109: may have reached the inbox
+  store.feedback=fbNotes().filter(x=>x.id!==id);save();closeModal();render();
+  return fbSync();
+}
+/* ============================== F109: Sett's own inbox ==============================
+   Owner 2026-12-30: "Build the inbox" (server/worker.mjs, sketches 1-4). With INBOX_URL
+   set, Send posts the report straight to the inbox: no email address, no mail app. With
+   it empty (as shipped until the inbox is online) nothing here runs and the email version
+   above is what people get. What is sent: the words, bug/idea, and — only with the switch
+   on — app version, phone type, "Workout, set 2 of 4" (never the exercise or gym) and
+   error lines. Each report has its own random key; it is what lets this phone, and no
+   other, read the answer or delete the report. There is no person or phone id.
+   On a note: key; q = waiting to go out; det = the details it goes with; box = delivered;
+   st = the answer {s,v,text}. Notes from before the inbox go only when Send is pressed. */
+const INBOX_URL='https://sett-inbox.dumpling-works.workers.dev';
+const FB_WAIT=10000, FB_POLL=3600000;
+let fbDet=true, fbAfter=null, fbBusy=null, fbPolled=0;
+function fbAnswer(a){return !!a&&typeof a==='object'&&['planned','testing','done','no'].includes(a.s)&&typeof a.v==='string'&&typeof a.text==='string'&&(a.s!=='done'||/^[\d.]{1,20}$/.test(a.v));}
+function fbRand(){return [...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function fbPlace(n){
+  if(n.where==='Settings')return 'Settings';
+  const m=/ · set (\d+) of (\d+)(?: · at |$)/.exec(n.where||'');
+  return n.where?'Workout'+(m?', set '+m[1]+' of '+m[2]:''):'';
+}
+function fbQueue(n,det){
+  n.key=n.key||fbRand();n.q=1;delete n.det;
+  if(det){
+    const errs=n.kind==='bug'?diagLoad().log.filter(e=>e.type==='error').slice(-5):[];
+    n.det={v:String(n.v||''),os:platformOS(),where:fbPlace(n),errors:errs.map(e=>(String(e.msg||'').slice(0,160)+(e.src?' · '+e.src:'')).slice(0,200))};
+  }
+  save();
+}
+async function fbPost(path,body){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),FB_WAIT);
+  try{return await fetch(INBOX_URL+path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body),signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'});}
+  finally{clearTimeout(t);}
+}
+/* everything that still has to reach the inbox; stops at the first sign of trouble and
+   leaves the rest for next time. The server takes the same report twice as one. */
+async function fbFlush(){
+  try{
+    const del=(store.feedbackDel||[]).slice(0,50);
+    if(del.length){
+      if(!(await fbPost('/v1/delete',{items:del})).ok)return;
+      store.feedbackDel=(store.feedbackDel||[]).filter(d=>!del.includes(d));save();
+    }
+    let n;
+    while((n=fbNotes().find(x=>x.q&&!x.sent&&x.key))){
+      const b={id:n.id,key:n.key,kind:n.kind,text:n.text};if(n.det)b.details=n.det;
+      const res=await fbPost('/v1/reports',b);
+      if(res.ok){n.sent=nowStr();n.box=1;}
+      else if(![400,409,413].includes(res.status))return;   // busy or down: keep waiting. Those three will never pass: back to "Not sent"
+      else delete n.key;
+      delete n.q;delete n.det;save();
+    }
+  }catch(e){}   // offline
+}
+async function fbSync(){
+  if(!INBOX_URL)return;
+  if(fbBusy)await fbBusy;
+  if(!fbBusy)fbBusy=fbFlush().finally(()=>{fbBusy=null;});
+  await fbBusy;fbShow();
+}
+async function fbPoll(now){
+  if(!INBOX_URL||(!now&&Date.now()-fbPolled<FB_POLL))return;
+  const mine=fbNotes().filter(n=>n.box&&n.key).slice(-50);if(!mine.length)return;
+  fbPolled=Date.now();
+  try{
+    const res=await fbPost('/v1/status',{items:mine.map(n=>({id:n.id,key:n.key}))});if(!res.ok)return;
+    const d=await res.json();if(!d||!Array.isArray(d.reports))return;
+    let ch=false;
+    for(const a of d.reports){
+      const n=a&&fbNotes().find(x=>x.id===a.id&&x.box);if(!n)continue;
+      const st=fbAnswer(a)?{s:a.s,v:a.v,text:a.text.slice(0,500)}:null;
+      if(!st&&a.s!=='new')continue;
+      if(JSON.stringify(n.st||null)===JSON.stringify(st))continue;
+      if(st)n.st=st;else delete n.st;ch=true;
+    }
+    if(ch){save();fbShow();}
+  }catch(e){}
+}
+/* show news without touching a half-written report: on the feedback page only the list is redrawn */
+function fbShow(){
+  if(state.view==='settings'&&state.setSection==='feedback'){fbMarkSeen();const m=$('fbmine');if(m)m.innerHTML=fbMineHtml();}
+  else if(state.view==='home')render();
+}
+function fbCompose(call){
+  return fbSegHtml()+'<textarea id="fbtext" class="howto" maxlength="4000" aria-label="'+T('fb.ph')+'" placeholder="'+T('fb.ph')+'" style="margin-bottom:10px"></textarea>'+
+    '<div class="fbdet"><div><b>'+T('fb.det')+'</b><small>'+T('fb.detSub')+'</small></div>'+flipHtml(fbDet,T('fb.det'),'fbDetFlip(this)')+'</div>'+
+    '<button class="btn primary wide" id="fbsend" onclick="'+call+'">'+T('fb.sendNow')+'</button>'+
+    '<p class="small muted" style="margin:10px 0 0">'+T('fb.boxIntro')+'</p>'+
+    '<details class="fbpriv"><summary>'+T('fb.pMore')+'</summary>'+['Sent','Never','Where','Long','Del'].map(k=>'<p><b>'+T('fb.p'+k+'H')+'</b>'+T('fb.p'+k)+'</p>').join('')+'</details>';
+}
+function fbDetFlip(b){fbDet=!fbDet;b.classList.toggle('on',fbDet);b.setAttribute('aria-checked',fbDet);}
+async function fbSendText(where){
+  const ta=$('fbtext'),n=ta&&addFeedback(fbKind,ta.value,where);if(!n){if(ta)ta.focus();return null;}
+  ta.value='';const b=$('fbsend');if(b){b.disabled=true;b.textContent=T('fb.sending');}
+  fbQueue(n,fbDet);await fbSync();
+  return n;
+}
+async function sendReport(){
+  const n=await fbSendText('Settings');if(!n)return;
+  fbAfter=n.id;if(state.view==='settings'&&state.setSection==='feedback')render();
+}
+function fbSaid(n){return n.sent?'ok':n.q?'wait':'bad';}
+async function sendFromWorkout(ei){
+  const box=$('fbtext'),n=await fbSendText(fbWorkoutWhere(ei));if(!n)return;
+  if($('fbtext')===box)closeModal();   // not another sheet opened while it was sending
+  const k=fbSaid(n);toast(T('fb.'+k+'T')+(k==='wait'?'. '+T('fb.waitSub'):''),k==='wait'?4000:0);
+}
+async function fbSendSaved(id){
+  const n=fbNotes().find(x=>x.id===id);if(!n||n.sent)return;
+  if(!n.key)n.id=n.id.slice(0,9).toLowerCase().replace(/[^a-z0-9]/g,'')+fbRand().slice(0,8);   // a fresh try never meets an old copy
+  if(!n.q)fbQueue(n,true);
+  closeModal();await fbSync();toast(T('fb.'+fbSaid(n)+'T'));
+}
+function fbWriteAnother(){fbAfter=null;render();}
+function fbMineHtml(){
+  const all=fbNotes().slice().reverse();if(!all.length)return '';
+  const row=n=>{const s=fbStatus(n)||{s:'wait',label:T(!n.q?'fb.stNot':navigator.onLine===false?'fb.stWaitNet':'fb.stWait')};
+    return '<div class="listrow" data-f="'+esc(n.id)+'" onclick="openFeedbackNote(this.dataset.f)"><div class="grow" style="min-width:0">'+
+      '<div class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(n.text)+'</div>'+
+      '<div class="fbst '+s.s+'">'+esc(s.label)+'</div></div><span class="tiny muted" style="flex:none">'+T('fb.'+(n.kind==='idea'?'idea':'bug'))+'</span></div>';};
+  const mail=all.some(n=>n.q)&&store.settings.feedbackTo;
+  return '<div class="card"><h3 style="margin:0 0 4px">'+T('fb.mine')+'</h3>'+all.slice(0,6).map(row).join('')+
+    (all.length>6?'<details><summary class="small muted" style="cursor:pointer;padding:12px 0 4px">'+T('fb.older',all.length-6)+'</summary>'+all.slice(6).map(row).join('')+'</details>':'')+
+    (mail?'<button class="btn wide" style="margin-top:10px" onclick="sendFeedback()">'+T('fb.byMail')+'</button>':'')+'</div>';
+}
+function inboxBody(){
+  const n=fbAfter&&fbNotes().find(x=>x.id===fbAfter),k=n&&fbSaid(n);
+  return '<div class="card">'+(n?'<div class="fbok" role="status">'+ico(k==='ok'?'check':'chat')+'<div><b>'+T('fb.'+k+'T')+'</b><small>'+T('fb.'+k+'Sub')+'</small></div></div>'+
+      '<button class="btn wide" onclick="fbWriteAnother()">'+T('fb.again')+'</button>':fbCompose('sendReport()'))+'</div>'+
+    '<div id="fbmine">'+fbMineHtml()+'</div>'+gymDataCard();
+}
+function gymDataCard(){
+  return '<div class="card"><div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:4px 0 6px">'+T('fb.data')+'</div>'+
+    '<button class="btn wide" onclick="sendGymData()">'+T('fb.dataSend')+'</button>'+
+    '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>';
+}
 function feedbackBody(){
+  if(INBOX_URL)return inboxBody();
   const all=fbNotes(),unsent=all.filter(n=>!n.sent),sent=all.filter(n=>n.sent);
   const row=n=>'<div class="listrow" data-f="'+esc(n.id)+'" onclick="openFeedbackNote(this.dataset.f)">'+
     '<span class="chip" style="flex:none">'+T('fb.'+n.kind)+'</span>'+
@@ -5922,10 +6091,7 @@ function feedbackBody(){
     '<div class="card">'+head(T('fb.to'))+
       '<input id="fbto" type="email" autocomplete="email" inputmode="email" style="width:100%;margin:0 0 10px" maxlength="120" placeholder="'+T('fb.toPh')+'" value="'+esc(to)+'" onchange="setFeedbackTo(this.value)">'+
       '<button class="btn primary wide"'+(unsent.length?'':' disabled')+' onclick="sendFeedback()">'+T('fb.send',unsent.length)+'</button>'+
-      '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>'+
-    '<div class="card">'+head(T('fb.data'))+
-      '<button class="btn wide" onclick="sendGymData()">'+T('fb.dataSend')+'</button>'+
-      '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>';
+      '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>'+gymDataCard();
 }
 function setGroup(title,rows){return '<div class="setgh">'+title+'</div><div class="setgroup">'+rows.join('')+'</div>';}
 /* a row that opens a page; val = live value on the right, cls = warn|hot */
@@ -6282,7 +6448,7 @@ function onboardPickLang(l){
 function onboardWelcome(){
   openModal('<div style="text-align:center;margin-bottom:8px">'+badgerSVG(72)+'</div>'+
     '<h2 style="text-align:center">'+T('ob.welcome')+'</h2>'+
-    '<p class="small muted" style="margin-bottom:6px">'+T('ob.welcomeSub1')+'</p>'+
+    '<p class="small muted" style="margin-bottom:6px">'+T(INBOX_URL?'ob.welcomeSub1Box':'ob.welcomeSub1')+'</p>'+
     '<p class="small muted" style="margin-bottom:18px">'+T('ob.welcomeSub2')+'</p>'+
     '<label class="btn primary wide" style="margin-bottom:10px">'+T('ob.importCsv')+'<input type="file" accept=".csv,text/csv" style="display:none" onchange="onboardImportCsv(this)"></label>'+
     '<button class="btn wide ghost" onclick="onboardFresh()">'+T('ob.startFresh')+'</button>');
@@ -7228,7 +7394,11 @@ function autoStopStale(){
   toast(T('toast.autoStop',fmtClock(w.end)));
   return true;
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoStopStale())render();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoStopStale())render();if(!document.hidden)fbWake();});
+/* F109: send what is waiting and look for answers (at most hourly) */
+function fbWake(){if(!INBOX_URL)return;if(fbNotes().some(n=>n.q)||(store.feedbackDel||[]).length)fbSync();fbPoll();}
+window.addEventListener('online',fbWake);
+setTimeout(fbWake,1500);
 
 /* ============================== init ============================== */
 if(firstRun){
