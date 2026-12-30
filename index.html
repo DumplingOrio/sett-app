@@ -183,26 +183,41 @@
   .chip.sec2{background:transparent; border:1px solid var(--line); color:var(--faint);
     font-size:10px; padding:1px 6px; vertical-align:middle;}
 
-  /* F66 (2026-07-07): Settings accordion — one page, four collapsible section
-     cards (owner pick over hub/subpages). Header = icon + title + live one-line
-     summary + chevron; one open at a time; open state in transient state (never
-     store). Header uses the inline-onclick pattern (rule 7). */
-  .acc{margin:12px 0; background:var(--card); border:1px solid var(--line); border-radius:var(--r);
-    overflow:hidden;}
-  .acchead{display:flex; align-items:center; gap:12px; width:100%; text-align:left;
-    padding:15px 16px; cursor:pointer; color:var(--text);}
-  .acchead .ico{width:20px; height:20px; color:var(--muted); flex:none;}
-  .acchead .acctitle{font-weight:800; font-size:16px; letter-spacing:-.02em; flex:none;}
-  .acchead .accsum{flex:1; min-width:0; color:var(--muted); font-size:12px; font-weight:600;
-    text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .acchead .accchev{flex:none; color:var(--faint); transition:transform .2s ease;}
-  .acchead .accchev .ico{width:18px; height:18px;}
-  .acc.open .acchead .accchev{transform:rotate(180deg);}
-  .acc.open .acchead{border-bottom:1px solid var(--line);}
-  .accbody{padding:6px 16px 16px;}
-  /* F66: the review-groups pending chip riding the "Your data" header */
-  .acchead .accchip{flex:none; padding:2px 9px; border-radius:99px; font-size:11px; font-weight:800;
-    background:var(--accent-soft); color:var(--accent);}
+  /* F106 (2026-12-30) OWNER PICK D4: Settings is one calm list — quick controls
+     on top, grouped rows below. A single on/off setting is a switch IN the row;
+     only rows with more behind them open a page. */
+  .setquick{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:14px; margin:12px 0;}
+  .setq{display:flex; align-items:center; gap:4px; min-height:44px; margin-bottom:10px;}
+  .setq .ql{flex:1; min-width:0; font-size:16px; font-weight:600;}
+  .setq .qv{min-width:58px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums;}
+  .setq button{width:44px; height:44px; border-radius:12px; background:var(--card2); font-size:20px; font-weight:700; color:var(--text); flex:none;}
+  .setthemes{display:flex; justify-content:space-between; padding-top:14px; border-top:1px solid var(--line);}
+  .setthemes button{width:46px; height:46px; border-radius:50%; border:2px solid var(--line); flex:none; padding:0;}
+  .setthemes i{display:block; width:17px; height:17px; border-radius:50%; margin:auto;}
+  .setgh{font-size:13px; font-weight:700; color:var(--muted); margin:20px 4px 8px;}
+  .setgroup{background:var(--card); border:1px solid var(--line); border-radius:var(--r); overflow:hidden;}
+  .setrow{display:flex; align-items:center; min-height:54px; padding-right:14px; border-bottom:1px solid var(--line);}
+  .setrow:last-child{border-bottom:none;}
+  .setmain{flex:1; min-width:0; align-self:stretch; display:flex; align-items:center; gap:12px; padding:9px 0 9px 14px; text-align:left; color:var(--text);}
+  .setmain>.ico{width:20px; height:20px; color:var(--muted); flex:none;}
+  .setlb{flex:1; min-width:0;}
+  .setlb b{display:block; font-size:16px; font-weight:600;}
+  .setlb small{display:flex; align-items:center; gap:3px; font-size:13px; color:var(--muted); margin-top:2px;}
+  .setval{flex:none; max-width:45%; font-size:14px; color:var(--muted);}
+  .setval.warn{color:#ffb45c;} .setval.hot{color:var(--accent);}
+  .setgo{transform:rotate(-90deg); color:var(--faint); flex:none;}
+  .setsplit{width:1px; height:30px; background:var(--line); flex:none; margin-left:8px;}
+  /* F108: what happened to a report */
+  .fbst{font-size:12px; font-weight:700; color:var(--muted); margin-top:3px;} .fbst.done{color:var(--accent);} .fbst.testing,.fbst.planned{color:var(--text);}
+  .fbans{background:var(--card2); border-radius:12px; padding:11px 14px; margin:0 0 14px; font-size:14px; line-height:1.45;} .fbans b{display:block; margin-bottom:2px;} .fbans.done b{color:var(--accent);}
+  /* F107: update notes, grouped by kind */
+  .clh{font-size:14px; font-weight:700; margin:14px 0 4px;} .clh.new{color:var(--accent);} .clh.fixed{color:var(--muted);}
+  .cll{margin:0; padding-left:18px; font-size:14px; line-height:1.45; color:var(--text);} .cll li{margin:6px 0;} .cll li::marker{color:var(--faint);}
+  .clold{padding:0 14px; border-bottom:1px solid var(--line);} .clold:last-child{border-bottom:none;} .clold[open]{padding-bottom:12px;}
+  .clold summary{display:flex; align-items:center; justify-content:space-between; min-height:46px; cursor:pointer; list-style:none;}
+  .clold summary::-webkit-details-marker{display:none;} .clold summary .ico{color:var(--faint);} .clold[open] summary .ico{transform:rotate(180deg);}
+  .setback{display:inline-flex; align-items:center; gap:4px; min-height:44px; padding-right:12px; color:var(--accent); font-weight:700; font-size:15px;}
+  .setback .ico{width:18px; height:18px;}
 
   /* F68 (2026-07-07) OWNER PICK A: Home reorganised around today.
      Day header — big weekday over the muted week-summary line. */
@@ -335,12 +350,12 @@
   .seg button{padding:7px 13px; border-radius:99px; background:var(--card2); border:1px solid var(--line);
     font-size:13px; font-weight:700; color:var(--muted);}
   .seg button.on{background:var(--accent-soft); color:var(--accent); border-color:transparent;}
-  .toggle{width:50px; height:30px; border-radius:99px; background:var(--card2); border:1px solid var(--line);
-    position:relative; flex:none; transition:background .15s;}
-  .toggle .knob{position:absolute; top:3px; left:3px; width:22px; height:22px; border-radius:50%;
-    background:var(--faint); transition:transform .15s, background .15s;}
-  .toggle.on{background:var(--accent-soft); border-color:var(--accent);}
-  .toggle.on .knob{transform:translateX(20px); background:var(--accent);}
+  /* F106: the petite outlined switch. Drawn 36x21; the button stays 44px tall to hit. */
+  .flip{width:50px; height:44px; flex:none; padding:0; display:flex; align-items:center; justify-content:flex-end;}
+  .flip i{box-sizing:border-box; width:36px; height:21px; border-radius:99px; border:1.5px solid var(--muted); position:relative; transition:background .15s, border-color .15s;}
+  .flip i::after{content:''; position:absolute; top:50%; margin-top:-6px; left:3px; width:12px; height:12px; border-radius:50%; background:var(--muted); transition:transform .15s;}
+  .flip.on i{background:var(--accent-soft); border-color:var(--accent);}
+  .flip.on i::after{background:var(--accent); transform:translateX(15px);}
 
   /* modal */
   #overlay{position:fixed; inset:0; z-index:50; display:none; background:rgba(5,6,8,.72);
@@ -694,6 +709,20 @@
   .gymchip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .gymchip .ico{width:13px; height:13px; flex:none;}
   .gymchip::after{content:''; position:absolute; inset:-12px -6px;}
+  /* F104: the machine tag on a workout card (gymchip's shape, its own line) */
+  .machchip{display:inline-flex; align-items:center; gap:5px; position:relative; max-width:100%; margin-top:7px;
+    padding:4px 10px 4px 8px; border-radius:999px; background:var(--card2); border:1px solid var(--line);
+    color:var(--muted); font-size:12px; font-weight:700; line-height:1.2;}
+  .machchip.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
+  .machchip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .machchip .ico{width:13px; height:13px; flex:none;}
+  .machchip::after{content:''; position:absolute; inset:-8px -6px;}
+  /* F103: session notes on the card */
+  .cardnote{font-size:12px; color:var(--muted); margin-top:6px; overflow-wrap:anywhere;}
+  .cardnote .ico{width:13px; height:13px; vertical-align:-2px;}
+  .cardnote.set{margin:2px 0 4px 46px;}   /* setextra's indent; the gap above holds the −/+ steppers */
+  .cardnote.prev{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden;}
+  .cardnote:empty{display:none;}
   .gymgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0;}
   .gymbtn{padding:14px 8px; border-radius:12px; background:var(--card2); border:1px solid var(--line);
     font-weight:700; color:var(--text); overflow-wrap:anywhere;}
@@ -762,285 +791,333 @@
 'use strict';
 /* ============================== constants ============================== */
 const APP_VERSION='0.9.38';
-/* Test-build suffix: 'b3' while sw.js CACHE is sett-vX.Y.Z-b3, '' on a confirmed
+/* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b3', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b4', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
    log accumulates "fixed!" claims for bugs that aren't fixed yet. The nav-bar work
    (v0.9.29 onward: drift, background-scroll, bar position) is HELD here until the
-   whole thing is confirmed on-device, then lands as ONE honest consolidated entry. */
+   whole thing is confirmed on-device, then lands as ONE honest consolidated entry.
+   F107 (2026-12-30, owner ask): each version sorts its lines into new / better /
+   fixed, biggest first; leave a group out when it is empty. One change per line,
+   saying what the user notices; no "Fixed:" lead-in (the heading says it). */
 const CHANGELOG=[
-  {v:'0.9.38', date:'2026-10-24', items:[
+  {v:'0.9.38', date:'2026-10-24',
+   new:[
     'Gyms — Sett asks where you\'re training when you start a workout, and machine and cable exercises keep their own records, last-time hints and charts per gym (filter by gym or see all gyms at once). Manage your gyms in Settings.',
-    'Workouts in the Log now show which gym they were done at.',
     'You can rename an exercise — its history, routines and records come with it.',
     'Reps can be decimals now, like 7,5.',
-    'Drop sets no longer fill in the weight for you — the previous weight shows as a hint, like everywhere else.',
+    'Workouts in the Log now show which gym they were done at.'],
+   better:[
     'Turned the barbell visual off mid-workout? Barbell exercises now have it in their ⋯ menu, on or off.',
-    'Small fixes: the last set you tick off fills in like the others, and the PR highlight no longer spills onto the card edge.',
-  ]},
-  {v:'0.9.37', date:'2026-08-21', items:[
-    'Each exercise can now have its own rest time — tap the rest chip on the exercise card for presets, ±15s steps, or Off. Off skips the auto-timer for that exercise; everything else keeps your default.',
+    'Drop sets no longer fill in the weight for you — the previous weight shows as a hint, like everywhere else.'],
+   fixed:[
+    'The last set you tick off now fills in like the others.',
+    'The PR highlight no longer spills onto the card edge.']},
+  {v:'0.9.37', date:'2026-08-21',
+   new:[
+    'Each exercise can now have its own rest time — tap the rest chip on the exercise card for presets, ±15s steps, or Off. Off skips the auto-timer for that exercise; everything else keeps your default.'],
+   better:[
     'The loaded-barbell visual now follows the set you\'re actually on — the other sets show a small plate summary instead of repeating the full bar.',
-    'Home shows a "Next rank" label above your rank progress.',
+    'Home shows a "Next rank" label above your rank progress.'],
+   fixed:[
     'While the rest timer is running, the bottom of the workout stays reachable — the bar no longer covers the last sets.',
-    'Small fixes: singular wording on Stats, the install banner no longer cuts off mid-word, and the plate sheet lost its duplicate title.',
-  ]},
-  {v:'0.9.36', date:'2026-07-09', items:[
+    'Stats now says "1 workout", not "1 workouts".',
+    'The install banner no longer cuts off mid-word.',
+    'The plate sheet lost its duplicate title.']},
+  {v:'0.9.36', date:'2026-07-09',
+   new:[
     'New plate calculator — for barbell lifts, Sett now shows a loaded barbell and exactly which plates to put on each side for your working weight.',
-    'New consistency tracking — your Home screen shows a weekly-goal ring and streak, and Stats has a year-long activity grid so you can see your training at a glance.',
+    'New consistency tracking — your Home screen shows a weekly-goal ring and streak, and Stats has a year-long activity grid so you can see your training at a glance.'],
+   fixed:[
     'The − / ＋ steppers on the weight and reps boxes now work on iPhone.',
     'Typing decimal weights with the comma keypad now works.',
-    'Fixed the set row on narrow phones so the ✓, weight and ⋯ buttons stay inside the card.',
-  ]},
-  {v:'0.9.35', date:'2026-07-08', items:[
+    'Fixed the set row on narrow phones so the ✓, weight and ⋯ buttons stay inside the card.']},
+  {v:'0.9.35', date:'2026-07-08',
+   fixed:[
     'The bottom navigation bar now stays put along the bottom of the screen — it no longer drifts when you scroll or sits too high up.',
-    'Menus and sheets no longer let the page scroll behind them.',
-  ]},
-  {v:'0.9.28', date:'2026-07-08', items:[
-    'Swiping a set now works from anywhere on the row, including over the weight and reps — not just from the edge.',
-    'Reordering exercises is more reliable: a small finger movement no longer cancels the drag, and dragging no longer scrolls the page behind the menu.',
-  ]},
-  {v:'0.9.27', date:'2026-07-08', items:[
-    'Reordering exercises is fixed — dragging a row now moves the row instead of scrolling the page behind the menu.',
-  ]},
-  {v:'0.9.26', date:'2026-07-08', items:[
+    'Menus and sheets no longer let the page scroll behind them.']},
+  {v:'0.9.28', date:'2026-07-08',
+   better:[
+    'Swiping a set now works from anywhere on the row, including over the weight and reps — not just from the edge.'],
+   fixed:[
+    'Reordering exercises is more reliable: a small finger movement no longer cancels the drag, and dragging no longer scrolls the page behind the menu.']},
+  {v:'0.9.27', date:'2026-07-08',
+   fixed:[
+    'Reordering exercises is fixed — dragging a row now moves the row instead of scrolling the page behind the menu.']},
+  {v:'0.9.26', date:'2026-07-08',
+   better:[
+    'Starting a routine now shows your last session’s weight and reps as ghost targets — the same way repeating a past workout already did.'],
+   fixed:[
     'Fixed the set row on narrow phones — the ✓, W and ⋯ buttons no longer get pushed off the edge of the card.',
-    'The highlight on a completed set now fills the whole row instead of floating in the middle.',
-    'Starting a routine now shows your last session’s weight and reps as ghost targets — the same way repeating a past workout already did.',
-  ]},
-  {v:'0.9.25', date:'2026-07-08', items:[
-    'Fixed the broken row highlight after tapping ✓ — a done set no longer shows a stray red strip peeking out of its edge.',
-    'Replacing an exercise mid-workout now shows the new exercise’s own previous numbers as ghost targets, instead of leaving the old exercise’s numbers behind.',
-    'You can now watch how to perform an exercise during a workout: open its ⋯ menu and tap “How to perform” for the demo and step-by-step instructions.',
+    'The highlight on a completed set now fills the whole row instead of floating in the middle.']},
+  {v:'0.9.25', date:'2026-07-08',
+   new:[
     'New “Substitute exercise” option in an exercise’s ⋯ menu suggests alternatives that train the same muscles — handy when a machine is taken. Pick one and it swaps in, keeping all your logged sets.',
-  ]},
-  {v:'0.9.24', date:'2026-07-08', items:[
+    'You can now watch how to perform an exercise during a workout: open its ⋯ menu and tap “How to perform” for the demo and step-by-step instructions.'],
+   fixed:[
+    'Replacing an exercise mid-workout now shows the new exercise’s own previous numbers as ghost targets, instead of leaving the old exercise’s numbers behind.',
+    'Fixed the broken row highlight after tapping ✓ — a done set no longer shows a stray red strip peeking out of its edge.']},
+  {v:'0.9.24', date:'2026-07-08',
+   new:[
     'Each set now has a ✓ button — tap it to mark the set done, tint the row, and start the rest timer. The "+ Set" button no longer starts rest on its own.',
     'Tapping ✓ on an empty set that has a ghost target fills the ghost values for you — no retyping.',
-    'Weight and rep inputs now show − / ＋ steppers while focused, stepping ±2.5 kg or ±1 rep.',
     'Swiping to remove a set or exercise now shows a 5-second undo toast — tap UNDO to put it back.',
-  ]},
-  {v:'0.9.23', date:'2026-07-08', items:[
-    'Norwegian is now complete: every menu, popup, rest timer, records screen and date reads in Norwegian when you pick it — not just the main tabs. Switch anytime under Settings → Appearance.',
-  ]},
-  {v:'0.9.22', date:'2026-07-08', items:[
-    'Cancelling a confirmation (like "Delete workout?") now returns you to the menu you were in, instead of closing everything.',
+    'Weight and rep inputs now show − / ＋ steppers while focused, stepping ±2.5 kg or ±1 rep.']},
+  {v:'0.9.23', date:'2026-07-08',
+   better:[
+    'Norwegian is now complete: every menu, popup, rest timer, records screen and date reads in Norwegian when you pick it — not just the main tabs. Switch anytime under Settings → Appearance.']},
+  {v:'0.9.22', date:'2026-07-08',
+   fixed:[
     'Creating a new exercise from the Exercises tab no longer sneaks it into a workout you have running — it just goes into your library.',
-    'Checking for updates right after opening the app no longer shows a misleading message while it\'s still starting up.',
-  ]},
-  {v:'0.9.21', date:'2026-07-08', items:[
-    'Restoring a damaged backup file can no longer break the app — anything missing or mangled inside it is repaired on the way in, and your Routines and Home screens stay usable.',
-  ]},
-  {v:'0.9.20', date:'2026-07-07', items:[
-    'The bottom bar had one mover left: our own fix from two versions ago, which nudged the bar during the little bounce at the top of a scroll. It no longer touches the bar at all.',
-    'Going back from an exercise preview no longer replays the whole sheet animation — stepping back is now a quick, quiet swap instead of a close-and-reopen.',
-  ]},
-  {v:'0.9.19', date:'2026-07-07', items:[
+    'Cancelling a confirmation (like "Delete workout?") now returns you to the menu you were in, instead of closing everything.',
+    'Checking for updates right after opening the app no longer shows a misleading message while it\'s still starting up.']},
+  {v:'0.9.21', date:'2026-07-08',
+   fixed:[
+    'Restoring a damaged backup file can no longer break the app — anything missing or mangled inside it is repaired on the way in, and your Routines and Home screens stay usable.']},
+  {v:'0.9.20', date:'2026-07-07',
+   better:[
+    'Going back from an exercise preview no longer replays the whole sheet animation — stepping back is now a quick, quiet swap instead of a close-and-reopen.'],
+   fixed:[
+    'The bottom bar had one mover left: our own fix from two versions ago, which nudged the bar during the little bounce at the top of a scroll. It no longer touches the bar at all.']},
+  {v:'0.9.19', date:'2026-07-07',
+   better:[
     'The whole exercise catalog is now browsable — all 873 exercises, not just the first thirty. Just keep scrolling.',
-    'Returning from an exercise preview is smoother now — the catalog keeps your place instead of jumping back to the top.',
-    'Another go at the bottom bar drifting up: it should now stay put when you open a menu from a scrolled page.',
     'Home\'s glance strip shows this week\'s volume, with a readable "closest to ranking up" line right below it.',
-    'A little more digging happened under the hood.',
-  ]},
-  {v:'0.9.18', date:'2026-07-07', items:[
-    'Sett now speaks Norwegian — pick your language when you first open the app or anytime under Settings → Appearance.',
-  ]},
-  {v:'0.9.17', date:'2026-07-07', items:[
-    'The bottom bar now pins itself to the visible edge of the screen — it should no longer drift up or scroll away while a menu is open.',
-    'Settings is tidied into four collapsible sections — Appearance, Workout, Your data, Updates and about — each showing a quick summary so you can scan without scrolling.',
+    'Returning from an exercise preview is smoother now — the catalog keeps your place instead of jumping back to the top.',
+    'A little more digging happened under the hood.'],
+   fixed:[
+    'Another go at the bottom bar drifting up: it should now stay put when you open a menu from a scrolled page.']},
+  {v:'0.9.18', date:'2026-07-07',
+   new:[
+    'Sett now speaks Norwegian — pick your language when you first open the app or anytime under Settings → Appearance.']},
+  {v:'0.9.17', date:'2026-07-07',
+   better:[
     'The Statistics tab has one timeframe control at the top (Week / Month / Year / All) that drives every panel, and the volume chart is now tappable — tap a bar to read it, tap again for the detail.',
-    'Your lift ranks are now a compact chip grid you can see at a glance, with a link to the full progress list.',
     'Home is reorganised around today: the weekday up top, a three-tile glance strip, routines as a quick-scroll row, and a tidier last-workout line.',
-  ]},
-  {v:'0.9.16', date:'2026-07-07', items:[
-    'The little popup notes now let your finger through — they no longer block taps on whatever is underneath them.',
-    'Browsing the catalog no longer adds an exercise on its own: tapping one opens a preview, and there is now an explicit Add to library button.',
-    'The Add-exercise picker can now browse the catalog mid-workout, so you can pull in a new exercise and drop it straight into the session.',
-    'Fixed: after viewing a catalog exercise and going back, the list stopped responding — you had to fully exit to open another one.',
+    'Settings is tidied into four collapsible sections — Appearance, Workout, Your data, Updates and about — each showing a quick summary so you can scan without scrolling.',
+    'Your lift ranks are now a compact chip grid you can see at a glance, with a link to the full progress list.'],
+   fixed:[
+    'The bottom bar now pins itself to the visible edge of the screen — it should no longer drift up or scroll away while a menu is open.']},
+  {v:'0.9.16', date:'2026-07-07',
+   new:[
+    'The Add-exercise picker can now browse the catalog mid-workout, so you can pull in a new exercise and drop it straight into the session.'],
+   better:[
+    'Browsing the catalog no longer adds an exercise on its own: tapping one opens a preview, and there is now an explicit Add to library button.'],
+   fixed:[
+    'After viewing a catalog exercise and going back, the list stopped responding — you had to fully exit to open another one.',
     'Typed text — how-to notes and search boxes — now survives hopping between sheets instead of being wiped.',
-  ]},
-  {v:'0.9.15', date:'2026-07-07', items:[
+    'The little popup notes now let your finger through — they no longer block taps on whatever is underneath them.']},
+  {v:'0.9.15', date:'2026-07-07',
+   new:[
     'Sett now keeps a private on-device log of errors and feature usage to help diagnose problems — nothing ever leaves your device.',
-    'Also, something secret was buried near the bottom of Settings. Badgers know: keep digging.',
-  ]},
-  {v:'0.9.14', date:'2026-07-07', items:[
-    'Install help now knows your phone: iPhone gets the Safari steps, Android gets a one-tap Install button, and other browsers get the right menu path.',
-  ]},
-  {v:'0.9.13', date:'2026-07-07', items:[
-    'Four new muscle groups — Forearms, Glutes, Calves and Traps — with primary and secondary groups drawn factually from the exercise database.',
-    'The muscle-group review is smarter: it no longer flags a group that is factually correct, and suggests the primary group with the full muscle set for context.',
+    'Also, something secret was buried near the bottom of Settings. Badgers know: keep digging.']},
+  {v:'0.9.14', date:'2026-07-07',
+   better:[
+    'Install help now knows your phone: iPhone gets the Safari steps, Android gets a one-tap Install button, and other browsers get the right menu path.']},
+  {v:'0.9.13', date:'2026-07-07',
+   new:[
+    'Four new muscle groups — Forearms, Glutes, Calves and Traps — with primary and secondary groups drawn factually from the exercise database.'],
+   better:[
     'The Statistics tab is rebuilt as a weekly dashboard with readable, labelled charts instead of hard-to-interpret line squiggles.',
     'Every stat now explains itself with real facts — typical session length, best month, per-group splits — not a generic three-number summary.',
-  ]},
-  {v:'0.9.12', date:'2026-07-07', items:[
+    'The muscle-group review is smarter: it no longer flags a group that is factually correct, and suggests the primary group with the full muscle set for context.']},
+  {v:'0.9.12', date:'2026-07-07',
+   better:[
+    'Closing a submenu now goes back one step instead of exiting everything — editing flows are much less of a chore.'],
+   fixed:[
     'The muscle-group review list no longer overlaps its Keep and Accept buttons.',
-    'Closing a submenu now goes back one step instead of exiting everything — editing flows are much less of a chore.',
-    'Formatting polish across the app so nothing bleeds outside its box.',
-  ]},
-  {v:'0.9.11', date:'2026-07-07', items:[
-    'The Exercises tab now opens on muscle-group tiles with counts, plus a Recent row for quick jumps — tap a group to see just its exercises.',
-    'A new review step flags imported exercises whose muscle group doesn\'t match their linked visual, so you can fix them in a tap.',
-    'The bottom bar is steadier now — it no longer flickers back when you spam-scroll a list with the keyboard open.',
-  ]},
-  {v:'0.9.10', date:'2026-07-07', items:[
-    'Confirmation and "workout saved" popups now sit centered on screen with no wasted space below the buttons.',
-    'Every popup is sized to its content, so short ones no longer leave a big empty gap at the bottom.',
+    'Formatting polish across the app so nothing bleeds outside its box.']},
+  {v:'0.9.11', date:'2026-07-07',
+   new:[
+    'A new review step flags imported exercises whose muscle group doesn\'t match their linked visual, so you can fix them in a tap.'],
+   better:[
+    'The Exercises tab now opens on muscle-group tiles with counts, plus a Recent row for quick jumps — tap a group to see just its exercises.'],
+   fixed:[
+    'The bottom bar is steadier now — it no longer flickers back when you spam-scroll a list with the keyboard open.']},
+  {v:'0.9.10', date:'2026-07-07',
+   better:[
     'The More tab is gone — the bottom bar is now five tabs (Home, Log, Routines, Stats, Exercises).',
-    'The "Add to Home Screen" help now shows up right on Home when you\'re in a browser, and disappears once Sett is installed.',
-  ]},
-  {v:'0.9.9', date:'2026-07-07', items:[
+    'The "Add to Home Screen" help now shows up right on Home when you\'re in a browser, and disappears once Sett is installed.'],
+   fixed:[
+    'Confirmation and "workout saved" popups now sit centered on screen with no wasted space below the buttons.',
+    'Every popup is sized to its content, so short ones no longer leave a big empty gap at the bottom.']},
+  {v:'0.9.9', date:'2026-07-07',
+   better:[
     'The start screen now lists every exercise in a routine — name, muscle group and set count — before you begin.',
-    'The badger cameo now matches the app icon.',
     'Smarter "try" hints: they only appear once you\'ve matched your all-time best on a set, suggesting the next step up — and never on warmups.',
-    'Scrolling uses the phone\'s own bounce again, so it feels smooth to the edges.',
     'Delete and discard prompts are now in-app and match your theme.',
-  ]},
-  {v:'0.9.8', date:'2026-07-06', items:[
+    'Scrolling uses the phone\'s own bounce again, so it feels smooth to the edges.',
+    'The badger cameo now matches the app icon.']},
+  {v:'0.9.8', date:'2026-07-06',
+   new:[
     'A set that beats your record lights up with a PR badge and shows the new best.',
     'The first empty set of an exercise suggests a small step up from last session ("▲ try 102.5").',
-    'Supersets show a "Next" chip that jumps you to the partner exercise.',
-    'Sets by muscle group can be filtered: this week, this month, 3 months, a year, or all time.',
-    'Every ranked lift now shows how much is left to reach the next tier.',
-    'Home: a "Closest to rank-up" card.',
     'Home: a recap of last month — sessions, tonnes lifted, records, top lift.',
-    'The badger moved in: empty screens, the welcome and the workout-saved moment. The last emoji are gone.',
-    'Fixed: typing a set no longer writes a stray junk field into your saved data.',
-    'Fixed: a distance-only cardio workout from a CSV import can now be edited and saved.',
-    'A full bug sweep behind the scenes: leftover code and styles from older designs removed.',
-  ]},
-  {v:'0.9.7', date:'2026-07-06', items:[
-    'New app icon: a badger peeking out of its sett — that\'s what the name means.',
+    'Home: a "Closest to rank-up" card.',
+    'Every ranked lift now shows how much is left to reach the next tier.',
+    'Sets by muscle group can be filtered: this week, this month, 3 months, a year, or all time.',
+    'Supersets show a "Next" chip that jumps you to the partner exercise.'],
+   better:[
+    'The badger moved in: empty screens, the welcome and the workout-saved moment. The last emoji are gone.'],
+   fixed:[
+    'Typing a set no longer writes a stray junk field into your saved data.',
+    'A distance-only cardio workout from a CSV import can now be edited and saved.',
+    'A full bug sweep behind the scenes: leftover code and styles from older designs removed.']},
+  {v:'0.9.7', date:'2026-07-06',
+   new:[
+    'New app icon: a badger peeking out of its sett — that\'s what the name means.'],
+   better:[
     'Starting a routine or repeating a past workout asks first — no more accidental workouts.',
     'Reordering slides the other exercises smoothly out of the way as you drag.',
     'Lists stretch and bounce back when you scroll past the end.',
     'Stats moved next to Routines in the bottom bar.',
-    'A workout started from a routine no longer offers "Save as routine" — it already is one.',
-  ]},
-  {v:'0.9.6', date:'2026-07-06', items:[
-    'Stats update live while you train — History, Charts and Personal records include the current workout.',
-    'Each exercise card shows today\'s volume, your best set and the record to beat.',
+    'A workout started from a routine no longer offers "Save as routine" — it already is one.']},
+  {v:'0.9.6', date:'2026-07-06',
+   new:[
     'Warmup sets: tap the little W next to a set. Warmups don\'t count toward stats unless you turn that on.',
-    'A new set no longer copies the one above — last session\'s numbers show as faint hints instead.',
-    'Fixed: buttons wrapping under the pills, the nav bar popping up over the keyboard, page bounce near the bottom, text getting highlighted while reordering, and menus letting the page behind them scroll.',
-  ]},
-  {v:'0.9.5', date:'2026-07-06', items:[
-    'Housekeeping only: cleared out leftover code from the old reorder arrows. Nothing looks or works differently.',
-  ]},
-  {v:'0.9.4', date:'2026-07-06', items:[
+    'Each exercise card shows today\'s volume, your best set and the record to beat.'],
+   better:[
+    'Stats update live while you train — History, Charts and Personal records include the current workout.',
+    'A new set no longer copies the one above — last session\'s numbers show as faint hints instead.'],
+   fixed:[
+    'Buttons no longer wrap under the pills.',
+    'The nav bar no longer pops up over the keyboard.',
+    'The page no longer bounces near the bottom.',
+    'Reordering no longer highlights text.',
+    'Menus no longer let the page behind them scroll.']},
+  {v:'0.9.5', date:'2026-07-06',
+   better:[
+    'Housekeeping only: cleared out leftover code from the old reorder arrows. Nothing looks or works differently.']},
+  {v:'0.9.4', date:'2026-07-06',
+   new:[
+    'Swipe right to leave the screen when editing a past workout.',
+    'A small ⓘ in the exercise menu explains supersets and drop sets.'],
+   better:[
+    'Reorder by pressing and holding a row — the up/down arrows are gone.',
+    'Swipe-right closes menus instantly, without asking — deleting still asks on its own.',
+    'The tab bar tucks away when the keyboard opens.',
+    'Every menu slides closed smoothly, however you close it.'],
+   fixed:[
     'The page no longer scrolls sideways when you swipe.',
     'Nothing spills outside the menus anymore.',
-    'Swipe-right closes menus instantly, without asking — deleting still asks on its own.',
-    'Swipe right to leave the screen when editing a past workout.',
-    'Reorder by pressing and holding a row — the up/down arrows are gone.',
-    'Turning a superset off now fully clears it.',
-    'A small ⓘ in the exercise menu explains supersets and drop sets.',
-    'The tab bar tucks away when the keyboard opens.',
-    'Every menu slides closed smoothly, however you close it.',
-  ]},
-  {v:'0.9.3', date:'2026-07-06', items:[
+    'Turning a superset off now fully clears it.']},
+  {v:'0.9.3', date:'2026-07-06',
+   new:[
+    'Replace exercise swaps the exercise but keeps everything you logged.',
+    'Reordering got its own menu — drag or nudge the full list.'],
+   better:[
+    'Set, Drop set and Superset buttons sit right on the exercise card.',
+    'Swipe RIGHT to close menus — pulling down from the top still works.',
+    'The revealed buttons are small round icons that match the app.',
+    'Menu rows are slimmer.'],
+   fixed:[
     'Swiping back from an open Delete or Copy stops at the middle.',
     'Short accidental swipes no longer trigger anything.',
-    'The revealed buttons are small round icons that match the app.',
-    'Swipe RIGHT to close menus — pulling down from the top still works.',
-    'Set, Drop set and Superset buttons sit right on the exercise card.',
-    'Reordering got its own menu — drag or nudge the full list.',
-    'Replace exercise swaps the exercise but keeps everything you logged.',
-    'Lists scroll all the way past the keyboard.',
-    'Menu rows are slimmer.',
-  ]},
-  {v:'0.9.2', date:'2026-07-06', items:[
+    'Lists scroll all the way past the keyboard.']},
+  {v:'0.9.2', date:'2026-07-06',
+   new:[
     'New Home tab: a start button, your routines, and your last workout.',
-    'The app never drops you straight back into an old workout.',
-    'A forgotten workout stops itself an hour after the last touch — an empty one is quietly discarded.',
+    'A forgotten workout stops itself an hour after the last touch — an empty one is quietly discarded.'],
+   better:[
     'Swiping rebuilt: quick flicks work, scrolling isn\'t grabbed, tapping anywhere closes an open row.',
-    'Menus can be pulled down by their top edge to close.',
-    'Month headings in the exercise History list.',
     'Personal records got their own look — best lift up top, rep ladder underneath.',
-    'More-tab scrolling no longer sticks; the line under weight and reps boxes is gone.',
-  ]},
-  {v:'0.9.1', date:'2026-07-05', items:[
+    'The app never drops you straight back into an old workout.',
+    'Menus can be pulled down by their top edge to close.',
+    'Month headings in the exercise History list.'],
+   fixed:[
+    'More-tab scrolling no longer sticks; the line under weight and reps boxes is gone.']},
+  {v:'0.9.1', date:'2026-07-05',
+   new:[
     'Swipe LEFT: the row stops with a red Remove/Delete on the right.',
-    'Swipe a set RIGHT: it stops with an orange Copy on the left.',
+    'Swipe a set RIGHT: it stops with an orange Copy on the left.'],
+   better:[
     'Nothing happens from the swipe itself — you tap the button.',
-    'Removed the long underline under the weight and reps boxes.',
-  ]},
-  {v:'0.9.0', date:'2026-07-05', items:[
+    'Removed the long underline under the weight and reps boxes.']},
+  {v:'0.9.0', date:'2026-07-05',
+   better:[
+    'Sett now has an automated test suite that runs before every release.'],
+   fixed:[
     'Safety fixes from a full bug hunt, before new features land.',
-    'Starting a new workout over one in progress warns instead of wiping it.',
     'Workouts logged in the same minute no longer tangle — deleting one could delete both.',
+    'Starting a new workout over one in progress warns instead of wiping it.',
     'Fixed dead buttons on exercises with apostrophes, like Farmer\'s Walk.',
-    'Broken backups are repaired automatically on restore.',
-    'Sett now has an automated test suite that runs before every release.',
-  ]},
-  {v:'0.8.1', date:'2026-07-05', items:[
+    'Broken backups are repaired automatically on restore.']},
+  {v:'0.8.1', date:'2026-07-05',
+   better:[
     'The workout screen really looks like RepCount now — compact set rows, numbers sitting to the left.',
     'History, Charts and Personal-records buttons are back on the exercise card.',
-    'Swiping shows a proper coloured button: orange Copy, red Remove.',
-  ]},
-  {v:'0.8.0', date:'2026-07-05', items:[
-    'Emoji in menus and buttons replaced with clean line icons.',
-    'The Routines screen shows only real routines — the history list left.',
+    'Swiping shows a proper coloured button: orange Copy, red Remove.']},
+  {v:'0.8.0', date:'2026-07-05',
+   new:[
     'Repeat a past workout from Log — last time\'s numbers show as faint hints you type over.',
     '"Save as routine" turns any past workout into a proper routine.',
-    'Workouts show their start and end times.',
     'Swipe a set to copy it, an exercise to remove it.',
+    'Workouts show their start and end times.'],
+   better:[
+    'The Routines screen shows only real routines — the history list left.',
     'The rest timer moved to the top corner.',
     'Leaner set rows — more fits on screen.',
-  ]},
-  {v:'0.7.0', date:'2026-07-05', items:[
+    'Emoji in menus and buttons replaced with clean line icons.']},
+  {v:'0.7.0', date:'2026-07-05',
+   better:[
     'A calmer workout screen — actions tucked into ⋯ menus.',
-    'More compact weight and reps inputs.',
-    'Smoother transitions; dragging opens a gap where the exercise will land.',
     'Per-measure statistics that make sense — bodyweight shows range and change.',
-    'Fixed the rest-timer bar sitting too low and a More-tab layout jump.',
-  ]},
-  {v:'0.6.0', date:'2026-07-05', items:[
+    'More compact weight and reps inputs.',
+    'Smoother transitions; dragging opens a gap where the exercise will land.'],
+   fixed:[
+    'Fixed the rest-timer bar sitting too low and a More-tab layout jump.']},
+  {v:'0.6.0', date:'2026-07-05',
+   new:[
     'Saved routines with target weights and rep ranges per set.',
-    'Targets show as faint placeholders while logging — type your numbers over them.',
-    'Supersets inside routines; "Save as routine" from a live workout.',
     'A rest timer between sets — auto-starts, −15/+15, chime.',
+    'Supersets inside routines; "Save as routine" from a live workout.',
     'Drag exercises by the ⠿ handle to reorder.',
-    'A friendly first-time welcome: import a CSV or start fresh.',
-    'Pages slide as you move between tabs.',
-  ]},
-  {v:'0.5.0', date:'2026-07-05', items:[
+    'Targets show as faint placeholders while logging — type your numbers over them.',
+    'A friendly first-time welcome: import a CSV or start fresh.'],
+   better:[
+    'Pages slide as you move between tabs.']},
+  {v:'0.5.0', date:'2026-07-05',
+   new:[
     'Log is your workout history; Routines is its own tab with popular splits.',
     'New Settings screen: themes, strength ranks, your data, updates.',
-    'Strength ranks can be turned off entirely.',
     'The app updates itself when you open it.',
-    'Fresh installs start empty — no demo data.',
-  ]},
-  {v:'0.4.0', date:'2026-07-05', items:[
-    'Sheets have a clear close button.',
-    'Labelled drop-set and superset controls — tap again to undo.',
-    'Notes sit on their own line, nothing is cut off.',
+    'Strength ranks can be turned off entirely.'],
+   better:[
+    'Fresh installs start empty — no demo data.']},
+  {v:'0.4.0', date:'2026-07-05',
+   new:[
     'New colour themes under Appearance.',
     'Male, female or unisex strength standards.',
-    'The changelog is tucked away.',
-  ]},
-  {v:'0.3.0', date:'2026-07-05', items:[
-    'Tap any overall stat to see its trend over time.',
+    'Labelled drop-set and superset controls — tap again to undo.'],
+   better:[
+    'Sheets have a clear close button.',
+    'Notes sit on their own line, nothing is cut off.',
+    'The changelog is tucked away.']},
+  {v:'0.3.0', date:'2026-07-05',
+   new:[
     'History, Charts and Personal Records for every exercise.',
     'Past workouts can be edited, including start and end times.',
-    'Calendar-style date badges in History.',
-  ]},
-  {v:'0.2.0', date:'2026-07-05', items:[
+    'Tap any overall stat to see its trend over time.'],
+   better:[
+    'Calendar-style date badges in History.']},
+  {v:'0.2.0', date:'2026-07-05',
+   new:[
     'Animated visuals for every exercise — muscles, equipment, instructions.',
     'A browsable catalog of 873 exercises.',
-    'More lifts ranked; richer stats.',
-    'Reorder exercises while logging; CSV export.',
-  ]},
-  {v:'0.1.0', date:'2026-07-05', items:[
+    'Reorder exercises while logging; CSV export.'],
+   better:[
+    'More lifts ranked; richer stats.']},
+  {v:'0.1.0', date:'2026-07-05',
+   new:[
     'First version: log workouts with supersets and drop sets.',
     'Full history, exercise library with form notes, records and estimated 1RM.',
     'Liftoff-style strength ranks and stats.',
     'Imports RepCount CSV exports.',
-    'Installs on iPhone as a home-screen app that works offline.',
-  ]},
+    'Installs on iPhone as a home-screen app that works offline.']}
 ];
 const KEY='sett:store';
 /* Colour themes — all dark (gym-friendly), only accent + surface shades vary,
@@ -1237,7 +1314,7 @@ const STRINGS={
     'st.bwUnlock':'Log your bodyweight in a workout to unlock strength ranks.',
     'st.frame.week':'Week','st.frame.month':'Month','st.frame.year':'Year','st.frame.all':'All',
     'st.strip.week':'This week','st.strip.month':'This month','st.strip.year':'This year','st.strip.all':'All time',
-    'st.workouts':'workouts','st.volume':'volume','st.volumeTitle':'Volume','st.tapBar':'tap a bar',
+    'st.workouts':'workouts','st.volume':'volume','st.volumeTitle':'Volume','st.tapBar':'tap a bar','st.whole':'Whole timeline','st.noneIn':'No workouts in this period.','st.avgLen':'avg time','st.vsPrev':'Compared with the one before','st.live':'In progress',
     'st.muscleBalance':'Muscle balance','st.noVolFrame':'No volume logged in this timeframe.',
     'st.rest':'rest','st.balanceFoot':'Share of working volume by primary muscle group.',
     'st.recentRecords':'Recent records','st.was':'was','st.first':'first',
@@ -1257,26 +1334,20 @@ const STRINGS={
     'ex.secondary':'secondary','ex.nothingHere':'Nothing here','ex.noneInGroup':'No exercises in this group yet.',
     'ex.recent':'Recent','ex.secondaryPlus':'+{0} secondary',
     // Settings
-    'set.appearance':'Appearance','set.workout':'Workout','set.yourData':'Your data','set.updates':'Updates and about',
-    'set.theme':'{0} theme','set.language':'Language',
+    'set.training':'Training','set.appData':'App and data','set.helpUpd':'Help and updates','set.restBetween':'Rest between sets','set.restSelf':'Start rest by itself','set.warmRow':'Count warmup sets','set.warmSub':'In volume, records and ranks','set.plateSub':'Bar and plates','set.stdSub':'{0} standard','set.gymsMach':'Gyms and machines','u.gym.one':'gym','u.gym.many':'gyms','set.backup':'Backup','set.lastBackup':'Last backup','set.backupSub':'The file holds everything in Sett. Save it somewhere other than this phone, so a lost phone does not mean lost workouts.','set.bkToday':'Today','set.bkYest':'Yesterday','set.bkDays':'{0} days ago','set.bkNever':'Not yet','set.impExp':'Import and export','set.csvSub':'CSV is for Excel and doesn’t keep supersets or drop sets. To move everything, use Backup instead.','set.sendFb':'Send feedback','set.updSelf':'Update by itself','set.whatsNew':'What’s new','set.older':'Older versions','cl.new':'New features','cl.better':'Improvements','cl.fixed':'Bug fixes','set.onlyPhone':'saved only on this phone',
+    'set.language':'Language',
     'set.strengthRanks':'Strength ranks','set.ranksSub':'Liftoff-style tiers for your big lifts. Turn off if you would rather just track the numbers.',
-    'set.standard':'Standard','set.restTimer':'Rest timer',
-    'set.restAutoOn':'A rest countdown starts automatically each time you complete a set with ✓. You can also start it yourself with the timer button in the top corner of the workout.',
-    'set.restAutoOff':'Start the rest timer yourself with the timer button in the top corner of the workout.',
-    'set.defaultRest':'Default rest','set.countWarm':'Count warmup sets in stats',
-    'set.warmOn':'Warmup sets count toward volume, records, e1RM and ranks.',
-    'set.warmOff':'Warmup sets (marked W) are left out of volume, records, e1RM and ranks. Turn on to include them.',
-    'set.workoutSum':'Rest {0} · ranks {1} · warmups {2}','set.on':'on','set.off':'off',
-    'set.dataIntro':'Everything lives on this device only — nothing is uploaded anywhere. The JSON backup saves everything; the CSV export is for Excel and doesn\'t keep supersets or drop sets.',
+    'set.standard':'Standard',
+    'set.on':'on','set.off':'off',
     'set.importCsv':'Import RepCount CSV','set.importBundled':'Import bundled local CSV',
     'set.exportJson':'Export backup (JSON)','set.exportCsv':'Export CSV (Excel / RepCount format)','set.restore':'Restore backup',
     'set.reviewGroups':'Review muscle groups','set.reviewDisagree':'{0} {1} disagree with the linked visual’s group.','set.reviewNow':'Review now',
     'set.dangerZone':'Danger zone','set.deleteAll':'Delete all data on this device',
-    'set.dataSum':'Import, export, restore','set.toReview':'{0} to review',
-    'set.updatesTitle':'Updates','set.updOn':'Sett updates itself to the newest version when you open it online.',
+    'set.toReview':'{0} to review',
+    'set.updOn':'Sett updates itself to the newest version when you open it online.',
     'set.updOff':'Auto-update is off — check manually below.','set.checkNow':'Check for updates now',
     'set.about':'About','set.aboutLine':'Sett v{0} · {1}','set.aboutRanksOff':'ranks off','set.aboutStandards':'{0} strength standards',
-    'set.changelog':'Changelog','set.updSum':'v{0} · auto-update {1}',
+    
     'set.wipeQ':'Delete everything?','set.wipeMsg':'All workouts and exercises stored on this device will be deleted. This cannot be undone.',
     'set.wipeConfirm':'Delete everything','set.wipeReally':'Really sure?','set.wipeReallyMsg':'Export a backup first if in doubt.','set.wipeDone':'All data deleted',
     // toasts
@@ -1306,7 +1377,7 @@ const STRINGS={
     'xm.infoAria':'What do these mean?',
     'xm.ssExplain':'<b>Superset</b> — two exercises done back to back with no rest between; link an exercise to the one above it.',
     'xm.dropExplain':'<b>Drop set</b> — a set done right after the previous one at a lower weight, no rest; it shows the D mark.',
-    'xm.notesPh':'Notes for this exercise (grip, tempo, machine setting…)',
+    'xm.notesPh':'Note for today (how it felt, grip, seat height…)','sm.notePh':'Note for this set','note.last':'Last time: {0}',
     'xm.unlinkSS':'Unlink from superset','xm.linkSS':'Superset with exercise above',
     'xm.replace':'Replace exercise','xm.remove':'Remove exercise',
     'xm.howto':'How to perform','xm.substitute':'Substitute exercise',   // F86 / F87
@@ -1335,6 +1406,11 @@ const STRINGS={
     'live.newE1':'New e1RM record — {0} kg','live.newReps':'New reps record — {0} reps','live.was':', was {0}',
     'live.try':'▲ try {0}','live.tryReps':'▲ try {0} reps','live.last':' · last: ','live.next':'Next: ',
     // F91 gyms + F92 rename (R28)
+    'mc.which':'Which machine?','mc.at':'{0} at {1}','mc.pick':'Machine','mc.notSet':'Not set','mc.never':'not used yet',
+    'mc.add':'+ Add machine','mc.addTitle':'New machine','mc.namePh':'e.g. Functional trainer','mc.exists':'This gym already has a machine with that name',
+    'mc.sub':'Numbers and records are kept apart for each machine. Older sets with no machine count for all of them.',
+    'mc.hide':'Hide the machine tag for this exercise','mc.last':' · last on this machine: ','mc.first':' · first time on this machine',
+    'mc.all':'All machines','mc.list':'Machines','mc.editTitle':'Edit machine','mc.delete':'Delete machine','mc.deleteMsg':'Its sets stay in your log, just without a machine.',
     'gym.where':'Where are you training?','gym.none':'No gym','gym.lastHint':'{0} is where you trained last time.',
     'gym.add':'+ Add gym','gym.addTitle':'New gym','gym.namePh':'Gym name','gym.save':'Save',
     'gym.exists':'You already have a gym with that name','gym.at':'at {0}','gym.firstHere':' · first time here',
@@ -1346,13 +1422,13 @@ const STRINGS={
     'gym.neverSub':'One history across every gym.',
     'gym.editTitle':'Edit gym','gym.delete':'Delete gym','gym.deleteQ':'Delete {0}?',
     'gym.deleteMsg':'Its {0} stay in your log, just without a gym.',
-    'set.gyms':'Gyms','set.gymsSum':'{0} gyms',
     'set.gymsSub':'Tap a gym to rename or delete it. Deleting a gym keeps its workouts; they just lose the tag.',
     'set.imgsAll':'Offline: pictures for all {0} of your exercises are saved on this phone.',
     'set.imgsSome':'Offline: pictures for {0} of {1} exercises saved so far — the rest download next time you open Sett online.',
-    'set.feedback':'Feedback','fb.sum':'Report a bug or idea','fb.sumUnsent':'{0} unsent',
+    'fb.stSent':'Sent','fb.stFixed':'Fixed in v{0}','fb.stAdded':'Added in v{0}','fb.st_planned':'Planned','fb.st_testing':'Being tested','fb.st_no':'Not planned','fb.older':'Older ({0})','fb.newsFixed':'A bug you reported is fixed','fb.newsAdded':'An idea you sent in was added','fb.newsNo':'There’s an answer to your feedback','fb.newsMany':'{0} of your reports have news','u.update.one':'update','u.update.many':'updates',
+    'fb.sumUnsent':'{0} unsent',
     'fb.bug':'Bug','fb.idea':'Idea','fb.ph':'What happened, or what would you like?',
-    'fb.save':'Save note','fb.saved':'Note saved','fb.savedLater':'Saved — send it from Settings → Feedback',
+    'fb.save':'Save note','fb.saved':'Note saved','fb.savedLater':'Saved — send it from Settings → Send feedback',
     'fb.intro':'Notes stay on this phone until you send them.',
     'fb.to':'Send to','fb.toPh':'your@email.com','fb.send':'Send unsent notes by email ({0})',
     'fb.sendSub':'Opens your mail app with every unsent note. Nothing leaves your phone until you press send there. Add screenshots to the email if they help.',
@@ -1436,7 +1512,7 @@ const STRINGS={
     'plate.title':'Plate calculator','plate.putEach':'Put these on each side',
     'plate.justBar':'Just the bar — no plates','plate.short':'{0} kg short — closest your plates reach',
     'plate.tapAdjust':'Tap to adjust your plates',
-    'plate.manage':'Manage equipment','plate.countBar':'Count the bar',
+    'plate.countBar':'Count the bar',
     'plate.countBarOn':'The weight you log includes the bar — it’s subtracted before showing plates per side.',
     'plate.countBarOff':'The weight you log is the plates only — the bar isn’t counted.',
     'plate.barWeight':'Bar weight','plate.plates':'Available plates',
@@ -1450,8 +1526,7 @@ const STRINGS={
     'con.streak':'{0}-week streak','con.noStreak':'No streak yet',
     'con.streakNone':'Train {0}× this week to start a streak',
     'con.thisWeekN':'{0} {1} this week','con.less':'Less','con.more':'More','con.year':'Last 52 weeks',
-    'set.weeklyGoal':'Weekly goal','set.week':'week',
-    'set.weeklyGoalSub':'Workouts per week for your consistency ring and streak.',
+    'set.weeklyGoal':'Weekly goal',
   },
   no:{
     'tab.home':'Hjem','tab.log':'Logg','tab.routines':'Rutiner','tab.stats':'Statistikk','tab.exercises':'Øvelser','tab.settings':'Innstillinger',
@@ -1512,7 +1587,7 @@ const STRINGS={
     'st.bwUnlock':'Logg kroppsvekta i en økt for å låse opp styrkeranger.',
     'st.frame.week':'Uke','st.frame.month':'Måned','st.frame.year':'År','st.frame.all':'Alt',
     'st.strip.week':'Denne uka','st.strip.month':'Denne måneden','st.strip.year':'I år','st.strip.all':'Hele tida',
-    'st.workouts':'økter','st.volume':'volum','st.volumeTitle':'Volum','st.tapBar':'trykk på en søyle',
+    'st.workouts':'økter','st.volume':'volum','st.volumeTitle':'Volum','st.tapBar':'trykk på en søyle','st.whole':'Hele tidslinja','st.noneIn':'Ingen økter i denne perioden.','st.avgLen':'snittid','st.vsPrev':'Mot perioden før','st.live':'Pågår',
     'st.muscleBalance':'Muskelbalanse','st.noVolFrame':'Ingen volum logget i denne perioden.',
     'st.rest':'resten','st.balanceFoot':'Andel av arbeidsvolum per primær muskelgruppe.',
     'st.recentRecords':'Siste rekorder','st.was':'var','st.first':'første',
@@ -1528,26 +1603,20 @@ const STRINGS={
     'ex.noneTitle':'Ingen øvelser ennå','ex.noneSub':'Bla i katalogen eller legg til dine egne med knappene over.',
     'ex.secondary':'sekundær','ex.nothingHere':'Ingenting her','ex.noneInGroup':'Ingen øvelser i denne gruppen ennå.',
     'ex.recent':'Nylig','ex.secondaryPlus':'+{0} sekundær',
-    'set.appearance':'Utseende','set.workout':'Trening','set.yourData':'Dine data','set.updates':'Oppdateringer og om',
-    'set.theme':'{0}-tema','set.language':'Språk',
+    'set.training':'Trening','set.appData':'App og data','set.helpUpd':'Hjelp og oppdateringer','set.restBetween':'Pause mellom sett','set.restSelf':'Start pause automatisk','set.warmRow':'Tell oppvarmingssett','set.warmSub':'I volum, rekorder og ranger','set.plateSub':'Stang og skiver','set.stdSub':'Standard: {0}','set.gymsMach':'Gym og maskiner','u.gym.one':'gym','u.gym.many':'gym','set.backup':'Sikkerhetskopi','set.lastBackup':'Siste sikkerhetskopi','set.backupSub':'Filen inneholder alt i Sett. Lagre den et annet sted enn på telefonen, så mister du ikke øktene om du mister telefonen.','set.bkToday':'I dag','set.bkYest':'I går','set.bkDays':'{0} dager siden','set.bkNever':'Ikke ennå','set.impExp':'Import og eksport','set.csvSub':'CSV er for Excel og beholder ikke supersett eller dropsett. Bruk Sikkerhetskopi for å flytte alt.','set.sendFb':'Send tilbakemelding','set.updSelf':'Oppdater automatisk','set.whatsNew':'Nytt i Sett','set.older':'Eldre versjoner','cl.new':'Nye funksjoner','cl.better':'Forbedringer','cl.fixed':'Feilrettinger','set.onlyPhone':'lagres bare på denne telefonen',
+    'set.language':'Språk',
     'set.strengthRanks':'Styrkeranger','set.ranksSub':'Liftoff-stil tiere for de store løftene dine. Skru av om du heller vil bare følge tallene.',
-    'set.standard':'Standard','set.restTimer':'Pausetimer',
-    'set.restAutoOn':'En pausenedtelling starter automatisk hver gang du fullfører et sett med ✓. Du kan også starte den selv med timerknappen øverst i hjørnet av økta.',
-    'set.restAutoOff':'Start pausetimeren selv med timerknappen øverst i hjørnet av økta.',
-    'set.defaultRest':'Standard pause','set.countWarm':'Tell oppvarmingssett i statistikk',
-    'set.warmOn':'Oppvarmingssett teller mot volum, rekorder, e1RM og ranger.',
-    'set.warmOff':'Oppvarmingssett (merket W) holdes utenfor volum, rekorder, e1RM og ranger. Skru på for å ta dem med.',
-    'set.workoutSum':'Pause {0} · ranger {1} · oppvarming {2}','set.on':'på','set.off':'av',
-    'set.dataIntro':'Alt ligger kun på denne enheten — ingenting lastes opp noe sted. JSON-sikkerhetskopien lagrer alt; CSV-eksporten er for Excel og beholder ikke supersett eller dropsett.',
+    'set.standard':'Standard',
+    'set.on':'på','set.off':'av',
     'set.importCsv':'Importer RepCount-CSV','set.importBundled':'Importer innebygd lokal CSV',
     'set.exportJson':'Eksporter sikkerhetskopi (JSON)','set.exportCsv':'Eksporter CSV (Excel / RepCount-format)','set.restore':'Gjenopprett sikkerhetskopi',
     'set.reviewGroups':'Se over muskelgrupper','set.reviewDisagree':'{0} {1} stemmer ikke med gruppa til den koblede figuren.','set.reviewNow':'Se over nå',
     'set.dangerZone':'Faresone','set.deleteAll':'Slett alle data på denne enheten',
-    'set.dataSum':'Importer, eksporter, gjenopprett','set.toReview':'{0} å se over',
-    'set.updatesTitle':'Oppdateringer','set.updOn':'Sett oppdaterer seg selv til nyeste versjon når du åpner den på nett.',
+    'set.toReview':'{0} å se over',
+    'set.updOn':'Sett oppdaterer seg selv til nyeste versjon når du åpner den på nett.',
     'set.updOff':'Auto-oppdatering er av — sjekk manuelt under.','set.checkNow':'Sjekk etter oppdateringer nå',
     'set.about':'Om','set.aboutLine':'Sett v{0} · {1}','set.aboutRanksOff':'ranger av','set.aboutStandards':'{0} styrkestandarder',
-    'set.changelog':'Endringslogg','set.updSum':'v{0} · auto-oppdatering {1}',
+    
     'set.wipeQ':'Slette alt?','set.wipeMsg':'Alle økter og øvelser lagret på denne enheten blir slettet. Dette kan ikke angres.',
     'set.wipeConfirm':'Slett alt','set.wipeReally':'Helt sikker?','set.wipeReallyMsg':'Eksporter en sikkerhetskopi først om du er i tvil.','set.wipeDone':'Alle data slettet',
     'toast.ranksOn':'Ranger på','toast.ranksHidden':'Ranger skjult',
@@ -1572,7 +1641,7 @@ const STRINGS={
     'xm.infoAria':'Hva betyr disse?',
     'xm.ssExplain':'<b>Supersett</b> — to øvelser rett etter hverandre uten pause; koble en øvelse til den over.',
     'xm.dropExplain':'<b>Dropsett</b> — et sett rett etter det forrige med lavere vekt, uten pause; det vises med D-merket.',
-    'xm.notesPh':'Notater for denne øvelsen (grep, tempo, maskininnstilling…)',
+    'xm.notesPh':'Notat for i dag (hvordan det kjentes, grep, setehøyde…)','sm.notePh':'Notat for dette settet','note.last':'Forrige gang: {0}',
     'xm.unlinkSS':'Koble fra supersett','xm.linkSS':'Supersett med øvelsen over',
     'xm.replace':'Bytt øvelse','xm.remove':'Fjern øvelse',
     'xm.howto':'Slik utfører du','xm.substitute':'Bytt til lignende',   // F86 / F87
@@ -1596,6 +1665,11 @@ const STRINGS={
     'live.newE1':'Ny e1RM-rekord — {0} kg','live.newReps':'Ny reps-rekord — {0} reps','live.was':', var {0}',
     'live.try':'▲ prøv {0}','live.tryReps':'▲ prøv {0} reps','live.last':' · sist: ','live.next':'Neste: ',
     // F91 gym + F92 nytt navn (R28)
+    'mc.which':'Hvilken maskin?','mc.at':'{0} på {1}','mc.pick':'Maskin','mc.notSet':'Ikke valgt','mc.never':'ikke brukt ennå',
+    'mc.add':'+ Legg til maskin','mc.addTitle':'Ny maskin','mc.namePh':'f.eks. Functional trainer','mc.exists':'Dette gymmet har allerede en maskin med det navnet',
+    'mc.sub':'Tall og rekorder holdes atskilt for hver maskin. Eldre sett uten maskin teller for alle.',
+    'mc.hide':'Skjul maskinmerket for denne øvelsen','mc.last':' · sist på denne maskinen: ','mc.first':' · første gang på denne maskinen',
+    'mc.all':'Alle maskiner','mc.list':'Maskiner','mc.editTitle':'Rediger maskin','mc.delete':'Slett maskin','mc.deleteMsg':'Settene blir værende i loggen, bare uten maskin.',
     'gym.where':'Hvor trener du?','gym.none':'Ingen gym','gym.lastHint':'{0} er der du trente sist.',
     'gym.add':'+ Legg til gym','gym.addTitle':'Nytt gym','gym.namePh':'Navn på gymmet','gym.save':'Lagre',
     'gym.exists':'Du har allerede et gym med det navnet','gym.at':'på {0}','gym.firstHere':' · første gang her',
@@ -1607,13 +1681,13 @@ const STRINGS={
     'gym.neverSub':'Én historikk på tvers av alle gym.',
     'gym.editTitle':'Rediger gym','gym.delete':'Slett gym','gym.deleteQ':'Slette {0}?',
     'gym.deleteMsg':'De {0} blir værende i loggen, bare uten gym.',
-    'set.gyms':'Gym','set.gymsSum':'{0} gym',
     'set.gymsSub':'Trykk på et gym for å endre navn eller slette det. Sletter du et gym, beholdes øktene – de mister bare merket.',
     'set.imgsAll':'Frakoblet: bilder for alle {0} øvelsene dine er lagret på telefonen.',
     'set.imgsSome':'Frakoblet: bilder for {0} av {1} øvelser er lagret så langt – resten lastes ned neste gang du åpner Sett på nett.',
-    'set.feedback':'Tilbakemelding','fb.sum':'Meld fra om feil eller ideer','fb.sumUnsent':'{0} ikke sendt',
+    'fb.stSent':'Sendt','fb.stFixed':'Fikset i v{0}','fb.stAdded':'Lagt til i v{0}','fb.st_planned':'Planlagt','fb.st_testing':'Testes nå','fb.st_no':'Ikke planlagt','fb.older':'Eldre ({0})','fb.newsFixed':'En feil du meldte fra om er fikset','fb.newsAdded':'En idé du sendte inn er lagt til','fb.newsNo':'Du har fått svar på tilbakemeldingen din','fb.newsMany':'Det er nytt om {0} av meldingene dine','u.update.one':'nyhet','u.update.many':'nyheter',
+    'fb.sumUnsent':'{0} ikke sendt',
     'fb.bug':'Feil','fb.idea':'Idé','fb.ph':'Hva skjedde, eller hva ønsker du deg?',
-    'fb.save':'Lagre notat','fb.saved':'Notat lagret','fb.savedLater':'Lagret – send det fra Innstillinger → Tilbakemelding',
+    'fb.save':'Lagre notat','fb.saved':'Notat lagret','fb.savedLater':'Lagret – send det fra Innstillinger → Send tilbakemelding',
     'fb.intro':'Notatene blir på telefonen til du sender dem.',
     'fb.to':'Send til','fb.toPh':'din@epost.no','fb.send':'Send usendte notater på e-post ({0})',
     'fb.sendSub':'Åpner e-postappen med alle usendte notater. Ingenting forlater telefonen før du trykker send der. Legg ved skjermbilder i e-posten hvis det hjelper.',
@@ -1687,7 +1761,7 @@ const STRINGS={
     'plate.title':'Vektskive-kalkulator','plate.putEach':'Sett disse på hver side',
     'plate.justBar':'Bare stanga — ingen skiver','plate.short':'{0} kg for lite — nærmest med skivene dine',
     'plate.tapAdjust':'Trykk for å justere skivene',
-    'plate.manage':'Administrer utstyr','plate.countBar':'Tell med stanga',
+    'plate.countBar':'Tell med stanga',
     'plate.countBarOn':'Vekta du logger inkluderer stanga — den trekkes fra før skivene per side vises.',
     'plate.countBarOff':'Vekta du logger er kun skivene — stanga telles ikke med.',
     'plate.barWeight':'Stangvekt','plate.plates':'Tilgjengelige skiver',
@@ -1701,8 +1775,7 @@ const STRINGS={
     'con.streak':'{0} uker på rad','con.noStreak':'Ingen streak enda',
     'con.streakNone':'Tren {0} ganger denne uka for å starte en streak',
     'con.thisWeekN':'{0} {1} denne uka','con.less':'Mindre','con.more':'Mer','con.year':'Siste 52 uker',
-    'set.weeklyGoal':'Ukesmål','set.week':'uke',
-    'set.weeklyGoalSub':'Antall økter per uke for konsistensringen og streaken.',
+    'set.weeklyGoal':'Ukesmål',
   },
 };
 function lang(){return (store&&store.settings&&store.settings.lang==='no')?'no':'en';}
@@ -1783,13 +1856,52 @@ function gymTracked(name){
   const m=store&&store.ex&&store.ex[name];if(!m)return false;
   if(m.gymTrack==='on')return true;
   if(m.gymTrack==='off')return false;
+  if(m.machTag==='on')return true;                // F104: differs by machine → differs by gym
   const c=m.vid&&typeof CAT_BY_ID!=='undefined'?CAT_BY_ID[m.vid]:null;
   return !!c&&(c.q==='machine'||c.q==='cable');
 }
 /* the gym scope the LIVE logger uses for one exercise: the workout's gym when the
    exercise is gym-tracked, else null (= no filter, all history). */
 function liveGym(name){const a=store&&store.active;return a&&a.gym&&gymTracked(name)?a.gym:null;}
+/* ============ F104 machines (R32, 2026-12-30; owner: "differentiate between different
+   cable machines at one gym"). A gym carries machines:[{id,name}], a workout entry
+   carries mach:<id>. A history SCOPE is one id: null = everything, a gym id, or a
+   machine id (= that machine + unmarked sets, inside its own gym). Every lookup
+   that took a gym id takes any scope. */
+const newMid=()=>'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function gymMachines(gid){const g=gyms().find(x=>x.id===gid);return g&&Array.isArray(g.machines)?g.machines:[];}
+function machOf(id){if(!id)return null;for(const g of gyms())for(const m of gymMachines(g.id))if(m.id===id)return {id,name:m.name,gym:g.id};return null;}
+function machName(id){const m=machOf(id);return m?m.name:'';}
+/* cable exercises by default; others once you pick a machine for them */
+function machTracked(name){
+  const m=store&&store.ex&&store.ex[name];if(!m||m.machTag==='off')return false;
+  if(m.machTag==='on')return true;
+  const c=m.vid&&typeof CAT_BY_ID!=='undefined'?CAT_BY_ID[m.vid]:null;
+  return !!c&&c.q==='cable';
+}
+/* the scope one LIVE entry compares against: its machine, else the gym rule */
+function entryScope(e){return e&&e.mach&&machOf(e.mach)?e.mach:liveGym(e.name);}
+/* the machine this exercise was last done on at that gym */
+function lastMachine(name,gid){
+  for(const w of (store.workouts||[]))if(w.gym===gid)for(const e of w.entries)
+    if(e.name===name&&e.sets.length&&e.mach){const m=machOf(e.mach);if(m&&m.gym===gid)return e.mach;}
+  return null;
+}
+/* start an entry on its last machine; true = one was set */
+function seedMachine(e){
+  const a=store.active;if(!a||!a.gym||e.mach||!machTracked(e.name))return false;
+  const k=lastMachine(e.name,a.gym);if(!k)return false;
+  e.mach=k;return true;
+}
+/* new ghosts for the sets you haven't touched (not typed, not done, not drop) */
+function reseedGhosts(e){
+  const sc=entryScope(e);
+  e.sets.forEach((s,si)=>{if(s.w==null&&s.r==null&&!s.done&&!s.drop)s.tgt=prevSessionSet(e.name,si,sc)||s.tpl||null;});
+}
+function seedMachines(){for(const e of store.active.entries)if(seedMachine(e))reseedGhosts(e);}
 function inGym(w,g){return !g||!w.gym||w.gym===g;}
+/* one entry against a scope (m = machOf(g), looked up once by the caller) */
+function inScope(w,e,g,m){return m?inGym(w,m.gym)&&(!e.mach||e.mach===g):inGym(w,g);}
 /* the gym of your most recent tagged workout that still exists in the list */
 function lastGym(){for(const w of (store.workouts||[]))if(w.gym&&gymName(w.gym))return w.gym;return null;}
 /* G6: the gyms this exercise was done at, newest-first, each with its last date */
@@ -1839,6 +1951,7 @@ function normalizeStore(){
     o.entries=o.entries.filter(e=>e&&typeof e==='object'&&!Array.isArray(e));
     if(o.entries.length!==n)changed=true;
     for(const e of o.entries)if(!Array.isArray(e.sets)){e.sets=[];changed=true;}
+    for(const e of o.entries)if('mach' in e&&typeof e.mach!=='string'){delete e.mach;changed=true;}   // F104
   };
   for(const w of store.workouts){if(!w.id||seen.has(w.id)){w.id=newWid();changed=true;}seen.add(w.id);
     /* B4 (sweep 2026-07-06): a hand-edited backup can lack entries/sets arrays —
@@ -1849,6 +1962,10 @@ function normalizeStore(){
      or "+ Add gym" in the picker); a restored backup carries its list. No gym
      names ship in code: the deploy repo is public (owner call, 2026-09-24). */
   if(!Array.isArray(store.settings.gyms))store.settings.gyms=[];
+  for(const g of store.settings.gyms)if(g&&'machines' in g){                       // F104
+    if(!Array.isArray(g.machines)){delete g.machines;changed=true;continue;}
+    const n=g.machines.length;g.machines=g.machines.filter(m=>m&&typeof m.id==='string'&&typeof m.name==='string');
+    if(g.machines.length!==n)changed=true;}
   /* R29: feedback notes — keep only well-formed ones (a hand-edited backup must
      never break the Feedback section) */
   if(!Array.isArray(store.feedback))store.feedback=[];
@@ -2126,9 +2243,10 @@ function setWorkoutGym(id){
   const a=store.active;if(!a)return;
   const prev=a.gym||null;id=id||null;
   if(id)a.gym=id;else delete a.gym;
-  if(prev!==id&&!a.editing)
-    for(const e of a.entries){if(!gymTracked(e.name))continue;
-      e.sets.forEach((s,si)=>{if(s.w==null&&s.r==null&&!s.done&&!s.drop)s.tgt=prevSessionSet(e.name,si,id)||s.tpl||null;});}
+  if(prev!==id)for(const e of a.entries){
+    delete e.mach;                                 // F104: a machine belongs to one gym
+    if(a.editing)continue;
+    seedMachine(e);if(gymTracked(e.name)||e.mach)reseedGhosts(e);}
   save();render();
 }
 function gymChipHtml(){
@@ -2159,6 +2277,8 @@ function editGym(id){
   openModal('<h2>'+T('gym.editTitle')+'</h2>'+
     '<input id="gymname" style="width:100%;margin:12px 0" maxlength="40" value="'+esc(g.name)+'">'+
     '<button class="btn primary wide" data-g="'+esc(id)+'" onclick="saveGymName(this.dataset.g)">'+T('gym.save')+'</button>'+
+    '<div class="card" style="margin:12px 0 0"><h3>'+T('mc.list')+'</h3>'+gymMachines(id).map(m=>'<div class="listrow" data-m="'+esc(m.id)+'" onclick="editMachine(this.dataset.m)">'+ico('dumbbell')+'<span class="grow" style="font-weight:600">'+esc(m.name)+'</span></div>').join('')+
+    '<button class="btn wide" style="margin-top:8px" data-g="'+esc(id)+'" onclick="addMachinePrompt(this.dataset.g,null)">'+T('mc.add')+'</button></div>'+
     '<button class="btn wide" style="margin-top:8px;color:var(--bad)" data-g="'+esc(id)+'" onclick="deleteGym(this.dataset.g)">'+T('gym.delete')+'</button>');
 }
 function saveGymName(id){
@@ -2170,13 +2290,85 @@ function saveGymName(id){
 /* Deleting a gym keeps its workouts — they just lose the tag (→ shared baseline). */
 function removeGymData(id){
   store.settings.gyms=gyms().filter(g=>g.id!==id);
-  for(const w of (store.workouts||[]))if(w.gym===id)delete w.gym;
-  if(store.active&&store.active.gym===id)delete store.active.gym;
+  const untag=w=>{delete w.gym;for(const e of w.entries||[])delete e.mach;};       // F104: its machines go with it
+  for(const w of (store.workouts||[]))if(w.gym===id)untag(w);
+  if(store.active&&store.active.gym===id)untag(store.active);
 }
 function deleteGym(id){
   const g=gyms().find(x=>x.id===id);if(!g)return;
   confirmDialog({title:T('gym.deleteQ',g.name),message:T('gym.deleteMsg',nPlur('u.workout',gymWorkoutCount(id))),
     confirmLabel:T('gym.delete'),onYes:()=>{removeGymData(id);save();render();}});
+}
+/* ---- F104: the tag, its picker, and managing a gym's machines ---- */
+function machChipHtml(ei){
+  const a=store.active,e=a.entries[ei];
+  if(!a.gym||!gymMachines(a.gym).length||!(machTracked(e.name)||e.mach))return '';
+  const n=machName(e.mach);
+  return '<div><button class="machchip'+(n?' on':'')+'" onclick="askMachine('+ei+')" aria-label="'+T('mc.which')+'">'+ico('dumbbell')+'<span>'+(n?esc(n):T('mc.pick'))+'</span> ▾</button></div>';
+}
+function askMachine(ei,replace){
+  const a=store.active,e=a&&a.entries[ei];if(!e||!a.gym)return;
+  const d=s=>{const x=toDate(s);return x.getDate()+' '+monthName(x.getMonth()).slice(0,3);};
+  const lastOn=id=>{const w=store.workouts.find(w=>w.entries.some(x=>x.name===e.name&&x.mach===id));return w?d(w.start):T('mc.never');};
+  const row=(id,label,sub)=>'<button class="gymbtn'+((e.mach||'')===id?' on':'')+(id?'':' none')+'" data-m="'+esc(id)+'" onclick="setEntryMachine('+ei+',this.dataset.m)">'+label+
+    (sub?'<div class="tiny muted" style="font-weight:500">'+sub+'</div>':'')+'</button>';
+  openModal('<h2>'+T('mc.which')+'</h2><p class="tiny muted">'+T('mc.at',esc(e.name),esc(gymName(a.gym)))+'</p>'+
+    '<div class="gymgrid">'+gymMachines(a.gym).map(m=>row(m.id,esc(m.name),lastOn(m.id))).join('')+row('',T('mc.notSet'),'')+'</div>'+
+    '<p class="tiny muted" style="margin:0 2px 12px">'+T('mc.sub')+'</p>'+
+    '<button class="btn wide" data-g="'+esc(a.gym)+'" onclick="addMachinePrompt(this.dataset.g,'+ei+')">'+T('mc.add')+'</button>'+
+    (machTracked(e.name)?'<button class="btn ghost small wide" style="margin-top:8px" onclick="hideMachineTag('+ei+')">'+T('mc.hide')+'</button>':''),{replace:!!replace});
+}
+function setEntryMachine(ei,id){
+  const a=store.active,e=a&&a.entries[ei];if(!e)return;
+  if(id){
+    e.mach=id;
+    if(!machTracked(e.name)){const m=store.ex[e.name];if(m){m.machTag='on';if(m.gymTrack==='off')delete m.gymTrack;}}   // picking one opts the exercise in
+  }else delete e.mach;
+  if(!a.editing)reseedGhosts(e);
+  exGymSel.name=null;save();closeModal();render();
+}
+function hideMachineTag(ei){
+  const a=store.active,e=a&&a.entries[ei];if(!e)return;
+  const m=store.ex[e.name];if(m)m.machTag='off';
+  delete e.mach;if(!a.editing)reseedGhosts(e);
+  exGymSel.name=null;save();closeModal();render();
+}
+/* ei = opened from a card's picker (the new machine is picked for it); null = Settings */
+function addMachinePrompt(gid,ei){
+  openModal('<h2>'+T('mc.addTitle')+'</h2>'+
+    '<input id="machname" style="width:100%;margin:12px 0" maxlength="40" placeholder="'+T('mc.namePh')+'">'+
+    '<button class="btn primary wide" data-g="'+esc(gid)+'" onclick="saveNewMachine(this.dataset.g,'+(ei==null?'null':ei)+')">'+T('gym.save')+'</button>',{replace:ei!=null});
+  $('machname').focus();
+}
+function machNameTaken(gid,name,exceptId){return gymMachines(gid).some(m=>m.id!==exceptId&&m.name.toLowerCase()===name.toLowerCase());}
+function saveNewMachine(gid,ei){
+  const name=($('machname').value||'').trim(),g=gyms().find(x=>x.id===gid);if(!name||!g)return;
+  if(machNameTaken(gid,name)){toast(T('mc.exists'));return;}
+  const m={id:newMid(),name};g.machines=[...gymMachines(gid),m];
+  if(ei!=null){setEntryMachine(ei,m.id);return;}
+  save();closeModal();render();
+}
+function editMachine(id){
+  const m=machOf(id);if(!m)return;
+  openModal('<h2>'+T('mc.editTitle')+'</h2>'+
+    '<input id="machname" style="width:100%;margin:12px 0" maxlength="40" value="'+esc(m.name)+'">'+
+    '<button class="btn primary wide" data-m="'+esc(id)+'" onclick="saveMachineName(this.dataset.m)">'+T('gym.save')+'</button>'+
+    '<button class="btn wide" style="margin-top:8px;color:var(--bad)" data-m="'+esc(id)+'" onclick="deleteMachine(this.dataset.m)">'+T('mc.delete')+'</button>');
+}
+function saveMachineName(id){
+  const name=($('machname').value||'').trim(),m=machOf(id);if(!name||!m)return;
+  if(machNameTaken(m.gym,name,id)){toast(T('mc.exists'));return;}
+  gymMachines(m.gym).find(x=>x.id===id).name=name;save();closeModal();render();
+}
+/* Deleting a machine keeps its sets — they just lose the mark. */
+function removeMachineData(id){
+  for(const g of gyms())if(Array.isArray(g.machines))g.machines=g.machines.filter(m=>m.id!==id);
+  for(const w of [...(store.workouts||[]),store.active])if(w)for(const e of w.entries||[])if(e.mach===id)delete e.mach;
+}
+function deleteMachine(id){
+  const m=machOf(id);if(!m)return;
+  confirmDialog({title:T('gym.deleteQ',m.name),message:T('mc.deleteMsg'),confirmLabel:T('mc.delete'),
+    onYes:()=>{removeMachineData(id);save();render();}});
 }
 /* G6: which gym an exercise page is showing. Only a gym-tracked exercise with
    tagged history gets chips; it opens on the live workout's gym, else the gym
@@ -2185,8 +2377,10 @@ const exGymSel={name:null,g:null};
 function exGymScope(name){
   if(!gymTracked(name))return null;
   const uses=exGymUse(name);if(!uses.length)return null;
-  if(exGymSel.name!==name||(exGymSel.g!=='all'&&!uses.some(u=>u.id===exGymSel.g)&&exGymSel.g!==liveGym(name))){
-    exGymSel.name=name;exGymSel.g=liveGym(name)||uses[0].id;
+  const le=store.active&&store.active.entries.find(e=>e.name===name),lg=le?entryScope(le):liveGym(name);
+  const sm=machOf(exGymSel.g),sg=sm?sm.gym:exGymSel.g;                              // F104: the selection can be a machine
+  if(exGymSel.name!==name||(exGymSel.g!=='all'&&!uses.some(u=>u.id===sg)&&sg!==liveGym(name))){
+    exGymSel.name=name;exGymSel.g=lg||lastMachine(name,uses[0].id)||uses[0].id;
   }
   return exGymSel.g;
 }
@@ -2199,24 +2393,28 @@ function gymChipsHtml(name,reopen){
   const lg=liveGym(name);
   if(lg&&!uses.some(u=>u.id===lg))uses.unshift({id:lg,name:gymName(lg),last:null});
   const d=s=>{const x=toDate(s);return x.getDate()+' '+monthName(x.getMonth()).slice(0,3);};
-  const b=(id,label)=>'<button class="'+(sc===id?'on':'')+'" data-n="'+esc(name)+'" data-g="'+esc(id)+'" onclick="exGymSel.g=this.dataset.g;'+reopen+'(this.dataset.n,1)">'+label+'</button>';
+  const sm=machOf(sc),sg=sm?sm.gym:sc;            // F104: a machine selection keeps its gym lit
+  const b=(id,label,on)=>'<button class="'+((on==null?sg===id:on)?'on':'')+'" data-n="'+esc(name)+'" data-g="'+esc(id)+'" onclick="exGymSel.g=this.dataset.g;'+reopen+'(this.dataset.n,1)">'+label+'</button>';
+  const used=gymMachines(sg).filter(m=>m.id===sc||store.workouts.some(w=>w.entries.some(e=>e.name===name&&e.mach===m.id)));
   return '<div class="gymchips">'+uses.map(u=>b(u.id,esc(u.name)+(u.last?' <span class="d">· '+d(u.last)+'</span>':''))).join('')+
-    b('all',T('gym.all'))+'</div>';
+    b('all',T('gym.all'))+'</div>'+
+    (used.length?'<div class="gymchips" style="margin-top:-4px">'+used.map(m=>b(m.id,esc(m.name),sc===m.id)).join('')+b(sg,T('mc.all'),sc===sg)+'</div>':'');
 }
 /* ================================================================================ */
 /* F91: the optional `g` (gym id) scopes to that gym + untagged workouts (inGym). */
 function allSetsOf(name,exclActive,g){
   const out=[];
   const ws=exclActive?((store&&store.workouts)||[]):statWorkouts();  // F24 + F26
-  for(const w of ws){if(!inGym(w,g))continue;
-    for(const e of w.entries)if(e.name===name)for(const s of e.sets)if(statSet(s))out.push({s,date:w.start});}
+  const m=machOf(g);
+  for(const w of ws)
+    for(const e of w.entries)if(e.name===name&&inScope(w,e,g,m))for(const s of e.sets)if(statSet(s))out.push({s,date:w.start});
   return out;
 }
 function exSessions(name,g){
   const out=[];
+  const m=machOf(g);
   for(const w of statWorkouts()){                                    // F24 + F26
-    if(!inGym(w,g))continue;
-    const sets=[];for(const e of w.entries)if(e.name===name)for(const s of e.sets)if(statSet(s))sets.push(s);
+    const sets=[];for(const e of w.entries)if(e.name===name&&inScope(w,e,g,m))for(const s of e.sets)if(statSet(s))sets.push(s);
     if(!sets.length)continue;
     let best=null;for(const s of sets){const e1=epley(s.w,s.r);if(e1!=null&&(best==null||e1>best))best=e1;}
     out.push({date:w.start,sets,best,vol:sets.reduce((a,s)=>a+setVol(s),0),gym:w.gym||null});
@@ -2396,7 +2594,13 @@ const ICO={
   sort:'<path d="M8 4v16M8 20l-3.5-3.5M8 20l3.5-3.5M16 20V4M16 4l-3.5 3.5M16 4l3.5 3.5"/>',
   info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
-  /* F66: accordion chevron + the four section icons (feather line-style) */
+  /* chevron + settings row icons (feather line-style) */
+  flame:'<path d="M12 3c.5 3.5 5 5.500 5 10.500a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500.3 1.500 1 2.200 1.800 2.500C10.500 8.500 10.800 5.500 12 3z"/>',
+  medal:'<path d="M8.500 3l2.500 6M15.500 3L13 9"/><circle cx="12" cy="15" r="6"/>',
+  shield:'<path d="M12 3l7.500 2.800v5.700c0 4.600-3.200 7.900-7.500 9.500-4.300-1.600-7.500-4.900-7.500-9.500V5.800z"/><path d="M9 12l2.200 2.200L15.200 10"/>',
+  swap:'<path d="M8 20V4M4.500 7.500L8 4l3.500 3.500M16 4v16M12.500 16.500L16 20l3.500-3.500"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6v.01M4.500 12v.01M4.500 18v.01"/>',
   chevron:'<path d="M6 9l6 6 6-6"/>',
   palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="9.5" r="1.1" fill="currentColor" stroke="none"/><path d="M12 21a4 4 0 0 1 0-8 2 2 0 0 0 0-4"/>',
   dumbbell:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>',
@@ -2468,6 +2672,7 @@ function setView(v){
      five main tabs + settings are named screens; the counter name is the view
      key, never any workout content. */
   diagCount('screen:'+v);
+  state.setSection=null;   /* F106: Settings always opens on its list; the gear leaves a page */
   state.view=v;render();
   playViewAnim(oldIdx>=0&&newIdx>=0&&oldIdx!==newIdx?(newIdx>oldIdx?'right':'left'):'up');
   const m=$('main');if(m)m.scrollTop=0;   /* F78: reset the scroll PANE (the document no longer scrolls) */
@@ -2624,6 +2829,9 @@ function renderHome(){
       '<button class="rankline" data-n="'+esc(cru.name)+'" onclick="openExercise(this.dataset.n)">'+
       T('home.rankLine','<b>'+esc(cru.name)+'</b>',esc(cru.gap.text))+'</button>';
   }
+
+  // F108: a report they sent has been answered — shown once, until Feedback is opened.
+  if(fbNews().length)h+='<div class="nudge" onclick="openFbNews()">'+ico('chat')+'<span class="grow">'+fbNewsText()+'</span><span class="muted">›</span></div>';
 
   // CONSISTENCY (2026-07-09) — compact weekly-goal ring + streak; taps into full Stats.
   if(statWorkouts().length){
@@ -2830,7 +3038,7 @@ function startRoutine(id){
       sets:ex.sets.map((t,si)=>{const tpl={tw:t.tw??null,rlo:t.rlo??null,rhi:t.rhi??null};
         return {w:null,r:null,dur:null,dist:null,note:'',drop:false,tpl,
         tgt:prevSessionSet(ex.name,si,gymTracked(ex.name)?g0:null)||tpl};})}))};
-  diagCount('workoutStarted');save();setView('log');toast(T('start.started',r.name));askGym();
+  seedMachines();diagCount('workoutStarted');save();setView('log');toast(T('start.started',r.name));askGym();
 }
 function startPopular(i){
   if(store.active&&!store.active.editing){toast(T('start.finishFirst'));return;}
@@ -2841,7 +3049,7 @@ function startPopular(i){
     ...(g0?{gym:g0}:{}),
     /* Item 5 (2026-07-08): seed the ghost from your last session of each exercise (null → "—" when never logged). */
     entries:r.ex.map(n=>({name:n,ss:null,note:'',sets:[{w:null,r:null,dur:null,dist:null,note:'',drop:false,tgt:prevSessionSet(n,0,gymTracked(n)?g0:null)}]}))};
-  diagCount('workoutStarted');save();setView('log');toast(T('start.started',r.name));askGym();
+  seedMachines();diagCount('workoutStarted');save();setView('log');toast(T('start.started',r.name));askGym();
 }
 /* F33 (2026-07-06) OWNER SPEC, verbatim: "Pressing on a routine/previous
    workout shouldn't instantly start a new workout, let the user confirm if
@@ -2911,9 +3119,10 @@ function repeatWorkout(wid){
      session), else your last gym; tpl keeps the source numbers for a gym switch. */
   const g0=(src.gym&&gymName(src.gym))?src.gym:lastGym();
   store.active={start:nowStr(),routine:src.routine,bw:latestBW(),...(g0?{gym:g0}:{}),
-    entries:src.entries.map(e=>({name:e.name,ss:e.ss??null,note:'',
+    entries:src.entries.map(e=>({name:e.name,ss:e.ss??null,note:'',...(e.mach&&g0===src.gym&&machOf(e.mach)?{mach:e.mach}:{}),
       sets:e.sets.map(s=>{const tpl={tw:s.w??null,rlo:s.r??null,rhi:s.r??null};
         return {w:null,r:null,dur:null,dist:null,note:'',drop:false,tpl,tgt:{...tpl}};})}))};
+  for(const e of store.active.entries)seedMachine(e);   // F104: ghosts stay the repeated workout's numbers
   diagCount('workoutStarted');save();closeModal();setView('log');toast(T('start.repeating',src.routine||T('home.workout').toLowerCase()));askGym();
 }
 function saveWorkoutAsRoutine(wid){
@@ -2963,11 +3172,15 @@ function renderActive(){
       (a.entries.length>1?'<span class="draghandle" data-drag="'+ei+'" title="'+T('act.dragReorder')+'">⠿</span>':'')+
       '<div class="grow"><span style="font-weight:800">'+esc(e.name)+'</span> '+
       (linked?'<span class="ssbadge" style="color:'+ssColors[e.ss%5]+';background:'+ssColors[e.ss%5]+'22">'+T('rt.superset')+' '+String.fromCharCode(65+e.ss%26)+'</span>':'')+
-      '<div class="tiny muted">'+esc(catName(meta.cat))+lastTimeHint(e.name)+'</div></div>'+
+      '<div class="tiny muted">'+esc(catName(meta.cat))+lastTimeHint(e.name,e)+'</div></div>'+
       restChipHtml(e.name)+   /* F89: per-exercise rest chip, between name and ⋯ */
       '<button class="setmenu" title="'+T('act.exOptions')+'" aria-label="'+T('act.exOptions')+'" onclick="exMenu('+ei+')">⋯</button>'+
       '</div></div></div>';
-    if(e.note)h+='<div class="tiny muted" style="margin-top:6px">'+ico('note')+' '+esc(e.note)+'</div>';
+    h+=machChipHtml(ei);
+    /* F103: last session's exercise note (same session the "last" numbers come from) */
+    const pe=a.editing?null:lastSessionEntry(e.name,entryScope(e));
+    if(pe&&(pe.note||'').trim())h+='<div class="cardnote prev">'+ico('clock')+' '+T('note.last',esc(pe.note))+'</div>';
+    h+='<div class="cardnote" id="en'+ei+'">'+noteHtml(e.note)+'</div>';
     const prm=a.editing?null:prMoment(ei);        // F36: PR-beating set (never while editing)
     const bh=a.editing?null:beatHint(e);          // F45: all-time-best beat hint (live only)
     const activeSi=activePlateSet(e,null);        // F88: resting active set; focus moves it live (no re-render)
@@ -3004,6 +3217,7 @@ function renderActive(){
            BARBELL set, live-updated on keystroke (wireInputs) via the id host; taps into
            the adjust sheet. Empty when off / not a barbell / blank. */
         '<div id="pl'+ei+'_'+si+'" class="platehost">'+plateHostInner(ei,si)+'</div>'+
+        '<div class="cardnote set" id="sn'+ei+'_'+si+'">'+noteHtml(s.note)+'</div>'+   /* F103 */
         /* F36 PR chip + F45 beat hint on a micro-line under the inputs — keeps the
            set row itself from ever overflowing at 375px. One row keeps at most one
            chip: PR wins on the same row; the hint only lands on an empty row. */
@@ -3062,12 +3276,15 @@ function elapsedStr(){const m=Math.floor((Date.now()-toDate(store.active.start))
    sessions first, else the newest UNTAGGED one (G2 shared baseline). g null →
    the newest anywhere (the pre-gym behavior). */
 function lastSessionEntry(name,g){
-  let fb=null;
+  /* F104: a machine scope prefers that machine, then unmarked sets at its gym */
+  let fb=null,fbGym=null;const m=machOf(g),gid=m?m.gym:g;
   for(const w of (store.workouts||[]))for(const e of w.entries)if(e.name===name&&e.sets.length){
-    if(!g||w.gym===g)return e;
+    if(m?e.mach===g:(!g||w.gym===g))return e;
+    if(m&&e.mach)continue;
+    if(m&&w.gym===gid&&!fbGym)fbGym=e;
     if(!w.gym&&!fb)fb=e;
   }
-  return fb;
+  return fbGym||fb;
 }
 function topSetText(e){
   const top=e&&e.sets.reduce((a,s)=>setVol(s)>setVol(a)?s:a,e.sets[0]);
@@ -3077,13 +3294,18 @@ function topSetText(e){
    "Back · at <gym> · last: 59 kg × 8". No history at this gym (and no untagged
    baseline) → "first time here" and, when it was done at another gym, a second
    muted line naming that gym's last top set. Free-weight cards are unchanged. */
-function lastTimeHint(name){
-  const g=liveGym(name);
-  const e=lastSessionEntry(name,g);
+function lastTimeHint(name,entry){
+  const g=liveGym(name),k=entry&&entry.mach&&machOf(entry.mach)?entry.mach:null;
+  const e=lastSessionEntry(name,k||g);
   const top=topSetText(e);
   const last=top?T('live.last')+top:'';
   if(!g)return last;
   const at=' · <span class="gymat">'+T('gym.at',esc(gymName(g)))+'</span>';
+  if(k){                                          // F104
+    if(e)return at+(top?(e.mach===k?T('mc.last'):T('live.last'))+top:'');
+    const o=lastSessionEntry(name,g),ot=o&&topSetText(o);
+    return at+T('mc.first')+(ot&&o.mach?'<div>'+esc(machName(o.mach))+': '+ot+'</div>':'');
+  }
   if(e)return at+last;
   const other=exGymUse(name)[0];
   const oe=other&&lastSessionEntry(name,other.id);
@@ -3099,7 +3321,7 @@ function cardStatsLine(ei){
   let vol=0,best=null,bestS=null;
   for(const s of e.sets){if(!statSet(s))continue;vol+=setVol(s);
     const v=setVol(s);if(v>0&&(best==null||v>best)){best=v;bestS=s;}}
-  const pr=prFor(e.name,true,liveGym(e.name)).bestE1;   // standing PR from HISTORY only (excludes this live session); F91 gym scope
+  const pr=prFor(e.name,true,entryScope(e)).bestE1;   // standing PR from HISTORY only (excludes this live session); F91 gym scope
   const parts=[T('live.vol')+' '+fmtNum(vol)+' kg'];
   if(bestS)parts.push(T('live.best')+' '+fmtW(bestS.w)+'×'+(bestS.r||0));
   parts.push('<b>'+T('live.prE1')+' '+(pr!=null?fmtW(pr)+' kg':'—')+'</b>');
@@ -3121,7 +3343,7 @@ function histBestReps(name,g){
 function prMoment(ei){
   const a=store.active;if(!a||a.editing)return null;
   const e=a.entries[ei];if(!e)return null;
-  const g=liveGym(e.name);                        // F91: gym-tracked → this gym + untagged only
+  const g=entryScope(e);                        // F91: gym-tracked → this gym + untagged only
   const prevE1=prFor(e.name,true,g).bestE1;       // history-only standing e1RM
   const prevReps=histBestReps(e.name,g);          // history-only best bodyweight reps
   let bestE1=null,bestE1Si=-1,bestReps=null,bestRepsSi=-1;
@@ -3170,7 +3392,7 @@ function histBestWorkingW(name,g){
 }
 function beatHint(e){
   if(!e||!e.sets)return null;
-  const g=liveGym(e.name);                        // F91: same gym scope as the PR moment
+  const g=entryScope(e);                        // F91: same gym scope as the PR moment
   const histW=histBestWorkingW(e.name,g);         // all-time best working weight (history)
   const histR=histBestReps(e.name,g);             // all-time best bodyweight reps (history)
   let trigWeight=null,trigReps=null,trigIdx=-1;
@@ -3266,7 +3488,7 @@ function prevSessionSet(name,idx,g){
   return {tw:s.w??null,rlo:s.r??null,rhi:s.r??null};
 }
 function addSet(ei){const e=store.active.entries[ei];
-  e.sets.push({w:null,r:null,dur:null,dist:null,note:'',drop:false,tgt:prevSessionSet(e.name,e.sets.length)});save();render();}
+  e.sets.push({w:null,r:null,dur:null,dist:null,note:'',drop:false,tgt:prevSessionSet(e.name,e.sets.length,entryScope(e))});save();render();}
 /* F15: on-card "+ Drop set" — adds a set already marked D, seeded from the last weight */
 /* F94 (2026-08-21 owner): "it autofilled the weight, dont do that. Add the
    placeholder we use as usual." — the previous set's numbers become the tgt
@@ -3274,7 +3496,7 @@ function addSet(ei){const e=store.active.entries[ei];
    SESSION's seed when the drop's base set is still empty. */
 function addDropSet(ei){const e=store.active.entries[ei];const p=e.sets[e.sets.length-1];
   e.sets.push({w:null,r:null,dur:null,dist:null,note:'',drop:true,
-    tgt:p&&(p.w!=null||p.r!=null)?{tw:p.w,rlo:p.r,rhi:null}:prevSessionSet(e.name,e.sets.length)});save();render();}
+    tgt:p&&(p.w!=null||p.r!=null)?{tw:p.w,rlo:p.r,rhi:null}:prevSessionSet(e.name,e.sets.length,entryScope(e))});save();render();}
 function removeSet(ei,si){finalizeUndo();const obj=store.active.entries[ei].sets.splice(si,1)[0];
   _undo={type:'set',ei,si,obj,timer:setTimeout(finalizeUndo,5000)};save();render();toastUndo(T('toast.setRemoved'));}
 function copySet(ei,si){const e=store.active.entries[ei];const s=e.sets[si];
@@ -3329,7 +3551,11 @@ function toggleSS(ei){
   else{if(prev.ss==null){let g=0;for(const x of es)if(x.ss!=null)g=Math.max(g,x.ss+1);prev.ss=g;}e.ss=prev.ss;}
   save();render();
 }
-function setEntryNote(ei,v){const a=store.active;if(a&&a.entries[ei]){a.entries[ei].note=v;save();}}
+/* F103: notes for THIS session. The card's line updates while you type in the
+   sheet, so nothing re-renders behind it. */
+function noteHtml(v){return (v||'').trim()?ico('note')+' '+esc(v):'';}
+function setEntryNote(ei,v){const a=store.active;if(a&&a.entries[ei]){a.entries[ei].note=v;save();const h=$('en'+ei);if(h)h.innerHTML=noteHtml(v);}}
+function setSetNote(ei,si,v){const a=store.active,s=a&&a.entries[ei]&&a.entries[ei].sets[si];if(s){s.note=v;save();const h=$('sn'+ei+'_'+si);if(h)h.innerHTML=noteHtml(v);}}
 /* F14: swap the exercise, keep everything logged (sets, targets, notes, superset) */
 function replaceEntryExercise(ei,name){
   const a=store.active;if(!a||!a.entries[ei])return false;
@@ -3339,7 +3565,8 @@ function replaceEntryExercise(ei,name){
      old numbers showing under the new exercise. Re-seed every set's tgt from
      the NEW exercise's previous session — null where it has no history, so the
      ghost reads "—" instead of stale numbers. */
-  e.sets.forEach((s,si)=>{s.tgt=prevSessionSet(name,si);});
+  delete e.mach;seedMachine(e);                   // F104: the new exercise's own last machine
+  e.sets.forEach((s,si)=>{s.tgt=prevSessionSet(name,si,entryScope(e));});
   cleanSS();save();return true;
 }
 /* F13 reorder overview + F21 (2026-07-06) — OWNER SPEC: "just holding on the
@@ -3584,6 +3811,7 @@ function exMenu(ei){
        data; picking one runs the F84 replace path (keeps sets, re-seeds ghosts). */
     (meta.vid&&CAT_BY_ID[meta.vid]?'<button onclick="openSubstitute('+ei+')">'+ico('refresh')+T('xm.substitute')+'</button>':'')+
     (a.entries.length>1?'<button onclick="openReorder()">'+ico('sort')+T('ro.title')+'</button>':'')+
+    (a.gym?'<button onclick="askMachine('+ei+')">'+ico('dumbbell')+T('mc.which')+'</button>':'')+   /* F104: any exercise can use it */
     /* F95 (2026-08-21 owner): "no way to bring the barbell option back up if you
        disable it during an exercise" — the bar was the only door to its own sheet.
        Barbell exercises keep a menu row to the plate sheet, on OR off. */
@@ -3604,7 +3832,8 @@ function toggleExInfo(btn){
 }
 function setMenu(ei,si){
   const a=store.active;if(!a)return;const e=a.entries[ei];if(!e)return;const s=e.sets[si];if(!s)return;
-  openModal('<h2>'+T('sm.title',si+1)+'</h2><div class="menu">'+
+  openModal('<h2>'+T('sm.title',si+1)+'</h2>'+
+    '<textarea class="howto" placeholder="'+T('sm.notePh')+'" oninput="setSetNote('+ei+','+si+',this.value)" style="margin:8px 0">'+esc(s.note||'')+'</textarea><div class="menu">'+
     '<button onclick="copySet('+ei+','+si+');closeModal()">'+ico('copy')+T('sm.copy')+'</button>'+
     (si<e.sets.length-1?'<button onclick="copySetToRest('+ei+','+si+');closeModal()">'+ico('copy')+T('sm.copyRest')+'</button>':'')+
     '<button onclick="toggleDrop('+ei+','+si+');closeModal()">'+ico('down')+(s.drop?T('sm.dropOff'):T('sm.dropOn'))+'</button>'+
@@ -3854,7 +4083,7 @@ function finishWorkout(){
   // PR check against history before saving
   const prs=[];
   for(const e of entries){
-    const before=prFor(e.name,true,a.gym&&gymTracked(e.name)?a.gym:null).bestE1;   // F24: HISTORY only; F91: within this gym
+    const before=prFor(e.name,true,entryScope(e)).bestE1;   // F24: HISTORY only; F91: within this gym
     let best=null;for(const s of e.sets){if(!statSet(s))continue;const v=epley(s.w,s.r);if(v!=null&&(best==null||v>best))best=v;}
     if(best!=null&&best>0&&(before==null||best>before))prs.push({name:e.name,e1:best});
     ensureEx(e.name);
@@ -3905,6 +4134,7 @@ function pickExercise(name){
     state.editRoutine.exercises.push({name,ss:null,sets:[{tw:null,rlo:null,rhi:null}]});
     closeModal();render();return;}
   store.active.entries.push({name,ss:null,note:'',sets:[{w:null,r:null,dur:null,dist:null,note:'',drop:false}]});
+  seedMachine(store.active.entries[store.active.entries.length-1]);
   diagCount('exerciseAdded');save();closeModal();render();
 }
 function createExercise(name){
@@ -3940,6 +4170,7 @@ function openWorkout(id){
   for(const e of w.entries){
     h+='<div class="card" style="padding:12px 14px"><div class="row"><b class="grow">'+esc(e.name)+'</b>'+
       (e.ss!=null?'<span class="ssbadge" style="color:'+ssColors[e.ss%5]+';background:'+ssColors[e.ss%5]+'22">SS '+String.fromCharCode(65+e.ss%26)+'</span>':'')+'</div>';
+    if(machName(e.mach))h+='<div class="gymtag" style="margin:3px 0 1px">'+ico('dumbbell')+'<span>'+esc(machName(e.mach))+'</span></div>';   // F104
     e.sets.forEach((s,i)=>{
       const bits=[];
       if(s.w!=null)bits.push(fmtW(s.w)+' kg');
@@ -3967,7 +4198,7 @@ function editWorkout(id){
   if(store.active&&!store.active.editing){toast(T('start.finishFirst'));return;}
   const w=store.workouts.find(x=>x.id===id);if(!w)return;
   store.active={start:w.start,end:w.end,routine:w.routine,bw:w.bw,editing:id,...(w.gym?{gym:w.gym}:{}),
-    entries:w.entries.map(e=>({name:e.name,ss:e.ss,note:e.note||'',
+    entries:w.entries.map(e=>({name:e.name,ss:e.ss,note:e.note||'',...(e.mach?{mach:e.mach}:{}),
       sets:e.sets.map(s=>({...s}))}))};
   save();closeModal();state.view='log';render();
 }
@@ -4733,7 +4964,7 @@ function weeklyVolumes(n){
   const thisMon=weekStart().getTime();
   const buckets=[];
   for(let i=n-1;i>=0;i--){
-    const ms=thisMon-i*7*86400000;
+    const md=new Date(thisMon);md.setDate(md.getDate()-i*7);const ms=md.getTime();   // calendar days: a clock change is not 24 h
     buckets.push({ms,label:weekLabel(ms),vol:0,current:i===0});
   }
   const byMs={};buckets.forEach(b=>byMs[b.ms]=b);
@@ -4890,7 +5121,7 @@ function frameVolumeBuckets(frame){
   if(frame==='week'){
     const mon=weekStart().getTime();const today=new Date();today.setHours(0,0,0,0);
     const buckets=[];
-    for(let i=0;i<7;i++){const ms=mon+i*86400000;const d=new Date(ms);
+    for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(d.getDate()+i);const ms=d.getTime();
       buckets.push({ms,label:dayName(d.getDay()),val:0,current:ms===today.getTime()});}
     const byDay={};buckets.forEach(b=>byDay[b.ms]=b);
     for(const w of statWorkouts()){const d=toDate(w.start);d.setHours(0,0,0,0);
@@ -4917,15 +5148,56 @@ function frameVolumeBuckets(frame){
     for(const e of w.entries)b.val+=setVolOf(e);}
   return buckets;
 }
-/* F67 interactive volume chart: tapping a bar PINS it (its label+value show in the
-   card header); tapping the SAME bar again opens the volume detail page. Pinned
-   index lives in transient state (statBarPin), reset when the frame changes. Bars
+/* F67 interactive volume chart. F105 (owner 2026-12-30): one tap selects a bar (the
+   ONLY lit one) and opens the stats of that period; the whole timeline is a choice
+   inside that sheet. Selected index = transient statBarPin, reset with the frame. Bars
    carry a transparent full-height hit-rect (>=24px touch area via padding) so they
    are real tap targets even when the bar itself is 1px tall. Inline-onclick. */
 function setStatFrame(f){state.statFrame=f;state.statBarPin=null;render();}
 function statBarTap(i){
-  if(state.statBarPin===i){state.statBarPin=null;openStatChart('vol');return;}
-  state.statBarPin=i;render();
+  state.statBarPin=i;render();openStatPeriod(i);
+}
+/* The dates behind bar i: [from, to) in ms + a title. Same buckets as frameVolumeBuckets. */
+function statBucketRange(frame,i){
+  const y=new Date().getFullYear(),day=n=>{const d=weekStart();d.setDate(d.getDate()+n);return d;};
+  let a,b,title;
+  if(frame==='week'){a=day(i);b=day(i+1);title=dayName(a.getDay())+' '+weekLabel(a.getTime());}
+  else if(frame==='month'){a=day((i-4)*7);b=day((i-3)*7);title=weekLabel(a.getTime())+' – '+weekLabel(day((i-3)*7-1).getTime());}
+  else if(frame==='year'){a=new Date(y,i,1);b=new Date(y,i+1,1);title=monthName(i)+' '+y;}
+  else{const yr=+frameVolumeBuckets('all')[i].label;a=new Date(yr,0,1);b=new Date(yr+1,0,1);title=String(yr);}
+  return {from:a.getTime(),to:b.getTime(),title};
+}
+function periodStats(from,to){
+  const inP=s=>{const t=toDate(s).getTime();return t>=from&&t<to;};
+  const ws=statWorkouts().filter(w=>inP(w.start));let vol=0,sets=0,reps=0,dur=0,durN=0;
+  for(const w of ws){
+    if(w.end){const m=(toDate(w.end)-toDate(w.start))/60000;if(m>0&&m<360){dur+=m;durN++;}}
+    for(const e of w.entries)for(const s of e.sets)if(statSet(s)){sets++;vol+=setVol(s);reps+=s.r||0;}
+  }
+  return {ws,vol,sets,reps,avgMin:durN?Math.round(dur/durN):null,records:recordEvents().filter(r=>inP(r.date)).length};
+}
+/* the switch at the top of both sheets: this period | whole timeline */
+function periodSeg(i,whole){
+  return '<div class="seg"><button class="'+(whole?'':'on')+'" onclick="openStatPeriod('+i+',true)">'+esc(statBucketRange(state.statFrame,i).title)+'</button>'+
+    '<button class="'+(whole?'on':'')+'" onclick="openStatChart(\'vol\','+i+')">'+T('st.whole')+'</button></div>';
+}
+function openStatPeriod(i,replace){
+  const frame=state.statFrame,r=statBucketRange(frame,i),p=periodStats(r.from,r.to);
+  const t=v=>(v/1000).toFixed(1)+' t',cell=(v,l)=>'<div class="stat"><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';
+  let h='<h2>'+esc(r.title)+'</h2>'+periodSeg(i,false);
+  if(!p.ws.length)h+='<p class="muted small" style="margin:14px 0">'+T('st.noneIn')+'</p>';
+  else{
+    h+='<div class="card"><div class="statgrid">'+cell(p.ws.length,plur('u.workout',p.ws.length))+cell(t(p.vol),T('st.volume'))+cell(p.records,plur('u.record',p.records))+
+      cell(fmtNum(p.sets),plur('u.set',p.sets))+cell(fmtNum(p.reps),T('u.rep'))+cell(p.avgMin!=null?p.avgMin+'m':'—',T('st.avgLen'))+'</div>';
+    /* only for finished periods: half a week against a full one says nothing */
+    if(i>0&&r.to<=Date.now()){const q=statBucketRange(frame,i-1),pv=periodStats(q.from,q.to).vol,d=p.vol-pv;
+      if(pv)h+='<div style="margin-top:8px">'+factRow(T('st.vsPrev'),(d>0?'+':d<0?'−':'±')+t(Math.abs(d)))+'</div>';}
+    h+='</div><div class="card" style="padding:4px 14px">'+p.ws.map(w=>{
+      const v=w.entries.reduce((n,e)=>n+e.sets.reduce((m,s)=>m+(statSet(s)?setVol(s):0),0),0),live=w===store.active;
+      return '<div class="listrow"'+(live?' style="cursor:default"':' data-w="'+esc(w.id)+'" onclick="openWorkout(this.dataset.w)"')+'><div class="grow"><div style="font-weight:600">'+esc(w.routine||T('st.workouts'))+'</div>'+
+        '<div class="tiny muted">'+(live?T('st.live'):fmtDay(w.start))+'</div></div><span class="tiny muted">'+t(v)+'</span></div>';}).join('')+'</div>';
+  }
+  openModal(h,{replace:!!replace});
 }
 function volBarChart(buckets,fmtV){
   fmtV=fmtV||(v=>v>=1000?(v/1000).toFixed(1)+'t':fmtNum(v));
@@ -4939,16 +5211,14 @@ function volBarChart(buckets,fmtV){
   const by=v=>H-B-bh(v);
   let maxI=0;buckets.forEach((b,i)=>{if(b.val>buckets[maxI].val)maxI=i;});
   const curI=buckets.reduce((acc,b,i)=>b.current?i:acc,-1);
-  const pin=state.statBarPin;
+  const pin=state.statBarPin,sel=pin!=null&&buckets[pin]?pin:curI;   // F105: one lit bar, never two
   let s='<svg class="barchart" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet">';
   buckets.forEach((b,i)=>{
-    const on=i===pin?true:b.current;
-    const col=(i===pin)?'var(--accent)':b.current?'var(--accent)':'var(--card2)';
-    const stroke=(i===pin||b.current)?'var(--accent)':'var(--line)';
+    const on=i===sel,col=on?'var(--accent)':'var(--card2)',stroke=on?'var(--accent)':'var(--line)';
     s+='<rect x="'+bx(i).toFixed(1)+'" y="'+by(b.val).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh(b.val).toFixed(1)+
-      '" rx="3" fill="'+col+'" stroke="'+stroke+'" stroke-width="'+(i===pin?2:1)+'"/>';
-    if(i===maxI||i===curI||i===pin){
-      s+='<text x="'+(bx(i)+bw/2).toFixed(1)+'" y="'+(by(b.val)-6).toFixed(1)+'" font-size="12" font-weight="700" fill="'+((i===pin||on)?'var(--accent)':'var(--text)')+'" text-anchor="middle">'+esc(String(fmtV(b.val)))+'</text>';
+      '" rx="3" fill="'+col+'" stroke="'+stroke+'" stroke-width="1"/>';
+    if(i===maxI||on){
+      s+='<text x="'+(bx(i)+bw/2).toFixed(1)+'" y="'+(by(b.val)-6).toFixed(1)+'" font-size="12" font-weight="700" fill="'+(on?'var(--accent)':'var(--text)')+'" text-anchor="middle">'+esc(String(fmtV(b.val)))+'</text>';
     }
     if(i===0||i===curI||(curI<0&&i===n-1)||(i===Math.floor((n-1)/2)&&i!==0&&i!==curI))
       s+='<text x="'+(bx(i)+bw/2).toFixed(1)+'" y="'+(H-8)+'" font-size="11" fill="var(--faint)" text-anchor="middle">'+esc(b.label)+'</text>';
@@ -5216,7 +5486,8 @@ function statFactBox(key){
   if(!rows)return '';
   return '<div class="card"><h3 style="margin:0 0 2px">'+T('fb.facts')+'</h3>'+rows+'</div>';
 }
-function openStatChart(key){
+/* pin = opened from a volume bar: show the switch back to that bar's period (F105) */
+function openStatChart(key,pin){
   const def=STAT_DEFS[key];
   const pts=monthlyStat(key);
   /* Bodyweight KEEPS its existing chart treatment (the owner's cited good example
@@ -5236,9 +5507,9 @@ function openStatChart(key){
   }
   /* Every other metric: a labeled BAR chart with real month names + a fact box. */
   const bars=pts.map((p,i)=>({label:p.t,val:p.y,current:i===pts.length-1}));
-  openModal('<h2>'+T(def.label)+'</h2><p class="tiny muted">'+T('sd.byMonth',T(def.unit))+'</p>'+
+  openModal('<h2>'+T(def.label)+'</h2>'+(pin!=null?periodSeg(pin,true):'')+'<p class="tiny muted">'+T('sd.byMonth',T(def.unit))+'</p>'+
     '<div class="card">'+barChart(bars,def.fmt)+'</div>'+
-    statFactBox(key));
+    statFactBox(key),{replace:pin!=null});
 }
 
 /* ===================== Plate calculator + Consistency (2026-07-09) =====================
@@ -5381,7 +5652,7 @@ function plateSheetBody(){
   /* U4: the toggle row must not repeat the sheet's own h2 ("Plate calculator" twice) */
   let h='<div class="row" style="align-items:flex-start"><div class="grow"><h3 style="margin:0">'+T('plate.show')+'</h3>'+
     '<p class="small muted" style="margin:6px 0 0">'+T('plate.enableSub')+'</p></div>'+
-    '<button class="toggle'+(on?' on':'')+'" onclick="plateSheetToggle()"><span class="knob"></span></button></div>';
+    flipHtml(on,T('plate.show'),'plateSheetToggle()')+'</div>';
   if(on){
     const b=plateBreakdown(w);
     if(b&&!b.belowBar){
@@ -5397,7 +5668,7 @@ function plateSheetBody(){
         return '<div class="pk'+(m.lite?' lite':'')+(inc?'':' off')+'" style="--pc:'+m.c+'" onclick="plateSheetTogglePlate('+p+')"><span class="pkw">'+fmtP(p)+'</span><span class="pku">kg</span></div>';}).join('')+'</div></div>';
     h+='<div class="row" style="margin-top:22px;align-items:flex-start"><div class="grow"><h3 style="margin:0">'+T('plate.countBar')+'</h3>'+
       '<p class="small muted" style="margin:6px 0 0">'+(cb?T('plate.countBarOn'):T('plate.countBarOff'))+'</p></div>'+
-      '<button class="toggle'+(cb?' on':'')+'" onclick="plateSheetCountBar()"><span class="knob"></span></button></div>';
+      flipHtml(cb,T('plate.countBar'),'plateSheetCountBar()')+'</div>';
     if(cb)h+='<div class="row" style="margin-top:18px"><span class="small muted grow">'+T('plate.barWeight')+'</span>'+
       '<button class="btn small" onclick="plateSheetBar(-2.5)">−2.5</button>'+
       '<span style="min-width:66px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">'+fmtP(bar)+' kg</span>'+
@@ -5474,14 +5745,23 @@ function consistencyGridHtml(){
 }
 
 /* ============================== SETTINGS view (gear) ============================== */
-/* F66 (2026-07-07) OWNER PICK: one page, four collapsible accordion sections
-   (Appearance / Workout / Your data / Updates and about). Each header shows an
-   ICO icon, title, a live one-line summary and a chevron; one section open at a
-   time; the open state lives in transient state.setSection (never store, so it
-   resets on reload). Headers use the inline-onclick pattern (rule 7). The version
-   footer + the hidden Diagnostics card stay OUTSIDE the accordion at page bottom,
-   so the 7-tap devTap gate is unchanged. */
-function toggleSettingsSection(id){state.setSection=(state.setSection===id?null:id);render();}
+/* F106 (2026-12-30) OWNER PICK D4, replacing the F66 accordion: one list with quick
+   controls on top and switches in the rows; rows with more behind them open a page.
+   The open page lives in transient state.setSection (never store). Headers use the
+   inline-onclick pattern (rule 7). The version footer (7-tap devTap gate) and the
+   hidden Diagnostics card sit at the bottom of the LIST. */
+let setListTop=0;
+function openSet(id){if(id==='feedback')fbMarkSeen();const m=$('main');setListTop=(m&&m.scrollTop)||0;state.setSection=id;render();if(m)m.scrollTop=0;}
+function closeSet(){state.setSection=null;render();const m=$('main');if(m)m.scrollTop=setListTop;}
+function flipHtml(on,label,call){return '<button class="flip'+(on?' on':'')+'" role="switch" aria-checked="'+!!on+'" aria-label="'+esc(label)+'" onclick="'+call+'"><i></i></button>';}
+/* How long since a backup was saved. warn = over a week, or never with workouts to lose. */
+function backupAge(){
+  const lb=store.settings&&store.settings.lastBackup;
+  if(typeof lb!=='string'||!/^\d{4}-\d\d-\d\d/.test(lb))
+    return store.workouts.length?{text:T('set.bkNever'),warn:true}:{text:'',warn:false};
+  const n=Math.max(0,Math.round((dayKeyMs(Date.now())-dayKeyMs(toDate(lb).getTime()))/86400000));
+  return {text:n===0?T('set.bkToday'):n===1?T('set.bkYest'):T('set.bkDays',n),warn:n>7};
+}
 /* ============================== R29: feedback inbox ==============================
    Bug/idea notes written in the app (Settings → Feedback, or "Report a problem" in
    a workout exercise's ⋯ menu). They live in store.feedback, so they ride the JSON
@@ -5491,6 +5771,35 @@ function toggleSettingsSection(id){state.setSection=(state.setSection===id?null:
    public). The email is plain English in a fixed shape: the session-resume
    ritual searches Gmail for FB_TAG and reads these notes back (owner 2026-10-24). */
 const FB_TAG='[Sett feedback]';
+/* F108 (2026-12-30, owner ask): what happened to a report. Sett has no server, so each
+   version carries the answers and the phone matches them to its own notes — by the note
+   id (in the email since F108) or, for older notes, by fbKey (kind + time + version).
+   PUBLIC file: never quote the person's words, name a gym or a person here.
+   s: planned | testing (in a -bN build) | done (needs v, only once CONFIRMED on the
+   phone) | no (say why). en/no = one plain line about the result. REG 186. */
+const FB_STATUS={
+  'kaw426b':{s:'testing',en:'Reordering no longer selects text, and the list scrolls along as you drag.',no:'Rekkefølgen kan endres uten at teksten merkes, og lista ruller med når du drar.'},
+  'kgu0v7s':{s:'testing',en:'The workout now scrolls when you drag an exercise to the top or bottom.',no:'Økta ruller nå når du drar en øvelse helt opp eller ned.'},
+  'k1mmouw2':{s:'testing',en:'Holding the drag handle no longer selects text.',no:'Teksten merkes ikke lenger når du holder på drahåndtaket.'},
+  'k1qfkgzh':{s:'testing',en:'You can write a note on a single set, and an exercise note is now just for that day.',no:'Du kan skrive notat på ett enkelt sett, og et øvelsesnotat gjelder nå bare den dagen.'},
+  'k1yfwyws':{s:'testing',en:'Add the machines your gym has, then mark which one you used.',no:'Legg inn maskinene gymmet ditt har, og merk hvilken du brukte.'}
+};
+function fbKey(n){const s=n.kind+'|'+n.t+'|'+n.v;let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 'k'+h.toString(36);}
+function fbStatus(n){
+  if(!n||!n.sent)return null;
+  const e=FB_STATUS[n.id]||FB_STATUS[fbKey(n)];
+  if(!e)return {s:'sent',label:T('fb.stSent'),text:''};
+  const label=e.s==='done'?T(n.kind==='idea'?'fb.stAdded':'fb.stFixed',e.v):T('fb.st_'+e.s);
+  return {s:e.s,label,text:lang()==='no'?e.no:e.en,mark:e.s+(e.v||'')};
+}
+/* news = a decision they haven't seen: fixed/added, or turned down. "Being tested" is not news. */
+function fbNews(){return fbNotes().filter(n=>{const s=fbStatus(n);return s&&(s.s==='done'||s.s==='no')&&n.seen!==s.mark;});}
+function fbMarkSeen(){const l=fbNews();for(const n of l)n.seen=fbStatus(n).mark;if(l.length)save();}
+function openFbNews(){setView('settings');openSet('feedback');}
+function fbNewsText(){
+  const l=fbNews();if(l.length!==1)return T('fb.newsMany',l.length);
+  return fbStatus(l[0]).s==='no'?T('fb.newsNo'):T(l[0].kind==='idea'?'fb.newsAdded':'fb.newsFixed');
+}
 let fbKind='bug';
 let fbOpen=url=>{try{window.location.href=url;}catch(e){}};   // swapped by the test harness
 function fbNotes(){return Array.isArray(store.feedback)?store.feedback:[];}
@@ -5516,7 +5825,7 @@ function fbMail(notes){
   const subject=FB_TAG+' '+parts.join(', ')+' — v'+BUILD_LABEL;
   const L=['Sett v'+BUILD_LABEL+' · '+platformOS()+' · '+(isStandalone()?'installed app':'browser tab')+' · sent '+nowStr(),''];
   for(const n of notes){
-    L.push('--- '+String(n.kind).toUpperCase()+' · '+n.t+' · v'+(n.v||'?')+(n.where?' · '+n.where:''));
+    L.push('--- '+String(n.kind).toUpperCase()+' · '+n.t+' · v'+(n.v||'?')+(n.where?' · '+n.where:'')+' · #'+n.id);
     L.push(n.text,'');
   }
   /* diagnostics only when a bug is in the batch: the last few error lines from
@@ -5580,10 +5889,12 @@ function sendFeedback(){
 }
 function openFeedbackNote(id){
   const n=fbNotes().find(x=>x.id===id);if(!n)return;
+  const st=fbStatus(n);
   openModal('<div class="row" style="gap:8px;margin-bottom:6px"><span class="chip">'+T('fb.'+n.kind)+'</span>'+
       '<span class="tiny muted grow">'+esc(n.t)+(n.sent?' · '+T('fb.sentOn',esc(n.sent)):'')+'</span></div>'+
     (n.where?'<p class="tiny muted" style="margin:0 0 8px">'+esc(n.where)+'</p>':'')+
     '<p class="small" style="white-space:pre-wrap;word-break:break-word;margin:0 0 14px">'+esc(n.text)+'</p>'+
+    (st&&st.s!=='sent'?'<div class="fbans '+st.s+'"><b>'+esc(st.label)+'</b>'+esc(st.text)+'</div>':'')+
     (n.sent?'<button class="btn wide" style="margin-bottom:8px" data-f="'+esc(id)+'" onclick="fbMarkUnsent(this.dataset.f)">'+T('fb.markUnsent')+'</button>':'')+
     '<button class="btn wide" style="color:var(--bad)" data-f="'+esc(id)+'" onclick="fbDelete(this.dataset.f)">'+T('fb.delete')+'</button>');
 }
@@ -5597,151 +5908,138 @@ function feedbackBody(){
     '<span class="tiny muted" style="flex:none">'+esc(String(n.sent||n.t).slice(5,10))+'</span></div>';
   const head=t=>'<div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:4px 0 6px">'+t+'</div>';
   const to=(store.settings&&store.settings.feedbackTo)||'';
+  const sentRow=n=>{const s=fbStatus(n);return '<div class="listrow" data-f="'+esc(n.id)+'" onclick="openFeedbackNote(this.dataset.f)">'+
+    '<div class="grow" style="min-width:0"><div class="small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(n.text)+'</div>'+
+    '<div class="fbst '+s.s+'">'+esc(s.label)+'</div></div><span class="tiny muted" style="flex:none">'+T('fb.'+n.kind)+'</span></div>';};
+  const mine=sent.slice().reverse();
   return '<div class="card">'+fbSegHtml()+
       '<textarea id="fbtext" class="howto" maxlength="4000" placeholder="'+T('fb.ph')+'" style="margin-bottom:10px"></textarea>'+
       '<button class="btn primary wide" onclick="saveFeedbackNote()">'+T('fb.save')+'</button>'+
       '<p class="small muted" style="margin:10px 0 0">'+T('fb.intro')+'</p></div>'+
     (unsent.length?'<div class="card">'+head(T('fb.unsentH'))+unsent.slice().reverse().map(row).join('')+'</div>':'')+
+    (mine.length?'<div class="card">'+head(T('fb.sentH'))+mine.slice(0,6).map(sentRow).join('')+
+      (mine.length>6?'<details><summary class="small muted" style="cursor:pointer;padding:12px 0 4px">'+T('fb.older',mine.length-6)+'</summary>'+mine.slice(6).map(sentRow).join('')+'</details>':'')+'</div>':'')+
     '<div class="card">'+head(T('fb.to'))+
       '<input id="fbto" type="email" autocomplete="email" inputmode="email" style="width:100%;margin:0 0 10px" maxlength="120" placeholder="'+T('fb.toPh')+'" value="'+esc(to)+'" onchange="setFeedbackTo(this.value)">'+
       '<button class="btn primary wide"'+(unsent.length?'':' disabled')+' onclick="sendFeedback()">'+T('fb.send',unsent.length)+'</button>'+
       '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>'+
     '<div class="card">'+head(T('fb.data'))+
       '<button class="btn wide" onclick="sendGymData()">'+T('fb.dataSend')+'</button>'+
-      '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>'+
-    (sent.length?'<details class="card"><summary class="small muted" style="cursor:pointer">'+T('fb.sentH')+' ('+sent.length+')</summary>'+
-      sent.slice().reverse().map(row).join('')+'</details>':'');
+      '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>';
 }
-function accSection(id,icon,title,summary,body,chip){
-  const open=state.setSection===id;
-  return '<div class="acc'+(open?' open':'')+'">'+
-    '<button class="acchead" data-sec="'+esc(id)+'" onclick="toggleSettingsSection(this.dataset.sec)">'+
-      ico(icon)+'<span class="acctitle">'+esc(title)+'</span>'+
-      (chip?'<span class="accchip">'+esc(String(chip))+'</span>':'')+
-      '<span class="accsum">'+esc(summary)+'</span>'+
-      '<span class="accchev">'+ico('chevron')+'</span></button>'+
-    (open?'<div class="accbody">'+body+'</div>':'')+'</div>';
+function setGroup(title,rows){return '<div class="setgh">'+title+'</div><div class="setgroup">'+rows.join('')+'</div>';}
+/* a row that opens a page; val = live value on the right, cls = warn|hot */
+function setRow(id,icon,label,val,cls){
+  return '<div class="setrow"><button class="setmain" data-sec="'+id+'" onclick="openSet(this.dataset.sec)">'+ico(icon)+
+    '<span class="setlb"><b>'+label+'</b></span>'+(val?'<span class="setval '+(cls||'')+'">'+esc(val)+'</span>':'')+
+    '<span class="setgo">'+ico('chevron',16)+'</span></button></div>';
 }
+/* a row that is only a switch */
+function setFlip(icon,label,sub,on,call){
+  return '<div class="setrow"><div class="setmain">'+ico(icon)+'<span class="setlb"><b>'+label+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></div>'+
+    flipHtml(on,label,call)+'</div>';
+}
+/* a switch with a few choices behind its name; attrs = the name's own action */
+function setBoth(icon,label,sub,on,call,attrs){
+  return '<div class="setrow"><button class="setmain" '+attrs+'>'+ico(icon)+'<span class="setlb"><b>'+label+'</b><small>'+sub+'<span class="setgo">'+ico('chevron',12)+'</span></small></span></button>'+
+    '<span class="setsplit"></span>'+flipHtml(on,label,call)+'</div>';
+}
+function setQuick(label,val,down,up){
+  return '<div class="setq"><span class="ql">'+label+'</span><button aria-label="'+label+' −" onclick="'+down+'">−</button><span class="qv">'+val+'</span><button aria-label="'+label+' +" onclick="'+up+'">+</button></div>';
+}
+function curSex(){return (store.settings&&store.settings.sex)||'male';}
 function renderSettings(){
-  const sex=(store.settings&&store.settings.sex)||'male';
+  const page=SET_PAGES[state.setSection];
+  if(page)return '<button class="setback" onclick="closeSet()">'+ico('back')+T('tab.settings')+'</button>'+
+    '<h2 style="margin:0 4px 12px">'+T(page.title)+'</h2>'+page.body();
   const curTheme=(store.settings&&store.settings.theme)||'ember';
-  const ranksOn=showRanks();
   const autoOn=!(store.settings&&store.settings.autoUpdate===false);
-  const restT=restDefault(), restAuto=restAutoOn();
-  const warmOn=warmupsCount();
-  const dg=groupDisagreements().length;
-  const curThemeName=(THEMES[curTheme]&&THEMES[curTheme].name)||curTheme;
-
-  // ---- Appearance ----
-  const curLang=lang();
-  const appBody='<div class="row" style="gap:12px;overflow-x:auto;padding:2px">'+THEME_ORDER.map(id=>{
-      const t=THEMES[id];const on=curTheme===id;
-      return '<button onclick="setTheme(\''+id+'\')" title="'+t.name+'" style="flex:none;text-align:center">'+
-        '<span style="display:block;width:44px;height:44px;border-radius:50%;background:'+t.card+';'+
-        'border:2px solid '+(on?t.accent:'transparent')+';box-shadow:inset 0 0 0 3px '+t.bg+'">'+
-        '<span style="display:block;width:16px;height:16px;border-radius:50%;background:'+t.accent+';margin:12px auto"></span></span>'+
-        '<span class="tiny '+(on?'':'muted')+'" style="'+(on?'color:var(--accent);font-weight:700':'')+'">'+t.name+'</span></button>';
-    }).join('')+'</div>'+
-    // F69: language row — a two-option segmented control, each label in its own
-    // language, always both visible. Switching re-renders live (setLang).
-    '<div style="margin-top:16px"><div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">'+T('set.language')+'</div>'+
-    '<div class="seg" style="margin:0">'+
-      '<button class="'+(curLang==='en'?'on':'')+'" onclick="setLang(\'en\')">English</button>'+
-      '<button class="'+(curLang==='no'?'on':'')+'" onclick="setLang(\'no\')">Norsk</button></div></div>';
-  // F69: Appearance summary carries theme AND language (e.g. "Ember theme · Norsk").
-  const appSum=T('set.theme',curThemeName)+' · '+(curLang==='no'?'Norsk':'English');
-  let h=accSection('appearance','palette',T('set.appearance'),appSum,appBody);
-
-  // ---- Workout ----
-  const ranksBody='<div class="card"><div class="row"><h3 class="grow">'+T('set.strengthRanks')+'</h3>'+
-    '<button class="'+(ranksOn?'toggle on':'toggle')+'" onclick="setRanks('+(!ranksOn)+')"><span class="knob"></span></button></div>'+
-    '<p class="small muted" style="margin:6px 0 0">'+T('set.ranksSub')+'</p>'+
-    (ranksOn?'<div style="margin-top:12px"><div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px">'+T('set.standard')+'</div>'+
-      '<div class="seg" style="margin:0">'+['male','female','neutral'].map(k=>
-        '<button class="'+(sex===k?'on':'')+'" onclick="setSex(\''+k+'\')">'+T('sex.'+k)+'</button>').join('')+'</div></div>':'')+
-    '</div>';
-  const restBody='<div class="card"><div class="row"><h3 class="grow">'+T('set.restTimer')+'</h3>'+
-    '<button class="'+(restAuto?'toggle on':'toggle')+'" onclick="setRestAuto('+(!restAuto)+')"><span class="knob"></span></button></div>'+
-    '<p class="small muted" style="margin:6px 0 12px">'+(restAuto?T('set.restAutoOn'):T('set.restAutoOff'))+'</p>'+
-    '<div class="row"><span class="small muted grow">'+T('set.defaultRest')+'</span>'+
-    '<button class="btn small" onclick="setRestTime('+(restT-15)+')">−15s</button>'+
-    '<span style="min-width:56px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">'+Math.floor(restT/60)+':'+pad2(restT%60)+'</span>'+
-    '<button class="btn small" onclick="setRestTime('+(restT+15)+')">+15s</button></div></div>';
-  const warmBody='<div class="card"><div class="row"><h3 class="grow">'+T('set.countWarm')+'</h3>'+
-    '<button class="'+(warmOn?'toggle on':'toggle')+'" onclick="setCountWarmup('+(!warmOn)+')"><span class="knob"></span></button></div>'+
-    '<p class="small muted" style="margin:6px 0 0">'+(warmOn?T('set.warmOn'):T('set.warmOff'))+'</p></div>';
-  // Plate calculator (2026-07-09): on/off + the adjust sheet (bar, plates, count-the-bar).
-  const plateOn=plateCalcOn();
-  const plateBody='<div class="card"><div class="row"><h3 class="grow">'+T('plate.enable')+'</h3>'+
-    '<button class="'+(plateOn?'toggle on':'toggle')+'" onclick="setPlateCalc('+(!plateOn)+')"><span class="knob"></span></button></div>'+
-    '<p class="small muted" style="margin:6px 0 12px">'+T('plate.enableSub')+'</p>'+
-    '<button class="btn wide" onclick="openPlateSheet()">'+ico('dumbbell')+' '+T('plate.manage')+'</button></div>';
-  // Weekly goal (2026-07-09): drives the consistency ring + streak.
-  const goal=weeklyGoal();
-  const goalBody='<div class="card"><div class="row"><span class="small muted grow">'+T('set.weeklyGoal')+'</span>'+
-    '<button class="btn small" onclick="setWeeklyGoal('+(goal-1)+')">−</button>'+
-    '<span style="min-width:64px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums">'+goal+' /'+T('set.week')+'</span>'+
-    '<button class="btn small" onclick="setWeeklyGoal('+(goal+1)+')">＋</button></div>'+
-    '<p class="small muted" style="margin:8px 0 0">'+T('set.weeklyGoalSub')+'</p></div>';
-  const workoutSum=T('set.workoutSum',Math.floor(restT/60)+':'+pad2(restT%60),ranksOn?T('set.on'):T('set.off'),warmOn?T('set.on'):T('set.off'));
-  h+=accSection('workout','dumbbell',T('set.workout'),workoutSum,ranksBody+restBody+warmBody+plateBody+goalBody);
-
-  // ---- Gyms (F91 G7, as sketched): tap a gym to rename/delete; + Add gym ----
-  const gs=gyms();
-  const gymsBody='<div class="card">'+gs.map(g=>{const n=gymWorkoutCount(g.id);
-      return '<div class="listrow" data-g="'+esc(g.id)+'" onclick="editGym(this.dataset.g)">'+ico('pin')+
-        '<span class="grow" style="font-weight:600">'+esc(g.name)+'</span><span class="tiny muted">'+nPlur('u.workout',n)+'</span></div>';}).join('')+
+  const restT=restDefault(),goal=weeklyGoal(),dg=groupDisagreements().length,fbN=fbUnsent().length,bk=backupAge();
+  const flip=(icon,k,sub,on,fn)=>setFlip(icon,T(k),sub,on,fn+'('+(!on)+')');
+  let h='<div class="setquick">'+
+    setQuick(T('set.restBetween'),mmss(restT),'setRestTime('+(restT-15)+')','setRestTime('+(restT+15)+')')+
+    setQuick(T('set.weeklyGoal'),goal+'×','setWeeklyGoal('+(goal-1)+')','setWeeklyGoal('+(goal+1)+')')+
+    '<div class="setthemes">'+THEME_ORDER.map(id=>{const t=THEMES[id],on=curTheme===id;
+      return '<button onclick="setTheme(\''+id+'\')" title="'+t.name+'" aria-label="'+t.name+'" aria-pressed="'+on+'" style="background:'+t.bg+(on?';border-color:'+t.accent:'')+'"><i style="background:'+t.accent+'"></i></button>';}).join('')+'</div></div>';
+  h+=setGroup(T('set.training'),[
+    flip('timer','set.restSelf','',restAutoOn(),'setRestAuto'),
+    flip('flame','set.warmRow',T('set.warmSub'),warmupsCount(),'setCountWarmup'),
+    setBoth('dumbbell',T('plate.enable'),T('set.plateSub'),plateCalcOn(),'setPlateCalc('+(!plateCalcOn())+')','onclick="openPlateSheet()"'),
+    setBoth('medal',T('set.strengthRanks'),T('set.stdSub',T('sex.'+curSex())),showRanks(),'setRanks('+(!showRanks())+')','data-sec="ranks" onclick="openSet(this.dataset.sec)"'),
+    setRow('gyms','pin',T('set.gymsMach'),nPlur('u.gym',gyms().length))]);
+  h+=setGroup(T('set.appData'),[
+    setRow('backup','shield',T('set.backup'),bk.text,bk.warn?'warn':''),
+    setRow('data','swap',T('set.impExp'),dg?T('set.toReview',dg):'','hot'),
+    setRow('language','globe',T('set.language'),lang()==='no'?'Norsk':'English')]);
+  h+=setGroup(T('set.helpUpd'),[
+    setRow('feedback','chat',T('set.sendFb'),fbNews().length?nPlur('u.update',fbNews().length):fbN?T('fb.sumUnsent',fbN):'','hot'),
+    flip('refresh','set.updSelf','',autoOn,'setAutoUpdate'),
+    setRow('updates','list',T('set.whatsNew'),'v'+APP_VERSION)]);
+  // F60c: the hidden Diagnostics card, shown only while dev mode is on.
+  if(store.settings&&store.settings.devMode)h+=renderDiagCard();
+  // F49/F60c: the version footer — seven taps unlock developer mode.
+  h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+BUILD_LABEL+'<span> · '+T('set.onlyPhone')+'</span></p>';
+  return h;
+}
+/* ---- the pages behind the rows ---- */
+function setSeg(opts){return '<div class="seg" style="margin:0">'+opts.map(o=>'<button class="'+(o[1]?'on':'')+'" onclick="'+o[2]+'">'+o[0]+'</button>').join('')+'</div>';}
+function ranksPage(){
+  return '<div class="card"><div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">'+T('set.standard')+'</div>'+
+    setSeg(['male','female','neutral'].map(k=>[T('sex.'+k),curSex()===k,"setSex('"+k+"')"]))+
+    '<p class="small muted" style="margin:12px 0 0">'+T('set.ranksSub')+'</p></div>';
+}
+/* F91 G7, as sketched: tap a gym to rename/delete; + Add gym */
+function gymsPage(){
+  return '<div class="card">'+gyms().map(g=>'<div class="listrow" data-g="'+esc(g.id)+'" onclick="editGym(this.dataset.g)">'+ico('pin')+
+      '<span class="grow" style="font-weight:600">'+esc(g.name)+'</span><span class="tiny muted">'+nPlur('u.workout',gymWorkoutCount(g.id))+'</span></div>').join('')+
     '<button class="btn wide" style="margin-top:8px" onclick="addGymPrompt(\'settings\')">'+T('gym.add')+'</button>'+
     '<p class="small muted" style="margin:10px 0 0">'+T('set.gymsSub')+'</p></div>';
-  h+=accSection('gyms','pin',T('set.gyms'),T('set.gymsSum',gs.length),gymsBody);
-
-  // ---- Feedback (R29): write bug/idea notes, send them as one email ----
-  const fbN=fbUnsent().length;
-  h+=accSection('feedback','chat',T('set.feedback'),fbN?T('fb.sumUnsent',fbN):T('fb.sum'),feedbackBody(),fbN||null);
-
-  // ---- Your data ----
-  let dataBody='<p class="small muted" style="margin:0 0 12px">'+T('set.dataIntro')+'</p>'+
+}
+function backupPage(){
+  const bk=backupAge();
+  return '<div class="card">'+(bk.text?'<div class="row" style="margin-bottom:12px"><span class="grow">'+T('set.lastBackup')+'</span><span class="setval'+(bk.warn?' warn':'')+'">'+bk.text+'</span></div>':'')+
+    '<button class="btn primary wide" style="margin-bottom:10px" onclick="exportJson()">'+T('set.exportJson')+'</button>'+
+    '<label class="btn wide">'+T('set.restore')+'<input type="file" accept=".json,application/json" style="display:none" id="jsonfile"></label>'+
+    '<p class="small muted" style="margin:12px 0 0">'+T('set.backupSub')+'</p></div>';
+}
+function dataPage(){
+  const dg=groupDisagreements().length;
+  let h='<div class="card">'+
     '<label class="btn wide" style="margin-bottom:10px">'+T('set.importCsv')+'<input type="file" accept=".csv,text/csv" style="display:none" id="csvfile"></label>'+
     (window.SETT_LOCAL_CSV?'<button class="btn wide" style="margin-bottom:10px" onclick="importBundled()">'+T('set.importBundled')+'</button>':'')+
-    '<button class="btn wide" style="margin-bottom:10px" onclick="exportJson()">'+T('set.exportJson')+'</button>'+
-    '<button class="btn wide" style="margin-bottom:10px" onclick="exportCsv()">'+T('set.exportCsv')+'</button>'+
-    '<label class="btn wide">'+T('set.restore')+'<input type="file" accept=".json,application/json" style="display:none" id="jsonfile"></label>'+
+    '<button class="btn wide" onclick="exportCsv()">'+T('set.exportCsv')+'</button>'+
+    '<p class="small muted" style="margin:12px 0 0">'+T('set.csvSub')+'</p>'+
     /* S8: how many library photos are saved for offline use (the worker's reply) */
     (imgStatus&&imgStatus.total?'<p class="small muted" style="margin:12px 0 0">'+
-      (imgStatus.have>=imgStatus.total?T('set.imgsAll',imgStatus.total/2):T('set.imgsSome',imgStatus.have/2|0,imgStatus.total/2))+'</p>':'');
+      (imgStatus.have>=imgStatus.total?T('set.imgsAll',imgStatus.total/2):T('set.imgsSome',imgStatus.have/2|0,imgStatus.total/2))+'</p>':'')+'</div>';
   // F53: muscle-group review — only when something disagrees
-  if(dg)dataBody+='<div class="card" style="margin-top:12px"><div class="row"><div class="grow"><h3 style="margin:0">'+T('set.reviewGroups')+'</h3>'+
+  if(dg)h+='<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">'+T('set.reviewGroups')+'</h3>'+
     '<p class="tiny muted" style="margin:4px 0 0">'+T('set.reviewDisagree',dg,plur('u.exercise',dg))+'</p></div>'+
     '<span class="chip" style="background:var(--accent-soft);color:var(--accent)">'+dg+'</span></div>'+
     '<button class="btn wide" style="margin-top:12px" onclick="openReviewGroups()">'+T('set.reviewNow')+'</button></div>';
-  // Danger zone lives INSIDE Your data, still red, at the section bottom
-  dataBody+='<div style="margin-top:16px"><div class="l" style="font-size:11px;color:var(--bad);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">'+T('set.dangerZone')+'</div>'+
+  return h+'<div style="margin-top:20px"><div class="l" style="font-size:11px;color:var(--bad);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">'+T('set.dangerZone')+'</div>'+
     '<button class="btn danger wide" onclick="wipeAll()">'+T('set.deleteAll')+'</button></div>';
-  h+=accSection('data','database',T('set.yourData'),T('set.dataSum')+(dg?' · '+T('set.toReview',dg):''),dataBody,dg||null);
-
-  // ---- Updates and about ----
-  const clRow=c=>'<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>v'+c.v+'</b> <span class="tiny muted">'+c.date+'</span>'+
-    '<ul class="small muted" style="margin:6px 0 0;padding-left:18px">'+(c.items||[c.desc]).map(it=>'<li style="margin:3px 0">'+esc(it)+'</li>').join('')+'</ul></div>';
-  const updBody='<div class="card"><div class="row"><h3 class="grow">'+T('set.updatesTitle')+'</h3>'+
-    '<button class="'+(autoOn?'toggle on':'toggle')+'" onclick="setAutoUpdate('+(!autoOn)+')"><span class="knob"></span></button></div>'+
-    '<p class="small muted" style="margin:6px 0 12px">'+(autoOn?T('set.updOn'):T('set.updOff'))+'</p>'+
-    '<button class="btn wide" onclick="checkForUpdates(true)">'+T('set.checkNow')+'</button></div>'+
-    '<div class="card"><h3>'+T('set.about')+'</h3>'+
-    '<p class="small muted" style="margin:0 0 4px">'+T('set.aboutLine',APP_VERSION,ranksOn?T('set.aboutStandards',T('sex.'+sex)):T('set.aboutRanksOff'))+'</p>'+
-    // F49: the install walkthrough — only useful in a browser tab, hidden standalone.
-    // F59: OS-aware copy / one-tap install, shared with the Home card.
-    installGuidance()+
-    '<details><summary class="small muted" style="cursor:pointer;padding:8px 0">'+T('set.changelog')+'</summary>'+
-      CHANGELOG.map(clRow).join('')+'</details></div>';
-  h+=accSection('updates','refresh',T('set.updates'),T('set.updSum',APP_VERSION,autoOn?T('set.on'):T('set.off')),updBody);
-
-  // ---- OUTSIDE the accordion, at page bottom (unchanged F60c gate) ----
-  // F60c: the hidden Diagnostics card, shown only while dev mode is on.
-  if(store.settings&&store.settings.devMode)h+=renderDiagCard();
-  // F49/F60c: the version footer — seven taps unlock developer mode. Unchanged.
-  h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+BUILD_LABEL+'</p>';
-  return h;
 }
+function languagePage(){return '<div class="card">'+setSeg([['English',lang()!=='no',"setLang('en')"],['Norsk',lang()==='no',"setLang('no')"]])+'</div>';}
+function updatesPage(){
+  const autoOn=!(store.settings&&store.settings.autoUpdate===false);
+  const groups=c=>['new','better','fixed'].filter(k=>c[k]).map(k=>'<div class="clh '+k+'">'+T('cl.'+k)+'</div><ul class="cll">'+c[k].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>').join('');
+  const day=c=>'<b>v'+c.v+'</b> <span class="tiny muted">'+c.date+'</span>';
+  const [now,...old]=CHANGELOG;
+  return '<div class="card"><button class="btn wide" onclick="checkForUpdates(true)">'+T('set.checkNow')+'</button>'+
+    '<p class="small muted" style="margin:10px 0 0">'+(autoOn?T('set.updOn'):T('set.updOff'))+'</p></div>'+
+    '<div class="card"><div data-v="'+now.v+'">'+day(now)+groups(now)+'</div></div>'+
+    '<div class="card"><h3>'+T('set.about')+'</h3><p class="small muted" style="margin:0 0 4px">'+
+    T('set.aboutLine',APP_VERSION,showRanks()?T('set.aboutStandards',T('sex.'+curSex())):T('set.aboutRanksOff'))+'</p>'+
+    // F49/F59: the install walkthrough — only useful in a browser tab, hidden standalone.
+    installGuidance()+'</div>'+
+    '<div class="setgh">'+T('set.older')+'</div><div class="setgroup">'+old.map(c=>'<details class="clold" data-v="'+c.v+'"><summary><span>'+day(c)+'</span>'+ico('chevron',16)+'</summary>'+groups(c)+'</details>').join('')+'</div>';
+}
+const SET_PAGES={__proto__:null,
+  ranks:{title:'set.strengthRanks',body:ranksPage},gyms:{title:'set.gymsMach',body:gymsPage},
+  backup:{title:'set.backup',body:backupPage},data:{title:'set.impExp',body:dataPage},
+  language:{title:'set.language',body:languagePage},feedback:{title:'set.sendFb',body:feedbackBody},
+  updates:{title:'set.whatsNew',body:updatesPage}};
 /* F60c: the diagnostics panel body. Recent errors (danger colour, wrapping),
    a 7-day counters summary, storage sizes, and the three action buttons. All
    text run through esc(); long error strings get word-break so nothing overflows
@@ -6001,6 +6299,8 @@ function importBundled(){
 }
 function exportJson(){
   diagCount('backupExported');
+  store.settings=store.settings||{};store.settings.lastBackup=nowStr();save();   /* F106: before the blob, so the file carries it */
+  if(state.view==='settings')render();
   const blob=new Blob([JSON.stringify(store,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='sett-backup-'+nowStr().slice(0,10)+'.json';a.click();
@@ -6020,12 +6320,12 @@ function restoreBackupText(t){
    type. The plain export stays RepCount-shaped. */
 function csvText(full){
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  let rows=['Workout Start;Workout End;Exercise;Weight;Reps;Notes;Kcal;Distance;Duration;Category;Name;Bodyweight'+(full?';Gym;Set type':'')];
+  let rows=['Workout Start;Workout End;Exercise;Weight;Reps;Notes;Kcal;Distance;Duration;Category;Name;Bodyweight'+(full?';Gym;Set type;Machine':'')];
   for(const w of [...store.workouts].sort((a,b)=>a.start<b.start?1:-1))
     for(const e of w.entries)for(const s of e.sets)
       rows.push([w.start,w.end,q(e.name),s.w??'',s.r??'',q(s.note||e.note||''),'',s.dist??'',s.dur??'',
         (store.ex[e.name]||{}).cat||'Other',q(w.routine||''),w.bw??'',
-        ...(full?[q(w.gym?gymName(w.gym):''),s.warmup?'warmup':s.drop?'drop':'']:[])].join(';'));
+        ...(full?[q(w.gym?gymName(w.gym):''),s.warmup?'warmup':s.drop?'drop':'',q(machName(e.mach))]:[])].join(';'));
   return '﻿'+rows.join('\n');
 }
 function saveCsv(text,name){
