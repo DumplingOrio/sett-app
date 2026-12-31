@@ -799,11 +799,11 @@
 <script>
 'use strict';
 /* ============================== constants ============================== */
-const APP_VERSION='0.9.38';
+const APP_VERSION='0.9.39';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b6', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -814,6 +814,21 @@ const BUILD='b6', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
    fixed, biggest first; leave a group out when it is empty. One change per line,
    saying what the user notices; no "Fixed:" lead-in (the heading says it). */
 const CHANGELOG=[
+  {v:'0.9.39', date:'2026-12-31',
+   new:[
+    'Send bugs and ideas from inside the app — in Settings, or from an exercise\'s ⋯ menu during a workout. The answer comes back to the same place, and Home tells you when something you reported is fixed or added.',
+    'Machines — add the machines your gym has and mark which one you used. Last-time numbers, records and charts then compare within that machine.',
+    'Notes for the day — write a note on a single set, or on an exercise just for today. Next time, the exercise shows what you wrote last.',
+    'Update notes are sorted into new, better and fixed, so it\'s easier to see what changed.',
+    'Settings shows when you last saved a backup, and reminds you when it\'s been more than a week.'],
+   better:[
+    'Settings has a new, simpler layout, with small switches for everything that\'s just on or off.',
+    'Tap a bar in the volume chart to see that week or month: its totals, the change from the one before, and its workouts.',
+    'The list scrolls along when you drag an exercise towards the top or bottom.',
+    'The pictures for exercises you use are saved on your phone, so they show offline and stay after an update.'],
+   fixed:[
+    'Holding or dragging an exercise in a workout no longer selects the text.',
+    'Older weeks in the volume chart no longer open empty.']},
   {v:'0.9.38', date:'2026-10-24',
    new:[
     'Gyms — Sett asks where you\'re training when you start a workout, and machine and cable exercises keep their own records, last-time hints and charts per gym (filter by gym or see all gyms at once). Manage your gyms in Settings.',
@@ -5809,11 +5824,11 @@ const FB_TAG='[Sett feedback]';
    s: planned | testing (in a -bN build) | done (needs v, only once CONFIRMED on the
    phone) | no (say why). en/no = one plain line about the result. REG 186. */
 const FB_STATUS={
-  'kaw426b':{s:'testing',en:'Reordering no longer selects text, and the list scrolls along as you drag.',no:'Rekkefølgen kan endres uten at teksten merkes, og lista ruller med når du drar.'},
-  'kgu0v7s':{s:'testing',en:'The workout now scrolls when you drag an exercise to the top or bottom.',no:'Økta ruller nå når du drar en øvelse helt opp eller ned.'},
-  'k1mmouw2':{s:'testing',en:'Holding the drag handle no longer selects text.',no:'Teksten merkes ikke lenger når du holder på drahåndtaket.'},
-  'k1qfkgzh':{s:'testing',en:'You can write a note on a single set, and an exercise note is now just for that day.',no:'Du kan skrive notat på ett enkelt sett, og et øvelsesnotat gjelder nå bare den dagen.'},
-  'k1yfwyws':{s:'testing',en:'Add the machines your gym has, then mark which one you used.',no:'Legg inn maskinene gymmet ditt har, og merk hvilken du brukte.'}
+  'kaw426b':{s:'done',v:'0.9.39',en:'Reordering no longer selects text, and the list scrolls along as you drag.',no:'Rekkefølgen kan endres uten at teksten merkes, og lista ruller med når du drar.'},
+  'kgu0v7s':{s:'done',v:'0.9.39',en:'The workout now scrolls when you drag an exercise to the top or bottom.',no:'Økta ruller nå når du drar en øvelse helt opp eller ned.'},
+  'k1mmouw2':{s:'done',v:'0.9.39',en:'Holding the drag handle no longer selects text.',no:'Teksten merkes ikke lenger når du holder på drahåndtaket.'},
+  'k1qfkgzh':{s:'done',v:'0.9.39',en:'You can write a note on a single set, and an exercise note is now just for that day.',no:'Du kan skrive notat på ett enkelt sett, og et øvelsesnotat gjelder nå bare den dagen.'},
+  'k1yfwyws':{s:'done',v:'0.9.39',en:'Add the machines your gym has, then mark which one you used.',no:'Legg inn maskinene gymmet ditt har, og merk hvilken du brukte.'}
 };
 function fbKey(n){const s=n.kind+'|'+n.t+'|'+n.v;let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return 'k'+h.toString(36);}
 function fbStatus(n){
@@ -6309,13 +6324,11 @@ const ROADMAP={
     ['v0.9.35','Nav bar','app-shell layout — closed, confirmed on device'],
     ['v0.9.36','Load & rhythm','plate calculator + consistency streak — confirmed on device'],
     ['v0.9.37','Tuned rest','per-exercise rest presets + the plate bar follows your set — confirmed on device'],
-    ['v0.9.38','Gyms','per-gym tracking, rename exercises, half reps — confirmed on device']
+    ['v0.9.38','Gyms','per-gym tracking, rename exercises, half reps — confirmed on device'],
+    ['v0.9.39','Feedback & machines','own feedback inbox, machine tags, day notes, new Settings, smoother reorder, offline pictures']
   ],
   ahead:[
     ['Next · build',[
-      ['Feedback inbox','report bugs and ideas from inside the app'],
-      ['Smoother reorder','no stray text selection; the list scrolls while you drag'],
-      ['Offline visuals','your library\'s pictures saved on the phone, kept across updates'],
       ['Backup round-trip','proven in code — your phone export restored on the desktop still to do']
     ]],
     ['The finish',[
