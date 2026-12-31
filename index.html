@@ -480,6 +480,11 @@
      select the NEAREST text (exercise name, set numbers), so while any reorder drag
      is live nothing on the page is selectable. */
   body.reordering, body.reordering *{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  /* F100, third pass (FB-2026-12-31-2): the hold could still start on the exercise
+     name itself, before any drag. No text in an open workout is selectable; the
+     boxes you type in stay normal (WebKit inherits "none" into them otherwise). */
+  #main.working, #main.working *{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  #main.working input, #main.working textarea{user-select:text; -webkit-user-select:text; -webkit-touch-callout:default;}
   .draghandle:active{cursor:grabbing; color:var(--accent);}
   .excard.dragging{opacity:.92; box-shadow:0 14px 34px rgba(0,0,0,.55);}
   /* inline icons */
@@ -798,7 +803,7 @@ const APP_VERSION='0.9.38';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b5', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b6', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1338,7 +1343,7 @@ const STRINGS={
     'ex.secondary':'secondary','ex.nothingHere':'Nothing here','ex.noneInGroup':'No exercises in this group yet.',
     'ex.recent':'Recent','ex.secondaryPlus':'+{0} secondary',
     // Settings
-    'set.training':'Training','set.appData':'App and data','set.helpUpd':'Help and updates','set.restBetween':'Rest between sets','set.restSelf':'Start rest by itself','set.warmRow':'Count warmup sets','set.warmSub':'In volume, records and ranks','set.plateSub':'Bar and plates','set.stdSub':'{0} standard','set.gymsMach':'Gyms and machines','u.gym.one':'gym','u.gym.many':'gyms','set.backup':'Backup','set.lastBackup':'Last backup','set.backupSub':'The file holds everything in Sett. Save it somewhere other than this phone, so a lost phone does not mean lost workouts.','set.bkToday':'Today','set.bkYest':'Yesterday','set.bkDays':'{0} days ago','set.bkNever':'Not yet','set.impExp':'Import and export','set.csvSub':'CSV is for Excel and doesn’t keep supersets or drop sets. To move everything, use Backup instead.','set.sendFb':'Send feedback','set.updSelf':'Update by itself','set.whatsNew':'What’s new','set.older':'Older versions','cl.new':'New features','cl.better':'Improvements','cl.fixed':'Bug fixes','set.onlyPhone':'saved only on this phone',
+    'set.training':'Training','set.appData':'App and data','set.helpUpd':'Help and updates','set.restBetween':'Rest between sets','set.restSelf':'Start rest by itself','set.warmRow':'Count warmup sets','set.warmSub':'In volume, records and ranks','set.plateSub':'Bar and plates','set.stdSub':'{0} standard','set.gymsMach':'Gyms and machines','u.gym.one':'gym','u.gym.many':'gyms','set.backup':'Backup','set.lastBackup':'Last backup','set.backupSub':'The file holds everything in Sett. Save it somewhere other than this phone, so a lost phone does not mean lost workouts.','set.bkToday':'Today','set.bkYest':'Yesterday','set.bkDays':'{0} days ago','set.bkNever':'Not yet','set.impExp':'Import and export','set.csvSub':'CSV is for Excel and doesn’t keep supersets or drop sets. To move everything, use Backup instead.','set.sendFb':'Send feedback','set.updSelf':'Auto update','set.whatsNew':'What’s new','set.older':'Older versions','cl.new':'New features','cl.better':'Improvements','cl.fixed':'Bug fixes','set.onlyPhone':'saved only on this phone',
     'set.language':'Language',
     'set.strengthRanks':'Strength ranks','set.ranksSub':'Liftoff-style tiers for your big lifts. Turn off if you would rather just track the numbers.',
     'set.standard':'Standard',
@@ -2715,6 +2720,7 @@ function render(){
     '<button class="tab'+(state.view===v?' on':'')+'" onclick="setView(\''+v+'\')">'+ICONS[v]+'<span>'+T('tab.'+v)+'</span></button>').join('');
   const fn={home:renderHome,log:renderLog,routines:renderRoutines,exercises:renderExercises,stats:renderStats,settings:renderSettings}[state.view]||renderHome;
   $('main').innerHTML=fn();
+  $('main').classList.toggle('working',state.view==='log'&&!!store.active);   // F100: no text selection in an open workout
   wireInputs();
 }
 function catChip(cat){const c=CAT_COLORS[cat]||CAT_COLORS.Other;
@@ -6061,7 +6067,7 @@ function inboxBody(){
   const n=fbAfter&&fbNotes().find(x=>x.id===fbAfter),k=n&&fbSaid(n);
   return '<div class="card">'+(n?'<div class="fbok" role="status">'+ico(k==='ok'?'check':'chat')+'<div><b>'+T('fb.'+k+'T')+'</b><small>'+T('fb.'+k+'Sub')+'</small></div></div>'+
       '<button class="btn wide" onclick="fbWriteAnother()">'+T('fb.again')+'</button>':fbCompose('sendReport()'))+'</div>'+
-    '<div id="fbmine">'+fbMineHtml()+'</div>'+gymDataCard();
+    '<div id="fbmine">'+fbMineHtml()+'</div>';
 }
 function gymDataCard(){
   return '<div class="card"><div class="l" style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin:4px 0 6px">'+T('fb.data')+'</div>'+
@@ -6091,7 +6097,7 @@ function feedbackBody(){
     '<div class="card">'+head(T('fb.to'))+
       '<input id="fbto" type="email" autocomplete="email" inputmode="email" style="width:100%;margin:0 0 10px" maxlength="120" placeholder="'+T('fb.toPh')+'" value="'+esc(to)+'" onchange="setFeedbackTo(this.value)">'+
       '<button class="btn primary wide"'+(unsent.length?'':' disabled')+' onclick="sendFeedback()">'+T('fb.send',unsent.length)+'</button>'+
-      '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>'+gymDataCard();
+      '<p class="small muted" style="margin:10px 0 0">'+T('fb.sendSub')+'</p></div>';
 }
 function setGroup(title,rows){return '<div class="setgh">'+title+'</div><div class="setgroup">'+rows.join('')+'</div>';}
 /* a row that opens a page; val = live value on the right, cls = warn|hot */
@@ -6142,7 +6148,8 @@ function renderSettings(){
     flip('refresh','set.updSelf','',autoOn,'setAutoUpdate'),
     setRow('updates','list',T('set.whatsNew'),'v'+APP_VERSION)]);
   // F60c: the hidden Diagnostics card, shown only while dev mode is on.
-  if(store.settings&&store.settings.devMode)h+=renderDiagCard();
+  // F111: the owner's gym data file (by mail) sits with it, not under Feedback.
+  if(store.settings&&store.settings.devMode)h+=gymDataCard()+renderDiagCard();
   // F49/F60c: the version footer — seven taps unlock developer mode.
   h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+BUILD_LABEL+'<span> · '+T('set.onlyPhone')+'</span></p>';
   return h;
