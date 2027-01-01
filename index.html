@@ -228,31 +228,21 @@
   .dayhead{margin:2px 4px 12px;}
   .dayhead .dow{font-size:28px; font-weight:800; letter-spacing:-.03em; line-height:1.05;}
   .dayhead .wk{font-size:12px; color:var(--muted); font-weight:600; margin-top:3px;}
-  /* Glance strip — three equal mini tiles (week workouts / records / closest rank-up). */
-  .glance{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:2px 0 4px;}
-  .gtile{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
-    padding:12px 10px; text-align:left; min-width:0; cursor:pointer;}
-  .gtile:active{background:var(--card2);}
-  .gtile .gv{font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.1;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .gtile .gl{font-size:12px; color:var(--muted); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  /* F71 — petite one-line rank-up cue directly below the glance strip. Muted,
-     single line, ellipsis if long. Absent when ranks off / nothing close. */
-  .rankline{display:block; width:100%; text-align:left; font-size:12px; color:var(--muted);
-    margin:0 0 6px; padding:2px 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .rankline b{color:var(--text); font-weight:700;}
-  /* F90 — "Next rank" above the rank-up line. Renders only with the rankline. */
-  .rankeyebrow{font-size:12px; color:var(--muted); font-weight:700; margin:10px 2px 1px; line-height:1.2;}
-  /* Routines as a horizontally scrollable chip row — must NOT widen the page. */
-  .routerow{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; scrollbar-width:none;
-    scroll-snap-type:x proximity;}
-  .routerow::-webkit-scrollbar{display:none;}
-  .routechip{flex:none; scroll-snap-align:start; max-width:180px; text-align:left;
-    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 13px;}
-  .routechip:active{background:var(--card2);}
-  .routechip .rn{font-weight:700; font-size:13.5px; white-space:nowrap; overflow:hidden;
-    text-overflow:ellipsis; max-width:154px;}
-  .routechip .rc{font-size:11px; color:var(--muted); font-weight:600; margin-top:2px;}
+  /* F115 (R40): week strip, Next up, routines by longest ago, weeks as bars */
+  .hwk{padding:10px 10px 12px; margin:0 0 10px;}
+  .nxname{font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.15; margin:2px 0; overflow-wrap:anywhere;}
+  .nxex{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .nxbtns{display:flex; gap:8px; margin:12px 0 6px;} .nxbtns .primary{flex:1;}
+  .hrow{width:100%; text-align:left; min-height:48px; padding:9px 0;}
+  .hrow .nm{font-size:15px; font-weight:700; overflow-wrap:anywhere;}
+  .hrow .ago{flex:none; font-size:13px; color:var(--muted); white-space:nowrap;}
+  .hrow .step{display:block; font-size:12px; line-height:1.3; color:var(--muted);}
+  .rankline .nm{display:block;}
+  .rankeyebrow{display:block; font-size:12px; color:var(--muted); font-weight:700; line-height:1.3;}
+  .hbars{display:block; width:100%; text-align:left;} .hbars .row{margin-bottom:8px;}
+  .hbars .b{display:flex; gap:6px; align-items:flex-end; height:46px;}
+  .hbars i{flex:1; min-height:18px; border-radius:5px; background:var(--card2); text-align:center; font-style:normal; font-size:12px; line-height:18px; font-weight:700;}
+  .hbars i:last-child{background:var(--accent-soft); color:var(--accent);}
   /* Slim nudge banner — one line + chevron, above Routines. */
   .nudge{display:flex; align-items:center; gap:10px; margin:10px 0; padding:11px 14px;
     background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
@@ -819,8 +809,6 @@
   .rpreset.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent);}
 
   /* Consistency (2026-07-09) — weekly ring + 52-week day grid */
-  .concard{display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer;}
-  .concard:active{background:var(--card2);}
   .ring{flex:none;}
   .conscroll{overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; padding-bottom:4px;}
   .congrid{display:inline-flex; gap:3px;}
@@ -860,7 +848,7 @@ const APP_VERSION='0.9.39';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b3', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b4', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1343,11 +1331,15 @@ const STRINGS={
     'home.editing':'Editing a past workout','home.inprogress':'Workout in progress',
     'home.unsaved':'unsaved changes','home.continue':'Continue','home.resume':'Resume',
     'home.startWorkout':'＋ Start workout',
-    'home.thisWeek':'this week','home.bodyweight':'bodyweight','home.toRankUp':'rank up',
-    'home.rankLine':'{0} — {1}','home.nextRank':'Next rank',
+    'home.bodyweight':'bodyweight','home.toRankUp':'rank up',
+    'home.nextRank':'Next rank',
     'home.routines':'Routines','home.all':'All ›','home.workout':'Workout',
     'home.noRoutines':'No routines yet — build one and it shows up here for a one-tap start.',
     'home.lastWorkout':'Last workout',
+    'home.nextUp':'Next up','home.then':'Then','home.after':'After that','home.other':'Something else',
+    'home.otherRoutines':'Other routines','home.lastDone':'Last done {0}','home.neverDone':'Not done yet',
+    'home.today':'today','home.yesterday':'yesterday','home.daysAgo':'{0} days ago','home.monthsAgo':'{0} months ago',
+    'home.lastWeek':'Last week: {0}, {1}','home.perWeek':'Workouts per week','home.sixWeeks':'last 6 weeks',
     'home.reviewGroups':'{0} {1} may be in the wrong muscle group — review',
     'home.addToPhone':'Add Sett to your phone — fullscreen and offline',
     'home.weekNone':'No workouts yet this week.','home.weekSome':'{0} {1} this week.',
@@ -1633,11 +1625,15 @@ const STRINGS={
     'home.editing':'Redigerer en tidligere økt','home.inprogress':'Økt pågår',
     'home.unsaved':'ulagrede endringer','home.continue':'Fortsett','home.resume':'Gjenoppta',
     'home.startWorkout':'＋ Start økt',
-    'home.thisWeek':'denne uka','home.bodyweight':'kroppsvekt','home.toRankUp':'rang opp',
-    'home.rankLine':'{0} — {1}','home.nextRank':'Neste rang',
+    'home.bodyweight':'kroppsvekt','home.toRankUp':'rang opp',
+    'home.nextRank':'Neste rang',
     'home.routines':'Rutiner','home.all':'Alle ›','home.workout':'Økt',
     'home.noRoutines':'Ingen rutiner ennå — lag én, så dukker den opp her for rask start.',
     'home.lastWorkout':'Siste økt',
+    'home.nextUp':'Neste økt','home.then':'Deretter','home.after':'Etter det','home.other':'Noe annet',
+    'home.otherRoutines':'Andre rutiner','home.lastDone':'Sist gjort {0}','home.neverDone':'Ikke gjort ennå',
+    'home.today':'i dag','home.yesterday':'i går','home.daysAgo':'{0} dager siden','home.monthsAgo':'{0} måneder siden',
+    'home.lastWeek':'Forrige uke: {0}, {1}','home.perWeek':'Økter per uke','home.sixWeeks':'siste 6 uker',
     'home.reviewGroups':'{0} {1} kan ligge i feil muskelgruppe — se over',
     'home.addToPhone':'Legg Sett til på telefonen — fullskjerm og offline',
     'home.weekNone':'Ingen økter denne uka ennå.','home.weekSome':'{0} {1} denne uka.',
@@ -2902,16 +2898,107 @@ function dismissRecap(mk){
    F2 OWNER SPEC, verbatim: "Workouts should have an auto stop and also not
    put you back in it when you leave." — the app always opens here; a live
    workout shows as a banner you tap to resume, never as the whole screen. */
+/* ---- F115 NEXT UP (R40, 2027-01-01) ----
+   Which saved routine is likely next. Learns only from the workouts on this phone.
+   For every past pair "workout, then the one after it": how much was the first like your
+   latest workout, and was the second this routine (or, much weaker, trained the same
+   muscles)? Newer pairs count more; the routine you just did is held back and ones you
+   have not done for a while get a small push. Comparing muscles instead of names is what
+   keeps it working for unnamed workouts, new routines and any split.
+   The numbers were chosen on older history and checked on newer workouts (ROADMAP R40):
+   change them only with a new check like that. */
+const NEXT_UP={decay:.85,like:.1,floor:.02,same:.3,ago:.3,look:60,min:4};
+const routineKey=n=>String(n||'').trim().toLowerCase();
+function setsByGroup(list,into){const v=into||{};for(const e of list||[]){const c=(store.ex[e.name]||{}).cat||'Other';if(e.sets.length)v[c]=(v[c]||0)+e.sets.length;}return v;}
+function groupLikeness(a,b){let d=0,x=0,y=0;for(const k in a){x+=a[k]*a[k];d+=a[k]*(b[k]||0);}for(const k in b)y+=b[k]*b[k];return x&&y?d/Math.sqrt(x*y):0;}
+/* hist: oldest→newest [{n,v}], cands: [{id,n,v}] → the candidates, likeliest first */
+function rankNext(hist,cands){
+  const P=NEXT_UP,N=hist.length,last=hist[N-1];
+  return cands.map(c=>{
+    let s=0,since=N;
+    for(let j=Math.max(0,N-P.look);j<N;j++){
+      const hit=hist[j].n===c.n;if(hit)since=N-1-j;
+      if(j)s+=Math.pow(P.decay,N-1-j)*(P.floor+groupLikeness(hist[j-1].v,last.v))*(hit?1:P.like*groupLikeness(hist[j].v,c.v));
+    }
+    return {c,s:s*(since===0?P.same:1)*Math.pow(1+Math.min(since,8),P.ago)};
+  }).sort((a,b)=>b.s-a.s).map(x=>x.c);
+}
+/* [next, then, after that] as routines; null when there is too little to go on.
+   skip = how many times "Something else" was tapped. Each later guess assumes the one before. */
+function nextUp(skip){
+  const all=store.routines.filter(r=>routineKey(r.name)&&r.exercises.length),used=all.filter(r=>!routineDropped(r));
+  const rs=used.length>1?used:all;   // ones you dropped are not suggested, they stay in the list below
+  if(rs.length<2||store.workouts.length<NEXT_UP.min)return null;
+  let hist=store.workouts.slice(0,NEXT_UP.look).reverse().map(w=>({n:routineKey(w.routine),v:setsByGroup(w.entries)}));
+  const seen={};for(const h of hist.slice(-40))if(h.n){const v=seen[h.n]=seen[h.n]||{};for(const k in h.v)v[k]=(v[k]||0)+h.v[k];}
+  const cands=rs.map(r=>{const n=routineKey(r.name);return {id:r.id,n,v:seen[n]||setsByGroup(r.exercises)};});
+  const out=[];
+  for(let i=0;i<3;i++){
+    const c=rankNext(hist,cands)[i?0:(skip||0)%cands.length];
+    out.push(rs.find(r=>r.id===c.id));hist=hist.concat({n:c.n,v:c.v});
+  }
+  return out;
+}
+/* "Something else" lasts until a new workout is saved */
+function nextSkip(){const k=(store.workouts[0]||{}).start,x=state.nextSkip;return x&&x.k===k?x.n:0;}
+function nextOther(){state.nextSkip={k:(store.workouts[0]||{}).start,n:nextSkip()+1};render();}
+/* routine key → when you last did it */
+function routineLast(){const m={};for(const w of store.workouts){const k=routineKey(w.routine);if(k&&!m[k])m[k]=w.start;}return m;}
+function agoText(start){
+  const day=x=>{const d=new Date(x);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;};
+  const n=Math.max(0,day(Date.now())-day(toDate(start)));
+  return n===0?T('home.today'):n===1?T('home.yesterday'):n<61?T('home.daysAgo',n):T('home.monthsAgo',Math.round(n/30.4));
+}
+/* dropped = last done more than two months before your latest workout */
+function routineDropped(r,last){const s=(last||routineLast())[routineKey(r.name)];return !!s&&toDate(store.workouts[0].start)-toDate(s)>60*86400000;}
+/* Longest ago first, but a routine you dropped or never did goes below the ones in use, so old ones do not fill the top. */
+function routinesByAgo(rs){
+  const last=routineLast(),rank=r=>!last[routineKey(r.name)]?2:routineDropped(r,last)?1:0;
+  return rs.slice().sort((a,b)=>{const x=rank(a),y=rank(b),p=last[routineKey(a.name)]||'',q=last[routineKey(b.name)]||'';
+    return x-y||(x===1?(p<q?1:p>q?-1:0):(p<q?-1:p>q?1:0));});
+}
+/* last=false: no date (the same routine is already shown above in Next up) */
+function homeRoutineRow(r,last,step){   /* F33: confirm, never instant-start */
+  return '<button class="listrow hrow" data-id="'+esc(r.id)+'" onclick="confirmStart(\'routine\',this.dataset.id)">'+
+    '<span class="grow" style="min-width:0">'+(step?'<span class="step">'+step+'</span>':'')+'<span class="nm">'+esc(r.name)+'</span></span>'+logDots(logGroups([{entries:r.exercises}]))+
+    (last===false?'':'<span class="ago">'+(last?agoText(last):T('home.neverDone'))+'</span>')+'</button>';
+}
+/* n weeks ending with this one, oldest→newest: [{n,vol}] */
+function weekTotals(n){
+  const out=weeklyVolumes(n),at={};out.forEach(b=>{b.n=0;at[b.ms]=b;});
+  for(const w of statWorkouts()){const b=at[weekStartOf(toDate(w.start).getTime())];if(b)b.n++;}
+  return out;
+}
+function homeWeekLine(wk){
+  const t=v=>(v/1000).toFixed(1)+' t',s=thisWeekStats(),prev=wk[wk.length-2];
+  if(s.workouts)return weekSummary().replace(/\.$/,'')+' · '+t(s.vol)+(s.records?' · <span style="color:var(--gold)">'+nPlur('u.record',s.records)+'</span>':'');
+  return weekSummary()+(prev.n?' '+T('home.lastWeek',nPlur('u.workout',prev.n),t(prev.vol)):'');
+}
+/* Monday to Sunday in the Log's day boxes; a trained day opens its workout */
+function weekStrip(){
+  const mon=weekStart(),today=nowStr().slice(0,10),by={};
+  for(const w of statWorkouts()){const k=w.start.slice(0,10);(by[k]=by[k]||[]).push(w);}
+  let a='',b='';
+  for(let i=0;i<7;i++){
+    const d=new Date(mon);d.setDate(d.getDate()+i);
+    const k=nowStr(d).slice(0,10),ws=by[k],saved=ws&&ws.find(w=>w.id),cls='lgday'+(ws?' has':'')+(k===today?' today':'');
+    a+='<span class="wd">'+dayName(d.getDay())[0]+'</span>';
+    const inner=d.getDate()+(ws?logDots(logGroups(ws)):'<span class="lgdots"></span>');
+    b+=saved?'<button class="'+cls+'" data-id="'+esc(saved.id)+'" aria-label="'+logDate(d.getDate(),d.getMonth()+1)+', '+esc(ws.map(w=>w.routine||T('log.workout')).join(', '))+'" onclick="openWorkout(this.dataset.id)">'+inner+'</button>'
+      :'<span class="'+cls+'">'+inner+'</span>';
+  }
+  return '<div class="card hwk"><div class="lggrid">'+a+b+'</div></div>';
+}
+/* F115 (R40, 2027-01-01) OWNER PICK: sketch B "Your week" with Next up and the two after it.
+   Day + week line → week strip → Resume, or Next up → banners → recap → other routines →
+   weeks as bars → last workout and next rank. The ring and streak live in Stats only. */
 function renderHome(){
-  /* F68 (2026-07-07) OWNER PICK A: today first. Day header → hero (start/resume)
-     → glance strip (3 tiles) → recap → nudge banner → routines chip row →
-     last-workout row. */
-  const now=new Date();
-  let h='<div class="dayhead"><div class="dow">'+weekdayName(now.getDay())+'</div>'+
-    '<div class="wk">'+weekSummary()+'</div></div>';
+  const wk=weekTotals(6),last=routineLast(),a=store.active;
+  let h='<div class="dayhead"><div class="dow">'+weekdayName(new Date().getDay())+'</div>'+
+    '<div class="wk">'+homeWeekLine(wk)+'</div></div>'+weekStrip();
 
-  // HERO — resume/editing card when a workout is live, else the Start button.
-  const a=store.active;
+  // HERO — resume/editing card when a workout is live, else Next up (or the plain Start button).
+  const up=a?null:nextUp(nextSkip());
   if(a){
     clearInterval(tick);
     tick=setInterval(()=>{const el=$('elapsed');if(el)el.textContent=elapsedStr();else clearInterval(tick);},1000);
@@ -2919,49 +3006,25 @@ function renderHome(){
       '<div class="grow"><div class="small" style="font-weight:700">'+(a.editing?T('home.editing'):T('home.inprogress'))+'</div>'+
       '<div class="tiny muted">'+(a.editing?T('home.unsaved'):'<span class="elapsed" id="elapsed">'+elapsedStr()+'</span> · '+nPlur('u.exercise',a.entries.length))+'</div></div>'+
       '<span class="small" style="color:var(--accent);font-weight:700">'+(a.editing?T('home.continue'):T('home.resume'))+'</span></div>';
+  }else if(up){
+    const r=up[0],l=last[routineKey(r.name)];
+    h+='<div class="card nextup" style="margin:0 0 8px;padding-bottom:4px"><div class="lbl">'+T('home.nextUp')+'</div>'+
+      '<div class="nxname">'+esc(r.name)+'</div>'+
+      '<div class="small muted">'+(l?T('home.lastDone',agoText(l)):T('home.neverDone'))+' · '+nPlur('u.exercise',r.exercises.length)+'</div>'+
+      '<div class="tiny muted nxex">'+esc(r.exercises.map(e=>e.name).join(', '))+'</div>'+
+      '<div class="nxbtns"><button class="btn primary" data-id="'+esc(r.id)+'" onclick="confirmStart(\'routine\',this.dataset.id)">'+T('start.startWorkout')+'</button>'+
+      '<button class="btn" onclick="nextOther()">'+T('home.other')+'</button></div>'+
+      homeRoutineRow(up[1],last[routineKey(up[1].name)],T('home.then'))+homeRoutineRow(up[2],up[2]!==up[0]&&last[routineKey(up[2].name)],T('home.after'))+'</div>'+
+      '<button class="btn wide" style="margin:0 0 8px" onclick="startWorkout()">'+T('log.startEmpty')+'</button>';
   }else{
-    h+='<button class="btn primary wide" style="margin:4px 0 8px" onclick="startWorkout()">'+T('home.startWorkout')+'</button>';
-  }
-
-  // GLANCE STRIP — three equal mini tiles: this-week WORKOUTS · RECORDS · VOLUME
-  // (F71: the third tile is now volume in tonnes, matching the Stats strip
-  // format). All three tap to Stats. The rank-up moved OUT of the strip into a
-  // petite one-line cue directly below (F71).
-  const tw=thisWeekStats();
-  const volT=(tw.vol/1000).toFixed(1)+' t';
-  h+='<div class="glance">'+
-    '<button class="gtile" onclick="setView(\'stats\')"><div class="gv">'+tw.workouts+'</div><div class="gl">'+T('home.thisWeek')+'</div></button>'+
-    '<button class="gtile" onclick="setView(\'stats\')"><div class="gv"'+(tw.records?' style="color:var(--gold)"':'')+'>'+tw.records+'</div><div class="gl">'+plur('u.record',tw.records)+'</div></button>'+
-    '<button class="gtile" onclick="setView(\'stats\')"><div class="gv">'+esc(volT)+'</div><div class="gl">'+T('st.volume')+'</div></button>'+
-    '</div>';
-
-  // RANK-UP LINE (F71) — a petite tappable one-liner directly below the strip:
-  // "Bench Press — 2.5 kg to Gold" (the gap text is already the rank-gap glue,
-  // i18n'd). Absent entirely when ranks are off or nothing is close.
-  const cru=showRanks()?closestRankUp():null;
-  if(cru&&cru.gap&&!cru.gap.top){
-    h+='<div class="rankeyebrow">'+T('home.nextRank')+'</div>'+   /* F90: eyebrow, gated with the rankline */
-      '<button class="rankline" data-n="'+esc(cru.name)+'" onclick="openExercise(this.dataset.n)">'+
-      T('home.rankLine','<b>'+esc(cru.name)+'</b>',esc(cru.gap.text))+'</button>';
+    h+='<button class="btn primary wide" style="margin:0 0 8px" onclick="startWorkout()">'+T('home.startWorkout')+'</button>';
   }
 
   // F108: a report they sent has been answered — shown once, until Feedback is opened.
   if(fbNews().length)h+='<div class="nudge" onclick="openFbNews()">'+ico('chat')+'<span class="grow">'+fbNewsText()+'</span><span class="muted">›</span></div>';
 
-  // CONSISTENCY (2026-07-09) — compact weekly-goal ring + streak; taps into full Stats.
-  if(statWorkouts().length){
-    const cgoal=weeklyGoal(),cdone=weekWorkoutCount(weekStart().getTime()),cstreak=consistencyStreak();
-    h+='<button class="card concard" onclick="setView(\'stats\')">'+ringSVG(cdone/cgoal,58,cdone+'/'+cgoal)+
-      '<div class="grow"><div class="small" style="font-weight:700">'+T('con.title')+'</div>'+
-      '<div class="tiny muted">'+(cstreak>0?T('con.streak',cstreak):T('con.streakNone',cgoal))+'</div></div>'+
-      '<span class="muted">›</span></button>';
-  }
-
-  // RECAP — monthly recap card stays as-is, below the glance strip (F41).
-  h+=recapCardHtml();
-
-  // NUDGES — install (F49/F59) + review-groups (F53) collapse into ONE slim banner
-  // above Routines. If both apply, review-groups wins (data correctness first).
+  // NUDGES — install (F49/F59) + review-groups (F53) collapse into ONE slim banner.
+  // If both apply, review-groups wins (data correctness first).
   const dgN=groupDisagreements().length;
   const ig=installGuidance();
   if(dgN){
@@ -2980,28 +3043,37 @@ function renderHome(){
     }
   }
 
-  // ROUTINES — horizontally scrollable chip row + an "All ›" link to the tab.
-  h+='<div class="row" style="margin:14px 4px 4px"><h3 class="grow sech">'+T('home.routines')+'</h3>'+
-    '<span class="tiny" style="color:var(--accent);font-weight:700;cursor:pointer" onclick="setView(\'routines\')">'+T('home.all')+'</span></div>';
-  if(store.routines.length){
-    h+='<div class="routerow">'+store.routines.map(r=>
-      '<button class="routechip" data-id="'+esc(r.id)+'" onclick="confirmStart(\'routine\',this.dataset.id)">'+   /* F33: confirm, never instant-start */
-      '<div class="rn">'+esc(r.name)+'</div>'+
-      '<div class="rc">'+nPlur('u.exercise',r.exercises.length)+'</div></button>').join('')+'</div>';
-  }else{
-    h+='<p class="muted small" style="margin:6px 4px 0">'+T('home.noRoutines')+'</p>';
-  }
+  // RECAP — monthly recap card (F41).
+  h+=recapCardHtml();
 
-  // LAST WORKOUT — one compact row (date badge, name, meta, chevron).
-  const w=store.workouts[0];
+  // ROUTINES — the ones not already in Next up; the tab has them all.
+  const rest=routinesByAgo(store.routines.filter(r=>!up||!up.includes(r)));
+  if(rest.length||!store.routines.length)
+    h+='<div class="row" style="margin:14px 4px 6px"><h3 class="grow sech">'+T(up?'home.otherRoutines':'home.routines')+'</h3>'+
+      '<span class="tiny" style="color:var(--accent);font-weight:700;cursor:pointer" onclick="setView(\'routines\')">'+T('home.all')+'</span></div>'+
+      (rest.length?'<div class="card" style="padding:0 14px">'+rest.slice(0,6).map(r=>homeRoutineRow(r,last[routineKey(r.name)])).join('')+'</div>'
+        :'<p class="muted small" style="margin:6px 4px 0">'+T('home.noRoutines')+'</p>');
+
+  // WEEKS — six bars instead of a streak: a quiet week is a short bar, not a reset.
+  const top=Math.max(...wk.map(b=>b.n));
+  if(top)h+='<button class="card hbars" onclick="setView(\'stats\')"><span class="row"><span class="grow lbl">'+T('home.perWeek')+'</span><span class="tiny muted">'+T('home.sixWeeks')+'</span></span>'+
+    '<span class="b">'+wk.map(b=>'<i style="height:'+Math.round(b.n/top*100)+'%">'+b.n+'</i>').join('')+'</span></button>';
+
+  // LAST WORKOUT (with the records it set) + NEXT RANK, absent when ranks are off or nothing is close.
+  const w=store.workouts[0],cru=showRanks()?closestRankUp():null;
+  let rows='';
   if(w){
     const nsets=w.entries.reduce((t,e)=>t+e.sets.length,0);
-    h+='<div class="row" style="margin:16px 4px 4px"><h3 class="grow sech">'+T('home.lastWorkout')+'</h3></div>'+
-      '<div class="card" style="padding:4px 14px"><div class="listrow" data-id="'+esc(w.id)+'" onclick="openWorkout(this.dataset.id)">'+dateBadge(w.start)+
-      '<div class="grow"><div class="small" style="font-weight:700">'+(w.routine?esc(w.routine):T('home.workout'))+'</div>'+
-      '<div class="tiny muted">'+nPlur('u.exercise',w.entries.length)+' · '+nPlur('u.set',nsets)+' · '+fmtDur(w.start,w.end)+'</div></div>'+
-      '<span class="muted">›</span></div></div>';
+    rows+='<div class="listrow" data-id="'+esc(w.id)+'" onclick="openWorkout(this.dataset.id)">'+dateBadge(w.start)+
+      '<div class="grow" style="min-width:0"><div class="small" style="font-weight:700">'+(w.routine?esc(w.routine):T('home.workout'))+'</div>'+
+      '<div class="tiny muted">'+nPlur('u.exercise',w.entries.length)+' · '+nPlur('u.set',nsets)+' · '+fmtDur(w.start,w.end)+'</div>'+
+      recLines(Object.values(logRecords()[w.start]||{}),1)+'</div>'+
+      '<span class="muted">›</span></div>';
   }
+  if(cru&&cru.gap&&!cru.gap.top)
+    rows+='<button class="listrow hrow rankline" data-n="'+esc(cru.name)+'" onclick="openExercise(this.dataset.n)"><span class="grow" style="min-width:0">'+
+      '<span class="rankeyebrow">'+T('home.nextRank')+'</span><span class="nm">'+esc(cru.name)+'</span></span><span class="ago">'+esc(cru.gap.text)+'</span></button>';
+  if(rows)h+=(w?'<div class="row" style="margin:16px 4px 6px"><h3 class="grow sech">'+T('home.lastWorkout')+'</h3></div>':'')+'<div class="card" style="padding:4px 14px">'+rows+'</div>';
   return h;
 }
 
@@ -3098,10 +3170,12 @@ function logRow(w,recs){
     '<div class="swipe-fg listrow lgrow" data-id="'+esc(w.id)+'" onclick="openWorkout(this.dataset.id)">'+dateBadge(w.start)+
     '<div class="grow" style="min-width:0"><div class="wktitle"><span class="nm">'+esc(w.routine||T('log.workout'))+'</span>'+(gymTagHtml(w)?'<div>'+gymTagHtml(w)+'</div>':'')+'</div>'+
     (names.length?'<div class="lgex">'+esc(names.join(', '))+'</div>':'')+
-    rs.slice(0,2).map((r,i)=>'<div class="lgrec">'+ico('trophy',13)+'<span>'+esc(r.name)+' '+(r.kind==='e1'?fmtW(r.w)+' kg × '+r.r:r.r+' '+T('u.rep'))+(i===1&&rs.length>2?' +'+(rs.length-2):'')+'</span></div>').join('')+
+    recLines(rs,2)+
     '<div class="tiny muted">'+(dur?dur+' · ':'')+fmtNum(vol)+' kg</div></div>'+
     logDots(logGroups([w]))+'</div></div>';
 }
+/* gold lines naming the records a workout set (Log rows and Home) */
+function recLines(rs,max){return rs.slice(0,max).map((r,i)=>'<div class="lgrec">'+ico('trophy',13)+'<span>'+esc(r.name)+' '+(r.kind==='e1'?fmtW(r.w)+' kg × '+r.r:r.r+' '+T('u.rep'))+(i===max-1&&rs.length>max?' +'+(rs.length-max):'')+'</span></div>').join('');}
 function logRefresh(){
   closeSwipe();
   const b=$('logbody');if(b)b.innerHTML=logBody();
