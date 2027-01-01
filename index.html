@@ -143,36 +143,12 @@
   .chiprow::-webkit-scrollbar{display:none;}
   .chiprow .chip.on{background:var(--accent-soft); color:var(--accent);}
 
-  /* F52: muscle-group tiles landing for the Exercises tab. 2-up at 375px, card
-     language. The colored dot is the group's CAT_COLORS accent. */
-  .mgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 4px;}
-  .mgtile{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
-    border-radius:var(--r); padding:14px 14px; cursor:pointer; text-align:left;}
-  .mgtile:active{background:var(--card2);}
-  .mgtile .dot{width:12px; height:12px; border-radius:50%; flex:none;}
-  /* F56: stacked name/count, each on its own line; both truncate rather than
-     overflow the tile at 375px. */
-  .mgtile .mgtxt{display:flex; flex-direction:column; min-width:0;}
-  .mgtile .nm{font-weight:700; font-size:15px; letter-spacing:-.01em; line-height:1.15;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .mgtile .ct{font-size:12px; color:var(--muted); font-weight:600; margin-top:2px;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  /* F57: the muted "+N secondary" line under a tile's primary count */
-  .mgtile .ct2{font-size:11px; color:var(--faint); font-weight:600; margin-top:1px;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  /* F52: back-to-tiles header row above a selected group's list */
-  .mgback{display:flex; align-items:center; gap:8px; padding:8px 2px 2px; cursor:pointer; color:var(--text);}
-  .mgback .ico{width:20px; height:20px; color:var(--muted);}
-  .mgback h3{margin:0; font-size:17px;}
-  /* F54: review-sheet row — name on its own line; chips + Keep/Accept on a
-     second line that wraps the buttons below the chips when tight (375px). */
-  .mgrev{padding:8px 0; border-bottom:1px solid var(--line);}
+  /* F116: one Tidy up suggestion, what changes line by line and two equal buttons */
+  .mgrev{padding:12px 0; border-bottom:1px solid var(--line);}
   .mgrev:last-child{border-bottom:0;}
-  .mgrev-name{font-weight:600; margin-bottom:6px;}
-  .mgrev-line{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
-  .mgrev-chips{display:flex; align-items:center; gap:6px; min-width:0; flex-wrap:wrap;}
-  .mgrev-acts{display:flex; gap:6px; flex:none; margin-left:auto;}
-  .mgrev-also{margin-top:5px;}
+  .mgrev-name{font-weight:700; margin-bottom:3px; overflow-wrap:anywhere;}
+  .mgrev p{margin:2px 0; overflow-wrap:anywhere;} .mgrev p span{color:var(--text);}
+  .mgrev-acts{display:flex; gap:8px; margin-top:10px;} .mgrev-acts .btn{flex:1; min-height:44px;} .mgrev-acts .yes{color:var(--accent);}
   /* F57: editable secondary-group row on the exercise sheet + the "2nd" marker
      on secondary drill-in rows. All wrap; nothing bleeds at 375px. */
   .cats2row{display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
@@ -426,6 +402,7 @@
   .visual{background:#fff; border-radius:14px; overflow:hidden; margin:12px 0; text-align:center;}
   .visual img{display:block; width:100%; max-width:440px; margin:0 auto;}
   .thumb{width:52px; height:52px; border-radius:10px; background:#fff; object-fit:cover; flex:none;}
+  .thumb.nopic{display:inline-flex; align-items:center; justify-content:center; background:var(--card2); font-weight:800; font-size:14px;}
   .musclegrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0;}
   .musclegrid .l{font-size:12px; color:var(--muted);}
   .musclegrid .v{font-weight:700; text-transform:capitalize;}
@@ -748,6 +725,21 @@
   .lgchips button{flex:none; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:8px 14px; border-radius:99px;
     background:var(--card2); border:1px solid var(--line); color:var(--muted); font-size:13px; font-weight:700;}
   .lgchips button.on{background:var(--accent-soft); border-color:transparent; color:var(--accent);}   /* same as the Stats filters (.seg); solid accent is for the main button */
+  /* F116: the exercise list and its page */
+  .exchips{padding-bottom:8px;} .exchips button{display:inline-flex; align-items:center; gap:6px; min-height:38px;}
+  .exchips i,.exsub i{width:8px; height:8px; border-radius:50%; flex:none; display:inline-block;}
+  .exrow{padding:10px 0;} .exrow .nm{font-weight:600; line-height:1.25; overflow-wrap:anywhere;}
+  .exlast{flex:none; text-align:right; font-size:12px; line-height:1.5; color:var(--muted); font-variant-numeric:tabular-nums;}
+  .exall{display:block; width:100%; min-height:44px; color:var(--accent); font-size:14px; font-weight:700;}
+  .excreate{margin-top:12px; color:var(--accent); overflow-wrap:anywhere;}
+  .exsub{margin:4px 0 0;} .exsub i{margin-right:6px;}
+  .exnew{min-height:36px; color:var(--accent); font-size:13px;}
+  .exbig{font-size:20px; font-weight:800; letter-spacing:-.02em; margin-top:2px;}
+  .exset{display:flex; align-items:center; gap:10px; width:100%; min-height:46px; padding:6px 0; text-align:left; font-size:15px; border-top:1px solid var(--line);}
+  .exset.wrap{display:block; padding:12px 0;} .exset .cats2row{margin-top:8px;} .exset select{max-width:55%;} .exset .cat2add{max-width:130px;}
+  .exset .setval{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .exset[aria-expanded="true"]>.ico{transform:rotate(180deg);} .exset>.ico{color:var(--muted);}
+  .exedit{padding:4px 16px;} .exedit>.exset{border-top:0;}
   .lgcal{padding:8px 10px 12px; margin-top:0;}
   .lgcal .iconbtn{width:44px; height:44px;}
   .lgcal .iconbtn:disabled{opacity:.25;}
@@ -848,7 +840,7 @@ const APP_VERSION='0.9.39';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b4', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b5', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1212,6 +1204,16 @@ function applyTheme(id){
    land after the classic six so existing tile/chip order is undisturbed; Abs/Cardio/
    Other stay last as the catch-alls. Each new group gets a fixed hex in the palette's
    language (warm/cool distinct from the current nine — no CAT_COLORS collision). */
+/* F116: equipment keys as the catalog writes them; anything else counts as 'other' */
+const EQUIP=['barbell','dumbbell','cable','machine','body only','kettlebells','e-z curl bar','bands','other'];
+const eqKey=q=>!q?'':EQUIP.includes(q)?q:'other';
+const eqName=q=>q?T('eq.'+eqKey(q)):'';
+/* an exercise's equipment: what you set yourself, else the linked catalog entry's */
+function exEquip(name){
+  const m=store&&store.ex&&store.ex[name];if(!m)return '';
+  const c=m.vid&&typeof CAT_BY_ID!=='undefined'?CAT_BY_ID[m.vid]:null;
+  return m.eq||(c?eqKey(c.q):'');
+}
 const CATS=['Chest','Back','Legs','Shoulders','Biceps','Triceps','Forearms','Glutes','Calves','Traps','Abs','Cardio','Other'];
 const CAT_COLORS={Chest:'#ff7a3c',Back:'#4cc2ff',Legs:'#7ee081',Shoulders:'#ffd166',
   Biceps:'#c792ea',Triceps:'#f47fb2',Forearms:'#e0b088',Glutes:'#ff9ecb',Calves:'#8fd6b0',
@@ -1401,13 +1403,16 @@ const STRINGS={
     'rank.to':'to','rank.kgE1':'kg of e1RM','rank.topTier':'Top tier','rank.repsBest':'reps best',
     'rank.wayTo':'{0}% of the way to {1} ({2})','rank.topReached':'Top tier reached. Monster.',
     // catalog browser count line (F73) — filtered-aware
-    'cat.countAll':'{0} exercises with visuals','cat.countMatch':'{0} {1} match',
     // Exercises
-    'ex.browseCatalog':'Browse catalog','ex.newExercise':'＋ New exercise','ex.search':'Search {0} exercises…',
-    'ex.nothingTitle':'Nothing matches','ex.nothingSub':'Try a different search, or add it from the catalog above.',
-    'ex.noneTitle':'No exercises yet','ex.noneSub':'Browse the catalog or add your own with the buttons above.',
-    'ex.secondary':'secondary','ex.nothingHere':'Nothing here','ex.noneInGroup':'No exercises in this group yet.',
-    'ex.recent':'Recent','ex.secondaryPlus':'+{0} secondary',
+    'eq.barbell':'Barbell','eq.dumbbell':'Dumbbell','eq.cable':'Cable','eq.machine':'Machine','eq.body only':'Bodyweight','eq.kettlebells':'Kettlebell','eq.e-z curl bar':'EZ bar','eq.bands':'Bands','eq.other':'Other','eq.none':'Not set',
+    'ex.searchAll':'Search all exercises','ex.yours':'Yours','ex.catalog':'Catalog','ex.lastFirst':'last used first','ex.commonFirst':'common first','ex.allMuscles':'All muscles','ex.anyEquip':'Any equipment',
+    'ex.showAll':'Show all {0}','ex.youHave':'you have it as {0}','ex.noneYet':'Nothing here yet. Add one from the catalog below, or make your own.',
+    'xs.lastTime':'Last time · {0}','xs.also':'also {0}','xs.notYet':'Not logged yet. Your numbers show up here after the first time.','xs.noPic':'No picture for this one yet.','xs.muscles':'Muscles: {0}','xs.edit':'Edit exercise','xs.name':'Name','xs.picSteps':'Picture and steps',
+    'mg.row':'Merge with another exercise','mg.title':'Merge exercise','mg.sub':'Pick the one to keep. All history from {0} moves to it.','mg.ask':'Merge into {0}?','mg.msg':'{0} disappears from your exercises. {2} and its notes move to {1}. This can’t be undone.','mg.yes':'Merge into this','mg.done':'Merged into {0}',
+    'td.nudge':'{0} to tidy up','td.title':'Tidy up','td.sub':'Names and workouts never change, only tags, pictures and steps.','td.none':'none','td.keep':'Keep mine','td.change':'Change','td.all':'Change all {0}','td.done':'All tidy','td.doneSub':'Nothing left to look at.','td.soft':'Your call','td.softSub':'Your main muscle fits too. The catalog just puts another one first.',
+    'cb.addRoutine':'Add to routine',
+    'ex.newExercise':'＋ New exercise',
+    'ex.nothingTitle':'Nothing matches','ex.nothingSub':'Try a different word or fewer filters.',
     // Settings
     'set.training':'Training','set.appData':'App and data','set.helpUpd':'Help and updates','set.restBetween':'Rest between sets','set.restSelf':'Start rest by itself','set.warmRow':'Count warmup sets','set.warmSub':'In volume, records and ranks','set.plateSub':'Bar and plates','set.stdSub':'{0} standard','set.gymsMach':'Gyms and machines','u.gym.one':'gym','u.gym.many':'gyms','set.backup':'Backup','set.lastBackup':'Last backup','set.backupSub':'The file holds everything in Sett. Save it somewhere other than this phone, so a lost phone does not mean lost workouts.','set.bkToday':'Today','set.bkYest':'Yesterday','set.bkDays':'{0} days ago','set.bkNever':'Not yet','set.impExp':'Import and export','set.csvSub':'CSV is for Excel and doesn’t keep supersets or drop sets. To move everything, use Backup instead.','set.sendFb':'Send feedback','set.updSelf':'Auto update','set.whatsNew':'What’s new','set.older':'Older versions','cl.new':'New features','cl.better':'Improvements','cl.fixed':'Bug fixes','set.onlyPhone':'saved only on this phone',
     'set.language':'Language',
@@ -1416,13 +1421,12 @@ const STRINGS={
     'set.on':'on','set.off':'off',
     'set.importCsv':'Import RepCount CSV','set.importBundled':'Import bundled local CSV',
     'set.exportJson':'Export backup (JSON)','set.exportCsv':'Export CSV (Excel / RepCount format)','set.restore':'Restore backup',
-    'set.reviewGroups':'Review muscle groups','set.reviewDisagree':'{0} {1} disagree with the linked visual’s group.','set.reviewNow':'Review now',
+    'set.reviewNow':'Review now',
     'set.dangerZone':'Danger zone','set.deleteAll':'Delete all data on this device',
     'set.toReview':'{0} to review',
     'set.updOn':'Sett updates itself to the newest version when you open it online.',
     'set.updOff':'Auto-update is off — check manually below.','set.checkNow':'Check for updates now',
     'set.about':'About','set.aboutLine':'Sett v{0} · {1}','set.aboutRanksOff':'ranks off','set.aboutStandards':'{0} strength standards',
-    
     'set.wipeQ':'Delete everything?','set.wipeMsg':'All workouts and exercises stored on this device will be deleted. This cannot be undone.',
     'set.wipeConfirm':'Delete everything','set.wipeReally':'Really sure?','set.wipeReallyMsg':'Export a backup first if in doubt.','set.wipeDone':'All data deleted',
     // toasts
@@ -1522,7 +1526,7 @@ const STRINGS={
     'fb.unsentH':'Not sent yet','fb.sentH':'Sent','fb.sentOn':'sent {0}',
     'fb.report':'Report a problem','fb.reportTitle':'Report a problem',
     'fb.markUnsent':'Mark as unsent','fb.delete':'Delete note',
-    'xs.rename':'Rename','rn.title':'Rename exercise','rn.save':'Rename',
+    'rn.title':'Rename exercise','rn.save':'Rename',
     'rn.exists':'An exercise with that name already exists','rn.done':'Renamed to {0}',
     'rn.rankWarn':'Heads-up: "{0}" has a strength rank. The new name won\'t have one.',
     // discard / delete / finish
@@ -1533,8 +1537,7 @@ const STRINGS={
     'fin.saved':'Workout saved','fin.newRecords':'New records','fin.nice':'Nice',
     'u.kgVol':'{0} kg volume',
     // exercise picker + create exercise
-    'pk.add':'Add exercise','pk.replace':'Replace exercise','pk.search':'Search or type a new name…',
-    'pk.noMatch':'No match — type a new name to create it.','pk.noneYet':'No exercises yet — type a name to create one.',
+    'pk.add':'Add exercise','pk.replace':'Replace exercise',
     'pk.create':'＋ Create “{0}”',
     'ce.title':'New exercise','ce.howPh':'How to perform it — cues, setup, machine settings… (your own form notes)','ce.createAdd':'Create & add',
     // workout sheet (Log)
@@ -1542,27 +1545,21 @@ const STRINGS={
     'ws.better':'Better on {0} of {1} than last time','ws.lastTime':'Last time, {0}','ws.bestSets':'Best set, latest times','ws.noEarlier':'Nothing earlier to compare with.','ws.setN':'Set {0}',
     'ws.delete':'Delete','ws.edit':'Edit workout',
     // exercise sheet + shared list-row bits
-    'xs.custom':'custom','xs.primaryMuscles':'Primary muscles','xs.equipment':'Equipment','xs.secondaryMuscles':'Secondary muscles',
-    'xs.noVisual':'No visual linked yet — pick one from the catalog below.',
-    'xs.changeVisual':'Change visual','xs.chooseVisual':'Choose visual from catalog','xs.unlink':'Unlink',
+    'xs.primaryMuscles':'Primary muscles','xs.equipment':'Equipment','xs.secondaryMuscles':'Secondary muscles',
+    'xs.noVisual':'No picture or steps yet. Pick a match from the catalog, or just use your own note.',
+    'xs.chooseVisual':'Choose visual from catalog','xs.unlink':'Unlink',
     'xs.bwUnlock':'Log your bodyweight in a workout to unlock ranks.',
     'xs.bestKg':'best kg','xs.bestE1':'best e1RM','xs.setsTotal':'sets total',
     'xs.records':'Records','xs.e1Trend':'e1RM trend','xs.instructions':'Instructions',
     'xs.notes':'Your own notes','xs.notesPh':'Your own cues: setup, grip, seat height, tempo…',
-    'xs.primaryGroup':'Primary muscle group','xs.alsoWorks':'Also works (secondary)','xs.addOpt':'＋ add…','xs.save':'Save',
-    'xs.recentSessions':'Recent sessions','xs.altHow':'How to perform {0}',
-    'u.session.one':'session','u.session.many':'sessions','xs.neverLogged':'never logged','xs.secondChip':'2nd',
+    'xs.primaryGroup':'Primary muscle group','xs.alsoWorks':'Also works (secondary)','xs.addOpt':'＋ add…',
+    'xs.altHow':'How to perform {0}',
+    'u.session.one':'session','u.session.many':'sessions','xs.secondChip':'2nd',
     // visual picker + catalog browser + preview
     'vp.title':'Choose a visual','vp.for':'for {0}',
-    'cb.title':'Exercise catalog','cb.subPick':'Tap one to preview it, then add it to this workout.',
-    'cb.subBrowse':'Tap one to preview it — add to your library from there.','cb.search':'Search…',
     'cb.inLib':'in library','cb.addWorkout':'Add to workout','cb.openLib':'Open in library','cb.addLib':'Add to library',
     'cb.noMatch':'No match.',
     // muscle-group review sheet
-    'rv.title':'Review muscle groups','rv.allAgreed':'All agreed',
-    'rv.allAgreedSub':'Every exercise’s muscle group matches its linked visual.',
-    'rv.acceptOrKeep':'Accept the catalog’s group, or keep yours.',
-    'rv.acceptAll':'Accept all ({0})','rv.keep':'Keep','rv.accept':'Accept','rv.also':'also: ',
     // per-exercise history / charts / records sheets
     'xh.never':'Never logged.',
     'ch.e1':'Est. 1RM','ch.vol':'Volume','ch.maxw':'Max weight','ch.reps':'Total reps','ch.rangeAll':'All',
@@ -1687,12 +1684,15 @@ const STRINGS={
     'st.rankExplain':'Bare løft med publiserte styrkestandarder rangeres — vektstang- og manualløft etter vekt relativt til kroppsvekt, pull-ups/dips/push-ups etter reps. Maskin- og kabeløvelser forblir urangert fordi vektstabler varierer mellom utstyrsmerker. Endre standarden (mann / kvinne / kjønnsnøytral) eller skjul ranger helt under Innstillinger.',
     'rank.to':'til','rank.kgE1':'kg e1RM','rank.topTier':'Toppnivå','rank.repsBest':'reps best',
     'rank.wayTo':'{0}% av veien til {1} ({2})','rank.topReached':'Toppnivå nådd. Monster.',
-    'cat.countAll':'{0} øvelser med bilder','cat.countMatch':'{0} {1} treff',
-    'ex.browseCatalog':'Bla i katalogen','ex.newExercise':'＋ Ny øvelse','ex.search':'Søk i {0} øvelser…',
-    'ex.nothingTitle':'Ingen treff','ex.nothingSub':'Prøv et annet søk, eller legg den til fra katalogen over.',
-    'ex.noneTitle':'Ingen øvelser ennå','ex.noneSub':'Bla i katalogen eller legg til dine egne med knappene over.',
-    'ex.secondary':'sekundær','ex.nothingHere':'Ingenting her','ex.noneInGroup':'Ingen øvelser i denne gruppen ennå.',
-    'ex.recent':'Nylig','ex.secondaryPlus':'+{0} sekundær',
+    'eq.barbell':'Stang','eq.dumbbell':'Manualer','eq.cable':'Kabel','eq.machine':'Maskin','eq.body only':'Kroppsvekt','eq.kettlebells':'Kettlebell','eq.e-z curl bar':'EZ-stang','eq.bands':'Strikk','eq.other':'Annet','eq.none':'Ikke satt',
+    'ex.searchAll':'Søk i alle øvelser','ex.yours':'Dine','ex.catalog':'Katalog','ex.lastFirst':'sist brukt først','ex.commonFirst':'vanligste først','ex.allMuscles':'Alle muskler','ex.anyEquip':'Alt utstyr',
+    'ex.showAll':'Vis alle {0}','ex.youHave':'du har den som {0}','ex.noneYet':'Ingenting her ennå. Legg til en fra katalogen under, eller lag din egen.',
+    'xs.lastTime':'Sist · {0}','xs.also':'også {0}','xs.notYet':'Ikke logget ennå. Tallene dine dukker opp her etter første gang.','xs.noPic':'Ikke noe bilde av denne ennå.','xs.muscles':'Muskler: {0}','xs.edit':'Rediger øvelsen','xs.name':'Navn','xs.picSteps':'Bilde og trinn',
+    'mg.row':'Slå sammen med en annen øvelse','mg.title':'Slå sammen øvelser','mg.sub':'Velg den du vil beholde. All historikk fra {0} flyttes dit.','mg.ask':'Slå sammen med {0}?','mg.msg':'{0} forsvinner fra øvelsene dine. {2} og notatene flyttes til {1}. Dette kan ikke angres.','mg.yes':'Slå sammen med denne','mg.done':'Slått sammen med {0}',
+    'td.nudge':'{0} å rydde i','td.title':'Rydd opp','td.sub':'Navn og økter endres aldri, bare merkelapper, bilder og trinn.','td.none':'ingen','td.keep':'Behold min','td.change':'Endre','td.all':'Endre alle {0}','td.done':'Alt er ryddig','td.doneSub':'Ingenting igjen å se på.','td.soft':'Du bestemmer','td.softSub':'Hovedmuskelen din passer også. Katalogen setter bare en annen først.',
+    'cb.addRoutine':'Legg til i rutinen',
+    'ex.newExercise':'＋ Ny øvelse',
+    'ex.nothingTitle':'Ingen treff','ex.nothingSub':'Prøv et annet ord eller færre filtre.',
     'set.training':'Trening','set.appData':'App og data','set.helpUpd':'Hjelp og oppdateringer','set.restBetween':'Pause mellom sett','set.restSelf':'Start pause automatisk','set.warmRow':'Tell oppvarmingssett','set.warmSub':'I volum, rekorder og ranger','set.plateSub':'Stang og skiver','set.stdSub':'Standard: {0}','set.gymsMach':'Gym og maskiner','u.gym.one':'gym','u.gym.many':'gym','set.backup':'Sikkerhetskopi','set.lastBackup':'Siste sikkerhetskopi','set.backupSub':'Filen inneholder alt i Sett. Lagre den et annet sted enn på telefonen, så mister du ikke øktene om du mister telefonen.','set.bkToday':'I dag','set.bkYest':'I går','set.bkDays':'{0} dager siden','set.bkNever':'Ikke ennå','set.impExp':'Import og eksport','set.csvSub':'CSV er for Excel og beholder ikke supersett eller dropsett. Bruk Sikkerhetskopi for å flytte alt.','set.sendFb':'Send tilbakemelding','set.updSelf':'Oppdater automatisk','set.whatsNew':'Nytt i Sett','set.older':'Eldre versjoner','cl.new':'Nye funksjoner','cl.better':'Forbedringer','cl.fixed':'Feilrettinger','set.onlyPhone':'lagres bare på denne telefonen',
     'set.language':'Språk',
     'set.strengthRanks':'Styrkeranger','set.ranksSub':'Liftoff-stil tiere for de store løftene dine. Skru av om du heller vil bare følge tallene.',
@@ -1700,13 +1700,12 @@ const STRINGS={
     'set.on':'på','set.off':'av',
     'set.importCsv':'Importer RepCount-CSV','set.importBundled':'Importer innebygd lokal CSV',
     'set.exportJson':'Eksporter sikkerhetskopi (JSON)','set.exportCsv':'Eksporter CSV (Excel / RepCount-format)','set.restore':'Gjenopprett sikkerhetskopi',
-    'set.reviewGroups':'Se over muskelgrupper','set.reviewDisagree':'{0} {1} stemmer ikke med gruppa til den koblede figuren.','set.reviewNow':'Se over nå',
+    'set.reviewNow':'Se over nå',
     'set.dangerZone':'Faresone','set.deleteAll':'Slett alle data på denne enheten',
     'set.toReview':'{0} å se over',
     'set.updOn':'Sett oppdaterer seg selv til nyeste versjon når du åpner den på nett.',
     'set.updOff':'Auto-oppdatering er av — sjekk manuelt under.','set.checkNow':'Sjekk etter oppdateringer nå',
     'set.about':'Om','set.aboutLine':'Sett v{0} · {1}','set.aboutRanksOff':'ranger av','set.aboutStandards':'{0} styrkestandarder',
-    
     'set.wipeQ':'Slette alt?','set.wipeMsg':'Alle økter og øvelser lagret på denne enheten blir slettet. Dette kan ikke angres.',
     'set.wipeConfirm':'Slett alt','set.wipeReally':'Helt sikker?','set.wipeReallyMsg':'Eksporter en sikkerhetskopi først om du er i tvil.','set.wipeDone':'Alle data slettet',
     'toast.ranksOn':'Ranger på','toast.ranksHidden':'Ranger skjult',
@@ -1796,7 +1795,7 @@ const STRINGS={
     'fb.unsentH':'Ikke sendt ennå','fb.sentH':'Sendt','fb.sentOn':'sendt {0}',
     'fb.report':'Meld fra om et problem','fb.reportTitle':'Meld fra om et problem',
     'fb.markUnsent':'Merk som ikke sendt','fb.delete':'Slett notat',
-    'xs.rename':'Endre navn','rn.title':'Endre navn på øvelsen','rn.save':'Endre navn',
+    'rn.title':'Endre navn på øvelsen','rn.save':'Endre navn',
     'rn.exists':'Det finnes allerede en øvelse med det navnet','rn.done':'Nytt navn: {0}',
     'rn.rankWarn':'Obs: «{0}» har en styrkerangering. Det nye navnet får ingen.',
     'dw.discardQ':'Forkaste økta?','dw.discardMsg':'Ingenting fra denne økta blir lagret.','dw.discardBtn':'Forkast økta',
@@ -1805,32 +1804,25 @@ const STRINGS={
     'fin.logFirst':'Logg minst ett sett først','fin.updated':'Økta er oppdatert',
     'fin.saved':'Økt lagret','fin.newRecords':'Nye rekorder','fin.nice':'Rått',
     'u.kgVol':'{0} kg volum',
-    'pk.add':'Legg til øvelse','pk.replace':'Bytt øvelse','pk.search':'Søk eller skriv et nytt navn…',
-    'pk.noMatch':'Ingen treff — skriv et nytt navn for å opprette den.','pk.noneYet':'Ingen øvelser ennå — skriv et navn for å opprette en.',
+    'pk.add':'Legg til øvelse','pk.replace':'Bytt øvelse',
     'pk.create':'＋ Opprett “{0}”',
     'ce.title':'Ny øvelse','ce.howPh':'Hvordan den utføres — teknikk, oppsett, maskininnstillinger… (dine egne notater)','ce.createAdd':'Opprett og legg til',
     'ws.repeat':'Gjenta økta','ws.more':'Flere valg','ws.time':'tid','ws.lifted':'volum','ws.same':'likt','ws.rep1':'rep','ws.first':'første gang','ws.firstHere':'første gang her',
     'ws.better':'Bedre på {0} av {1} enn sist','ws.lastTime':'Sist, {0}','ws.bestSets':'Beste sett, siste ganger','ws.noEarlier':'Ikke noe tidligere å sammenligne med.','ws.setN':'Sett {0}',
     'ws.delete':'Slett','ws.edit':'Rediger økt',
-    'xs.custom':'egen','xs.primaryMuscles':'Primære muskler','xs.equipment':'Utstyr','xs.secondaryMuscles':'Sekundære muskler',
-    'xs.noVisual':'Ingen figur koblet ennå — velg en fra katalogen under.',
-    'xs.changeVisual':'Bytt figur','xs.chooseVisual':'Velg figur fra katalogen','xs.unlink':'Koble fra',
+    'xs.primaryMuscles':'Primære muskler','xs.equipment':'Utstyr','xs.secondaryMuscles':'Sekundære muskler',
+    'xs.noVisual':'Ikke noe bilde eller trinn ennå. Velg en som passer fra katalogen, eller bruk ditt eget notat.',
+    'xs.chooseVisual':'Velg figur fra katalogen','xs.unlink':'Koble fra',
     'xs.bwUnlock':'Logg kroppsvekta i en økt for å låse opp ranger.',
     'xs.bestKg':'beste kg','xs.bestE1':'beste e1RM','xs.setsTotal':'sett totalt',
     'xs.records':'Rekorder','xs.e1Trend':'e1RM-trend','xs.instructions':'Instruksjoner',
     'xs.notes':'Dine egne notater','xs.notesPh':'Dine egne stikkord: oppsett, grep, setehøyde, tempo…',
-    'xs.primaryGroup':'Primær muskelgruppe','xs.alsoWorks':'Trener også (sekundært)','xs.addOpt':'＋ legg til…','xs.save':'Lagre',
-    'xs.recentSessions':'Siste økter','xs.altHow':'Slik utføres {0}',
-    'u.session.one':'økt','u.session.many':'økter','xs.neverLogged':'aldri logget','xs.secondChip':'2.',
+    'xs.primaryGroup':'Primær muskelgruppe','xs.alsoWorks':'Trener også (sekundært)','xs.addOpt':'＋ legg til…',
+    'xs.altHow':'Slik utføres {0}',
+    'u.session.one':'økt','u.session.many':'økter','xs.secondChip':'2.',
     'vp.title':'Velg en figur','vp.for':'for {0}',
-    'cb.title':'Øvelseskatalog','cb.subPick':'Trykk på en for å se den, og legg den til i denne økta derfra.',
-    'cb.subBrowse':'Trykk på en for å se den — legg den til i biblioteket ditt derfra.','cb.search':'Søk…',
     'cb.inLib':'i biblioteket','cb.addWorkout':'Legg til i økta','cb.openLib':'Åpne i biblioteket','cb.addLib':'Legg til i biblioteket',
     'cb.noMatch':'Ingen treff.',
-    'rv.title':'Se over muskelgrupper','rv.allAgreed':'Alt stemmer',
-    'rv.allAgreedSub':'Alle øvelsers muskelgruppe stemmer med den koblede figuren.',
-    'rv.acceptOrKeep':'Godta katalogens gruppe, eller behold din.',
-    'rv.acceptAll':'Godta alle ({0})','rv.keep':'Behold','rv.accept':'Godta','rv.also':'også: ',
     'xh.never':'Aldri logget.',
     'ch.e1':'Est. 1RM','ch.vol':'Volum','ch.maxw':'Maks vekt','ch.reps':'Reps totalt','ch.rangeAll':'Alt',
     'ch.foot':'Ett punkt per økt{0}.','ch.footE1':' (beste sett, Epley-formelen)',
@@ -1956,8 +1948,7 @@ function gymTracked(name){
   if(m.gymTrack==='on')return true;
   if(m.gymTrack==='off')return false;
   if(m.machTag==='on')return true;                // F104: differs by machine → differs by gym
-  const c=m.vid&&typeof CAT_BY_ID!=='undefined'?CAT_BY_ID[m.vid]:null;
-  return !!c&&(c.q==='machine'||c.q==='cable');
+  return ['machine','cable'].includes(exEquip(name));
 }
 /* the gym scope the LIVE logger uses for one exercise: the workout's gym when the
    exercise is gym-tracked, else null (= no filter, all history). */
@@ -1975,8 +1966,7 @@ function machName(id){const m=machOf(id);return m?m.name:'';}
 function machTracked(name){
   const m=store&&store.ex&&store.ex[name];if(!m||m.machTag==='off')return false;
   if(m.machTag==='on')return true;
-  const c=m.vid&&typeof CAT_BY_ID!=='undefined'?CAT_BY_ID[m.vid]:null;
-  return !!c&&c.q==='cable';
+  return exEquip(name)==='cable';
 }
 /* the scope one LIVE entry compares against: its machine, else the gym rule */
 function entryScope(e){return e&&e.mach&&machOf(e.mach)?e.mach:liveGym(e.name);}
@@ -2204,7 +2194,63 @@ function autoVisual(name){
   if(window.SETT_ALIAS&&window.SETT_ALIAS[name])return window.SETT_ALIAS[name];
   const n=name.trim().toLowerCase();
   for(const c of CATALOG)if(c&&c.n&&c.n.toLowerCase()===n)return c.i;   // guard malformed catalog entries (cf. REG 75)
-  return null;
+  return catIndex().names[exNorm(name)]||null;   // F116: same lift, spelled another way
+}
+const hasPic=id=>{const c=CAT_BY_ID[id];return !!c&&!c.np;};
+/* F116 (R41): one search for every exercise. exNorm folds spelling (pull up / pull-up /
+   pullups); catIndex holds the catalog ready to search, common lifts first, plus every
+   known name → catalog id. Rebuilt only if the catalog itself grows (the tests do that). */
+function exNorm(s){
+  return (' '+String(s||'').toLowerCase().replace(/e-z/g,'ez').replace(/[^\p{L}\p{N}]+/gu,' ')+' ')
+    .replace(/ (pull|push|chin|sit|step) ups? /g,' $1up ').replace(/ t bar /g,' tbar ').replace(/ skull crushers? /g,' skullcrusher ')
+    .replace(/ z twist /g,' ztwist ').replace(/ fly(e|es|s)? /g,' fly ').replace(/ flies /g,' fly ').trim()
+    .split(' ').map(w=>w.length>3&&/[^s]s$/.test(w)?w.slice(0,-1):w).join(' ');
+}
+const EX_SHORT={rdl:'romanian deadlift',sldl:'stiff legged deadlift',db:'dumbbell',bb:'barbell',kb:'kettlebell',bss:'bulgarian split squat',cgbp:'close grip bench press',bp:'bench press',bw:'bodyweight'};
+const exWords=(g,mus,q)=>' '+exNorm([g,'no'in STRINGS&&g?STRINGS.no['cat.'+g]:'',mus,q?STRINGS.en['eq.'+eqKey(q)]+' '+STRINGS.no['eq.'+eqKey(q)]:''].join(' '))+' ';
+let _catIdx=null;
+function catIndex(){
+  if(_catIdx&&_catIdx.len===CATALOG.length)return _catIdx;
+  const W=window.SETT_WORDS||{},A=window.SETT_ALIAS||{},common=new Set(Object.values(A)),names={},items=[];
+  for(const c of CATALOG){if(c&&c.n){const k=exNorm(c.n);if(!names[k])names[k]=c.i;}}
+  for(const c of CATALOG){
+    if(!c)continue;
+    const also=(c.a||[]).concat(W[c.i]||[]),g=MUSCLE_GROUP[(c.p||[])[0]]||(CATS.includes(c.c)?c.c:'Other');
+    for(const a of also){const k=exNorm(a);if(!names[k])names[k]=c.i;}
+    items.push({c,name:c.n||'',g,e:eqKey(c.q),common:common.has(c.i),low:/stretch|smr/i.test(c.n||'')||c.q==='foam roll',
+      k:' '+exNorm(c.n)+' '+also.map(exNorm).join(' ')+' ',k2:exWords(g,(c.p||[]).concat(c.s||[]).join(' '),c.q)});
+  }
+  for(const [n,id] of Object.entries(A)){const k=exNorm(n);if(!names[k])names[k]=id;}
+  items.sort((a,b)=>b.common-a.common||a.low-b.low||a.name.localeCompare(b.name));
+  return _catIdx={len:CATALOG.length,names,items};
+}
+/* one letter wrong, missing, extra, or two swapped */
+function oneOff(a,b){
+  if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,d=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;continue;}
+    if(++d>1)return false;
+    if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2;continue;}
+    if(a.length>=b.length)i++;
+    if(b.length>=a.length)j++;
+  }
+  return d+(a.length-i)+(b.length-j)<=1;
+}
+/* every word must hit: in the name first, then muscle or equipment. Only when that
+   finds nothing are near-misses let in. Yours and common lifts win a tie. */
+function exFind(q,items){
+  const words=exNorm(exNorm(q).split(' ').map(w=>EX_SHORT[w]||w).join(' ')).split(' ').filter(Boolean);
+  if(!words.length)return items;
+  const run=loose=>items.map(x=>{
+    let s=0;
+    for(const w of words){
+      if(x.k.includes(' '+w+' '))s+=5;else if(x.k.includes(' '+w))s+=4;else if(x.k2.includes(' '+w))s+=1;
+      else if(loose&&w.length>4&&x.k.split(' ').some(k=>oneOff(k,w)))s+=3;else return null;
+    }
+    return [x,s+(x.common?1.5:0)+(x.own?2:0)-x.name.length/60];
+  }).filter(Boolean).sort((a,b)=>b[1]-a[1]).map(r=>r[0]);
+  const hit=run(false);return hit.length?hit:run(true);
 }
 function ensureEx(name,cat){
   if(!store.ex[name])store.ex[name]={cat:cat||'Other',howto:'',custom:false,vid:autoVisual(name)};
@@ -2608,7 +2654,7 @@ function closestRankUp(){
 }
 
 /* ============================== state & render ============================== */
-const state={view:'home', exQuery:'', exGroup:null, editRoutine:null, pickTarget:null, mgFrame:'week', statFrame:'month', statBarPin:null, setSection:null, logQ:'', logF:'', logMonth:null, logDay:0};   /* F39: muscle-group timeframe, transient. F52: exGroup = selected muscle-group tile (null = tiles landing), transient. F67: statFrame = global Stats timeframe (transient). F66: setSection = the one open Settings accordion (null = all collapsed, transient). R21 (audit 2026-07-08 D): pickTarget=null means "no pick flow armed" — only openPicker arms it, closeModal disarms it; a default of 'active' made a library-context create silently append to a live workout. */
+const state={view:'home', exf:{tab:exf0(),pick:exf0()}, exEdit:null, editRoutine:null, pickTarget:null, mgFrame:'week', statFrame:'month', statBarPin:null, setSection:null, logQ:'', logF:'', logMonth:null, logDay:0};   /* F39: muscle-group timeframe, transient. F52: exGroup = selected muscle-group tile (null = tiles landing), transient. F67: statFrame = global Stats timeframe (transient). F66: setSection = the one open Settings accordion (null = all collapsed, transient). R21 (audit 2026-07-08 D): pickTarget=null means "no pick flow armed" — only openPicker arms it, closeModal disarms it; a default of 'active' made a library-context create silently append to a live workout. */
 const NAV=['home','log','routines','stats','exercises'];   /* F35: Stats before Exercises. F49: More dropped — five tabs. */
 const TITLES={home:'Home', log:'Log', routines:'Routines', exercises:'Exercises', stats:'Stats', settings:'Settings'};
 /* F49 (2026-07-07): the install card on Home and the version/install text moved
@@ -2775,8 +2821,8 @@ function emptyState(title,sub,sz){
 function setView(v){
   const oldIdx=NAV.indexOf(state.view), newIdx=NAV.indexOf(v);
   /* F52: leaving Exercises drops the selected group + search so the tab always
-     re-lands on the muscle-group tiles (the intended "overview" home). */
-  if(state.view==='exercises'&&v!=='exercises'){state.exGroup=null;state.exQuery='';}
+     opens on the full list again. */
+  if(state.view==='exercises'&&v!=='exercises')state.exf.tab=exf0();
   if(state.view==='log'&&v!=='log'){state.logQ='';state.logF='';state.logMonth=null;state.logDay=0;}   /* F113: the Log always re-opens on the newest month */
   /* F60b: per-day screen-open counter (O(1), silent, own persistence). Only the
      five main tabs + settings are named screens; the counter name is the view
@@ -4145,10 +4191,10 @@ function openSubstitute(ei){
     for(const r of list){
       const c=r.c;const primary=catalogPrimaryGroup(r.id)||(CATS.includes(c.c)?c.c:'Other');
       h+='<div class="listrow" data-sub-ei="'+ei+'" data-sub-id="'+esc(r.id)+'" onclick="pickSubstitute(this.dataset.subEi,this.dataset.subId)" style="cursor:pointer">'+
-        '<img class="thumb" loading="lazy" src="exercises/'+esc(r.id)+'/0.jpg" alt="">'+
+        exThumb(r.id,primary)+
         '<div class="grow"><div style="font-weight:600">'+esc(c.n)+'</div>'+
         '<div class="row" style="gap:4px;margin-top:3px;flex-wrap:wrap">'+catChip(primary)+
-          (r.diffEquip&&c.q?'<span class="chip sec2">'+esc(c.q)+'</span>':'')+'</div></div>'+
+          (r.diffEquip&&c.q?'<span class="chip sec2">'+esc(eqName(c.q))+'</span>':'')+'</div></div>'+
         '</div>';
     }
   }
@@ -4365,28 +4411,16 @@ function finishWorkout(){
 }
 /* exercise picker */
 function openPicker(target){
-  state.pickTarget=target||'active';
-  openModal('<h2>'+(String(state.pickTarget).startsWith('replace:')?T('pk.replace'):T('pk.add'))+'</h2>'+
-    searchBox('id="pickq" oninput="renderPickList()"',T('pk.search'))+
-    '<div id="picklist"></div>');
-  renderPickList();$('pickq').focus();
+  state.pickTarget=target||'active';state.exf.pick=exf0();
+  const t=String(state.pickTarget),from=mergeFrom();
+  openModal('<h2>'+(from?T('mg.title'):t.startsWith('replace:')?T('pk.replace'):T('pk.add'))+'</h2>'+
+    (from?'<p class="small muted" style="margin:4px 0 0">'+T('mg.sub',esc(from))+'</p>':'')+exFindHtml('pick'));
+  exArm('pick');
 }
-function renderPickList(){
-  const q=($('pickq').value||'').trim().toLowerCase();
-  const names=Object.keys(store.ex).sort((a,b)=>a.localeCompare(b))
-    .filter(n=>!q||n.toLowerCase().includes(q));
-  let h='';
-  for(const n of names.slice(0,40)){
-    h+='<div class="listrow" data-n="'+esc(n)+'" onclick="pickExercise(this.dataset.n)"><div class="grow" style="font-weight:600">'+esc(n)+'</div>'+catChip(store.ex[n].cat)+'</div>';
-  }
-  if(!names.length)h+='<p class="muted small">'+(q?T('pk.noMatch'):T('pk.noneYet'))+'</p>';
-  const exact=names.some(n=>n.toLowerCase()===q);
-  if(q&&!exact)h+='<div class="listrow" data-n="'+esc($('pickq').value.trim())+'" onclick="createExercise(this.dataset.n)"><div class="grow" style="color:var(--accent);font-weight:700">'+T('pk.create',esc($('pickq').value.trim()))+'</div></div>';
-  /* F62: mid-workout — reach the full catalog from the picker (adds to library AND the workout). */
-  h+='<div class="listrow" onclick="openCatalog(1)"><div class="grow" style="font-weight:600">'+T('ex.browseCatalog')+'</div><span class="chip">873</span></div>';
-  $('picklist').innerHTML=h;
-}
+/* the exercise being merged away, while the picker is open for that */
+function mergeFrom(){const t=String(state.pickTarget||'');return t.startsWith('merge:')?t.slice(6):null;}
 function pickExercise(name){
+  if(mergeFrom()){askMerge(mergeFrom(),name);return;}
   if(String(state.pickTarget).startsWith('replace:')){
     const ei=+String(state.pickTarget).slice(8);
     if(replaceEntryExercise(ei,name))toast(T('toast.replacedWith',name));
@@ -4403,13 +4437,17 @@ function createExercise(name){
   openModal('<h2>'+T('ce.title')+'</h2>'+
     '<div style="margin:12px 0"><input id="newname" style="width:100%" value="'+esc(name)+'"></div>'+
     /* R23: options DISPLAY catName(); value keeps the English KEY (data law) */
-    '<select id="newcat" style="width:100%">'+CATS.map(c=>'<option value="'+c+'"'+(c==='Other'?' selected':'')+'>'+esc(catName(c))+'</option>').join('')+'</select>'+
+    '<div class="lbl" style="margin:0 2px 4px">'+T('xs.primaryGroup')+'</div>'+
+    '<select id="newcat" style="width:100%">'+CATS.map(c=>'<option value="'+c+'"'+(c===(state.exf.pick.g||state.exf.tab.g||'Other')?' selected':'')+'>'+esc(catName(c))+'</option>').join('')+'</select>'+
+    '<div class="lbl" style="margin:12px 2px 4px">'+T('xs.equipment')+'</div><select id="neweq" style="width:100%">'+eqOptions(state.exf.pick.e||state.exf.tab.e)+'</select>'+
     '<textarea id="newhow" class="howto" style="margin:12px 0" placeholder="'+T('ce.howPh')+'"></textarea>'+
     '<button class="btn primary wide" onclick="saveNewExercise()">'+T('ce.createAdd')+'</button>');
 }
 function saveNewExercise(){
   const name=$('newname').value.trim();if(!name)return;
+  if(store.ex[name]){toast(T('rn.exists'));return;}   /* F116: this used to overwrite that exercise's note and tags */
   store.ex[name]={cat:$('newcat').value,cats2:[],howto:$('newhow').value.trim(),custom:true,vid:autoVisual(name)};
+  const eq=$('neweq').value;if(EQUIP.includes(eq)&&eq!==exEquip(name))store.ex[name].eq=eq;
   if(String(state.pickTarget).startsWith('replace:')){
     replaceEntryExercise(+String(state.pickTarget).slice(8),name);
     state.pickTarget=null;toast(T('toast.replacedWith',name));   /* R21 audit-D: reset target */
@@ -4536,96 +4574,84 @@ function deleteWorkout(id){
 }
 
 /* ============================== EXERCISES view ============================== */
-/* F52: the shared exercise list row (thumb, name, sessions/best line, rank badge).
-   [data-ex] rows are click-wired globally in wireInputs → openExercise. */
-function exListRow(n,secondary){
-  const m=store.ex[n];const pr=prFor(n);const rk=showRanks()?rankFor(n):null;
-  return '<div class="listrow" data-ex="'+esc(n)+'">'+
-    (m.vid?'<img class="thumb" loading="lazy" src="exercises/'+esc(m.vid)+'/0.jpg" alt="">':
-      '<span class="thumb" style="background:var(--card2);display:inline-flex;align-items:center;justify-content:center;color:'+(CAT_COLORS[m.cat]||CAT_COLORS.Other)+';font-weight:800">'+esc(n[0])+'</span>')+
-    '<div class="grow"><div style="font-weight:600">'+esc(n)+
-      (secondary?' <span class="chip sec2">'+T('xs.secondChip')+'</span>':'')+'</div>'+   /* F57: muted marker on secondary-group members */
-    '<div class="tiny muted">'+(pr.sessions?nPlur('u.session',pr.sessions)+(pr.bestE1?' · '+T('xs.bestE1')+' '+fmtW(pr.bestE1)+' kg':''):T('xs.neverLogged'))+'</div></div>'+
-    (rk&&!rk.locked?rankBadge(rk.tier):'')+'</div>';
+/* F116 (R41, 2027-01-01, owner picked sketch A): one list. Your exercises on top, the
+   whole catalog under them, one search and two filter rows for both. The same list is
+   the Exercises tab ('tab') and the picker sheet ('pick': add, replace, merge). */
+function exf0(){return {q:'',g:'',e:'',n:1,all:false};}
+function exThumb(vid,cat){
+  return hasPic(vid)?'<img class="thumb" loading="lazy" src="exercises/'+esc(vid)+'/0.jpg" alt="">':
+    '<span class="thumb nopic" style="color:'+(CAT_COLORS[cat]||CAT_COLORS.Other)+'">'+esc(catName(cat).slice(0,2))+'</span>';
 }
-/* F52: the ~6 most recently TRAINED distinct exercise names, newest-first.
-   store.workouts is always newest-first (never re-sorted here) so first-seen
-   order over its entries is the recency order. Only names still in the library. */
-function recentExercises(limit){
-  limit=limit||6;const out=[];const seen=new Set();
-  for(const w of store.workouts){
-    for(const e of w.entries){
-      const n=e.name;
-      if(!n||seen.has(n)||!store.ex[n])continue;
-      seen.add(n);out.push(n);
-      if(out.length>=limit)return out;
-    }
-  }
-  return out;
+/* the last time each exercise was done: date and best set */
+function lastUse(){
+  const m={};
+  for(const w of store.workouts)for(const e of w.entries)if(!m[e.name]){const t=topSet(e.sets);if(t)m[e.name]={d:w.start,s:t.s};}
+  return m;
 }
-function renderExercises(){
-  const names=Object.keys(store.ex).sort((a,b)=>a.localeCompare(b));
-  const q=(state.exQuery||'').trim().toLowerCase();
-  let h='<div class="row" style="margin:4px 0 2px"><button class="btn grow" onclick="openCatalog()">'+T('ex.browseCatalog')+'</button>'+
-     '<button class="btn primary grow" onclick="createExercise(\'\')">'+T('ex.newExercise')+'</button></div>';
-  h+=searchBox('data-act="exq"',T('ex.search',names.length),state.exQuery);
-
-  /* SEARCH short-circuits the tiles: global flat results across ALL own exercises. */
-  if(q){
-    const hits=names.filter(n=>n.toLowerCase().includes(q));
-    if(hits.length)return h+'<div class="card" style="padding:4px 14px">'+hits.map(exListRow).join('')+'</div>';
-    return h+'<div class="card">'+emptyState(T('ex.nothingTitle'),T('ex.nothingSub'),64)+'</div>';
+const bestText=s=>s.w>0&&s.r!=null?fmtW(s.w)+' kg × '+fmtW(s.r):setText(s);
+function ownItems(last){
+  return Object.keys(store.ex).map(n=>{
+    const m=store.ex[n],c=m.vid?CAT_BY_ID[m.vid]:null,e=exEquip(n),g2=Array.isArray(m.cats2)?m.cats2:[];
+    return {own:true,name:n,g:m.cat,g2,e,last:last[n]||null,k:' '+exNorm(n)+' ',
+      k2:exWords(m.cat,c?[c.n||''].concat(c.p||[],c.s||[]).join(' '):g2.join(' '),e)};
+  }).sort((a,b)=>(a.last&&b.last?(a.last.d<b.last.d?1:a.last.d>b.last.d?-1:0):(b.last?1:0)-(a.last?1:0))||a.name.localeCompare(b.name));
+}
+function exRow(x,ctx,mine){
+  const tags=[catName(x.g),eqName(x.e)].filter(Boolean).join(' · '),f=state.exf[ctx];
+  if(x.own)return '<div class="listrow exrow" data-n="'+esc(x.name)+'" onclick="'+(ctx==='pick'?'pickExercise':'openExercise')+'(this.dataset.n)">'+
+    exThumb(store.ex[x.name].vid,x.g)+'<div class="grow"><div class="nm">'+esc(x.name)+'</div><div class="small muted">'+esc(tags)+
+      (f.g&&x.g!==f.g?' <span class="chip sec2">'+T('xs.secondChip')+'</span>':'')+'</div></div>'+
+    (x.last?'<div class="exlast">'+bestText(x.last.s)+'<br>'+agoText(x.last.d)+'</div>':'')+'</div>';
+  const as=mine[x.c.i];
+  return '<div class="listrow exrow" data-cadd="'+esc(x.c.i)+'" onclick="catalogRowTap(this.dataset.cadd,\''+ctx+'\')">'+
+    exThumb(x.c.i,x.g)+'<div class="grow"><div class="nm">'+esc(x.name)+'</div><div class="small muted">'+esc(tags)+(as?' · '+T('ex.youHave',esc(as)):'')+'</div></div></div>';
+}
+function exListHtml(ctx){
+  const f=state.exf[ctx],q=f.q.trim(),on=!!(q||f.g||f.e),from=ctx==='pick'?mergeFrom():null;
+  const okE=x=>!f.e||x.e===f.e;
+  let own=exFind(q,ownItems(lastUse())).filter(x=>x.name!==from&&okE(x)&&(!f.g||x.g===f.g||x.g2.includes(f.g)));
+  if(f.g)own=own.filter(x=>x.g===f.g).concat(own.filter(x=>x.g!==f.g));   /* main muscle first, "also works" after */
+  /* the two halves are searched apart, so a near-miss on one side can't hide behind an exact hit on the other */
+  const cat=exFind(q,catIndex().items).filter(x=>!store.ex[x.name]&&okE(x)&&(!f.g||x.g===f.g));
+  const mine={};for(const n of Object.keys(store.ex)){const v=store.ex[n].vid;if(v&&!mine[v]&&n!==from)mine[v]=n;}
+  const few=ctx==='pick'?8:5,cut=!on&&!f.all&&own.length>few+1;
+  const head=(t,r)=>'<div class="row" style="margin:14px 4px 6px"><h3 class="grow sech">'+t+'</h3>'+r+'</div>';
+  const card=r=>'<div class="card" style="padding:4px 14px;margin-top:0">'+r+'</div>';
+  const same=q&&(Object.keys(store.ex).some(n=>n.toLowerCase()===q.toLowerCase())||CATALOG.some(c=>c&&c.n&&c.n.toLowerCase()===q.toLowerCase()));
+  let h='';
+  if(own.length||!on)h+=head(T('ex.yours'),ctx==='tab'&&!on?'<button class="pillbtn exnew" onclick="createExercise(\'\')">'+T('ex.newExercise')+'</button>':'<span class="tiny muted">'+(on?own.length:T('ex.lastFirst'))+'</span>')+
+    card(own.length?(cut?own.slice(0,few):own).map(x=>exRow(x,ctx)).join('')+
+      (cut?'<button class="exall" onclick="exAll(\''+ctx+'\')">'+T('ex.showAll',own.length)+'</button>':''):'<p class="muted small" style="margin:10px 0">'+T('ex.noneYet')+'</p>');
+  if(q&&!same&&!from)h+='<button class="btn wide excreate" data-n="'+esc(q)+'" onclick="createExercise(this.dataset.n)">'+T('pk.create',esc(q))+'</button>';
+  if(cat.length){
+    const shown=cat.slice(0,f.n*CATALOG_CHUNK);
+    h+=head(T('ex.catalog'),'<span class="tiny muted">'+cat.length+(on?'':' · '+T('ex.commonFirst'))+'</span>')+
+      card(shown.map(x=>exRow(x,ctx,mine)).join('')+(shown.length<cat.length?catalogSentinel('exlist-'+ctx):''));
   }
-
-  /* No exercises at all → badger (no tiles to show). */
-  if(!names.length)
-    return h+'<div class="card">'+emptyState(T('ex.noneTitle'),T('ex.noneSub'),64)+'</div>';
-
-  /* A group tile is selected → that group's rows with a back-to-tiles header.
-     F57: PRIMARY members first, then SECONDARY members (exercises whose cats2
-     contains this group) marked with a muted "2nd" chip. The tile count stays
-     primary-only, so this drill-in can show more rows than the tile said — the
-     header spells out the split honestly. */
-  if(state.exGroup&&CATS.includes(state.exGroup)){
-    const g=state.exGroup;
-    const primaryRows=names.filter(n=>store.ex[n].cat===g);
-    const secondaryRows=names.filter(n=>store.ex[n].cat!==g&&Array.isArray(store.ex[n].cats2)&&store.ex[n].cats2.includes(g));
-    h+='<div class="mgback" onclick="state.exGroup=null;render()">'+ico('back')+'<h3>'+esc(catName(g))+'</h3>'+
-       '<span class="tiny muted" style="margin-left:auto">'+nPlur('u.exercise',primaryRows.length)+
-       (secondaryRows.length?' · +'+secondaryRows.length+' '+T('ex.secondary'):'')+'</span></div>';
-    if(primaryRows.length||secondaryRows.length)
-      h+='<div class="card" style="padding:4px 14px">'+
-        primaryRows.map(exListRow).join('')+
-        secondaryRows.map(n=>exListRow(n,true)).join('')+'</div>';
-    else h+='<div class="card">'+emptyState(T('ex.nothingHere'),T('ex.noneInGroup'),64)+'</div>';
-    return h;
-  }
-
-  /* Landing: Recent strip + muscle-group tiles. */
-  const recent=recentExercises(6);
-  if(recent.length){
-    h+='<div class="lbl" style="margin:10px 2px 2px">'+T('ex.recent')+'</div>';
-    h+='<div class="chiprow">'+recent.map(n=>{
-      const m=store.ex[n];const c=CAT_COLORS[m.cat]||CAT_COLORS.Other;
-      return '<button class="chip" data-ex="'+esc(n)+'"><span class="dot" style="background:'+c+'"></span>'+esc(n)+'</button>';
-    }).join('')+'</div>';
-  }
-  const counts={},sec={};
-  for(const n of names){
-    const m=store.ex[n];counts[m.cat]=(counts[m.cat]||0)+1;
-    if(Array.isArray(m.cats2))for(const g of m.cats2)if(g!==m.cat)sec[g]=(sec[g]||0)+1;   /* F57: secondary members per group */
-  }
-  /* F57: a tile shows if it has PRIMARY members OR secondary members. Count stays
-     primary-only (no double counting); a muted "+N secondary" line keeps the
-     numbers honest against the drill-in, which lists secondary members too. */
-  h+='<div class="mgrid">'+CATS.filter(c=>counts[c]||sec[c]).map(c=>
-    '<button class="mgtile" onclick="state.exGroup=\''+c+'\';render()">'+
-    '<span class="dot" style="background:'+(CAT_COLORS[c]||CAT_COLORS.Other)+'"></span>'+
-    /* F56 (2026-07-07): name and count as two STACKED lines so the count never
-       wraps mid-phrase under the name (owner: "count text wraps awkwardly"). */
-    '<span class="mgtxt"><span class="nm">'+esc(catName(c))+'</span><span class="ct">'+nPlur('u.exercise',counts[c]||0)+'</span>'+
-      (sec[c]?'<span class="ct2">'+T('ex.secondaryPlus',sec[c])+'</span>':'')+'</span></button>').join('')+'</div>';
+  if(!own.length&&!cat.length)h+='<div class="card">'+emptyState(T('ex.nothingTitle'),T('ex.nothingSub'),64)+'</div>';
   return h;
+}
+function exFindHtml(ctx){
+  const f=state.exf[ctx];
+  const row=(k,all,opts)=>'<div class="lgchips exchips">'+[['',all]].concat(opts).map(([v,l,dot])=>
+    '<button class="'+(f[k]===v?'on':'')+'" aria-pressed="'+(f[k]===v)+'" data-ctx="'+ctx+'" data-k="'+k+'" data-v="'+esc(v)+'" onclick="exFilter(this)">'+(dot?'<i style="background:'+dot+'"></i>':'')+esc(l)+'</button>').join('')+'</div>';
+  return searchBox('id="exq-'+ctx+'" data-ctx="'+ctx+'" oninput="exSearch(this)"',T('ex.searchAll'),f.q)+
+    row('g',T('ex.allMuscles'),CATS.map(c=>[c,catName(c),CAT_COLORS[c]||CAT_COLORS.Other]))+
+    row('e',T('ex.anyEquip'),EQUIP.map(q=>[q,eqName(q)]))+
+    '<div id="exlist-'+ctx+'">'+exListHtml(ctx)+'</div>';
+}
+function exRefresh(ctx){const l=$('exlist-'+ctx);if(!l)return;l.innerHTML=exListHtml(ctx);exArm(ctx);}
+function exArm(ctx){armCatalogSentinel('exlist-'+ctx,()=>{state.exf[ctx].n++;exRefresh(ctx);},ctx==='tab'?'main':'overlay');}
+function exSearch(el){const f=state.exf[el.dataset.ctx];f.q=el.value;f.n=1;exRefresh(el.dataset.ctx);}
+function exFilter(btn){
+  const d=btn.dataset,f=state.exf[d.ctx];f[d.k]=d.v;f.n=1;
+  for(const b of btn.parentNode.children){const on=b===btn;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);}
+  exRefresh(d.ctx);
+}
+function exAll(ctx){state.exf[ctx].all=true;exRefresh(ctx);}
+function renderExercises(){
+  const n=tidyList().length;
+  return (n?'<div class="nudge" onclick="openReviewGroups()">'+ico('info')+'<span class="grow">'+T('td.nudge',nPlur('u.exercise',n))+'</span><span class="muted">›</span></div>':'')+exFindHtml('tab');
 }
 let visTimer=null;
 function startVisual(vid){
@@ -4647,99 +4673,111 @@ function rankCardHtml(rk){
     (next?'<div class="tiny muted" style="margin-top:6px">'+T('rank.wayTo',Math.round(rk.prog*100),next.name,goal)+'</div>':'<div class="tiny muted" style="margin-top:6px">'+T('rank.topReached')+'</div>')+
     '</div>';
 }
+/* F116: the exercise page. Your numbers first, then your note, how to do it, and
+   everything you can change folded away at the bottom. Every change saves itself. */
 function openExercise(name,replace){
   const m=store.ex[name];if(!m)return;
-  const g=scopeGym(exGymScope(name));             // F91 G6: stats/trend/sessions follow the gym chips
+  const ov=$('overlay'),stay=!!replace&&state.exPage===name&&$('sheet').querySelector('#expage')?ov.scrollTop:0;
+  if(state.exPage!==name)state.exEdit=null;
+  state.exPage=name;
+  const g=scopeGym(exGymScope(name));             // F91 G6: numbers follow the gym chips
   const pr=prFor(name,false,g);const rk=showRanks()?rankFor(name):null;
-  const sessions=exSessions(name,g);
-  const cat=m.vid?CAT_BY_ID[m.vid]:null;
+  const sessions=exSessions(name,g),last=sessions[0],top=last?topSet(last.sets):null;
+  const cat=m.vid?CAT_BY_ID[m.vid]:null,pic=hasPic(m.vid);
   const cats2=Array.isArray(m.cats2)?m.cats2:[];
-  /* F92: Rename sits in the sheet header (G7, as sketched) */
-  let h='<div class="row" style="align-items:flex-start"><h2 class="grow" style="word-break:break-word">'+esc(name)+'</h2>'+
-    '<button class="pillbtn" style="flex:none;margin-top:2px" data-n="'+esc(name)+'" onclick="renameExercise(this.dataset.n)">'+ico('edit')+T('xs.rename')+'</button></div>'+
-    '<div class="row" style="margin:8px 0 4px">'+catChip(m.cat)+
-    cats2.map(g=>catChip(g)).join('')+                              /* F57: secondary group chips */
-    (m.custom?'<span class="chip">'+T('xs.custom')+'</span>':'')+'</div>';
-  if(cat){
-    h+='<div class="visual" id="visual"><img src="exercises/'+esc(m.vid)+'/0.jpg" alt="'+T('xs.altHow',esc(name))+'"></div>'+
-      '<div class="musclegrid">'+
-      '<div><div class="l">'+T('xs.primaryMuscles')+'</div><div class="v">'+esc(cat.p.join(', ')||'—')+'</div></div>'+
-      '<div><div class="l">'+T('xs.equipment')+'</div><div class="v">'+esc(cat.q||'—')+'</div></div>'+
-      (cat.s.length?'<div style="grid-column:1/-1"><div class="l">'+T('xs.secondaryMuscles')+'</div><div class="v">'+esc(cat.s.join(', '))+'</div></div>':'')+
-      '</div>';
-  }else{
-    h+='<div class="banner">'+T('xs.noVisual')+'</div>';
-  }
-  h+='<div class="row" style="margin:0 0 4px"><button class="btn ghost small" data-n="'+esc(name)+'" onclick="openVisualPicker(this.dataset.n)">'+(cat?T('xs.changeVisual'):T('xs.chooseVisual'))+'</button>'+
-     (cat?'<button class="btn ghost small" data-n="'+esc(name)+'" onclick="unlinkVisual(this.dataset.n)">'+T('xs.unlink')+'</button>':'')+'</div>';
+  const dn='data-n="'+esc(name)+'"';
+  let h='<div id="expage"><h2 style="word-break:break-word">'+esc(name)+'</h2>'+
+    '<p class="small muted exsub"><i style="background:'+(CAT_COLORS[m.cat]||CAT_COLORS.Other)+'"></i>'+esc([catName(m.cat)+(cats2.length?' · '+T('xs.also',cats2.map(catName).join(', ')):''),eqName(exEquip(name))].filter(Boolean).join(' · '))+'</p>'+
+    gymChipsHtml(name,'openExercise')+'<div class="card">';
+  if(last){
+    h+='<div class="lbl">'+T('xs.lastTime',agoText(last.date))+'</div><div class="exbig">'+(top?bestText(top.s):'–')+'</div>'+
+      (last.sets.length>1?'<div class="small muted">'+last.sets.map(setText).join(', ')+'</div>':'')+
+      '<div class="statgrid" style="margin:12px 0 0">'+
+      '<div class="stat"><div class="v"'+(pr.maxW!=null?' style="color:var(--gold)"':'')+'>'+(pr.maxW!=null?fmtW(pr.maxW):'—')+'</div><div class="l">'+T('xs.bestKg')+(pr.maxWr?' ×'+pr.maxWr:'')+'</div></div>'+
+      '<div class="stat"><div class="v">'+(pr.bestE1!=null?fmtW(pr.bestE1):'—')+'</div><div class="l">'+T('xs.bestE1')+'</div></div>'+
+      '<div class="stat"><div class="v">'+pr.total+'</div><div class="l">'+T('xs.setsTotal')+'</div></div></div>';
+    const pts=sessions.slice(0,20).reverse().map(s=>s.best).filter(v=>v!=null);
+    if(pts.length>1)h+='<div class="lbl" style="margin:12px 0 2px">'+T('xs.e1Trend')+'</div>'+sparkSvg(pts,'spark');
+    h+='<div class="row" style="margin-top:12px">'+
+      '<button class="btn grow small" '+dn+' onclick="openExHistory(this.dataset.n)">'+T('act.history')+'</button>'+
+      '<button class="btn grow small" '+dn+' onclick="openExCharts(this.dataset.n)">'+T('act.charts')+'</button>'+
+      '<button class="btn grow small" '+dn+' onclick="openExPRs(this.dataset.n)">'+T('xs.records')+'</button></div>';
+  }else h+='<p class="small muted" style="margin:0">'+T('xs.notYet')+'</p>';
+  h+='</div>';
   if(rk){
     if(rk.locked==='bw')h+='<div class="banner">'+T('xs.bwUnlock')+'</div>';
     else if(rk.locked!=='data')h+=rankCardHtml(rk);
   }
-  h+=gymChipsHtml(name,'openExercise')+
-    '<div class="statgrid" style="margin:12px 0">'+
-    '<div class="stat"><div class="v">'+(pr.maxW!=null?fmtW(pr.maxW):'—')+'</div><div class="l">'+T('xs.bestKg')+(pr.maxWr?' ×'+pr.maxWr:'')+'</div></div>'+
-    '<div class="stat"><div class="v">'+(pr.bestE1!=null?fmtW(pr.bestE1):'—')+'</div><div class="l">'+T('xs.bestE1')+'</div></div>'+
-    '<div class="stat"><div class="v">'+pr.total+'</div><div class="l">'+T('xs.setsTotal')+'</div></div></div>';
-  h+='<div class="row" style="margin:0 0 8px">'+
-    '<button class="btn grow small" data-n="'+esc(name)+'" onclick="openExHistory(this.dataset.n)">'+T('act.history')+'</button>'+
-    '<button class="btn grow small" data-n="'+esc(name)+'" onclick="openExCharts(this.dataset.n)">'+T('act.charts')+'</button>'+
-    '<button class="btn grow small" data-n="'+esc(name)+'" onclick="openExPRs(this.dataset.n)">'+T('xs.records')+'</button></div>';
-  const pts=sessions.slice(0,20).reverse().map(s=>s.best).filter(v=>v!=null);
-  if(pts.length>1)h+='<div class="card"><h3>'+T('xs.e1Trend')+'</h3>'+sparkSvg(pts,'spark')+'</div>';
-  if(cat&&cat.t&&cat.t.length)h+='<div class="card"><h3>'+T('xs.instructions')+'</h3><ol class="instructions">'+
-    cat.t.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></div>';
-  /* F57: primary select (13 groups) + a petite editable SECONDARY row — the
-     exercise's cats2 as removable chips plus a compact add-picker of the other
-     groups (never the primary, never a dup). Judgment call (flagged): a small
-     <select> add control over a chip-picker — it stays a single 375px-safe line
-     and reuses the native picker the rest of the app uses. Both edits mutate the
-     store live and re-render the sheet in place (replace, no stack churn). */
-  h+=gymTrackCardHtml(name);                     // F91 G7: Track per gym — Auto / Always / Never
-  const avail=CATS.filter(g=>g!==m.cat&&!cats2.includes(g));
-  h+='<div class="card"><h3>'+T('xs.notes')+'</h3>'+
-    '<textarea class="howto" id="howto" placeholder="'+T('xs.notesPh')+'">'+esc(m.howto)+'</textarea>'+
-    '<div class="lbl" style="margin:12px 2px 4px">'+T('xs.primaryGroup')+'</div>'+
-    /* R23: options DISPLAY catName(); value keeps the English group KEY (data law) */
-    '<div class="row"><select id="excat" class="grow">'+CATS.map(c=>'<option value="'+c+'"'+(c===m.cat?' selected':'')+'>'+esc(catName(c))+'</option>').join('')+'</select></div>'+
-    '<div class="lbl" style="margin:12px 2px 4px">'+T('xs.alsoWorks')+'</div>'+
-    '<div class="cats2row">'+
-      cats2.map(g=>'<button class="chip cat2chip" data-n="'+esc(name)+'" data-g="'+esc(g)+'" onclick="removeCat2(this.dataset.n,this.dataset.g)">'+
-        '<span class="dot" style="background:'+(CAT_COLORS[g]||CAT_COLORS.Other)+'"></span>'+esc(catName(g))+'<span class="x">×</span></button>').join('')+
-      (avail.length?'<select class="cat2add" data-n="'+esc(name)+'" onchange="addCat2(this.dataset.n,this.value)"><option value="">'+T('xs.addOpt')+'</option>'+
-        avail.map(g=>'<option value="'+g+'">'+esc(catName(g))+'</option>').join('')+'</select>':'')+
-    '</div>'+
-    '<div class="row" style="margin-top:12px"><button class="btn primary grow" data-n="'+esc(name)+'" onclick="saveExercise(this.dataset.n)">'+T('xs.save')+'</button></div></div>';
-  if(sessions.length){
-    h+='<div class="card"><h3>'+T('xs.recentSessions')+'</h3>';
-    for(const s of sessions.slice(0,8)){
-      h+='<div class="listrow" style="cursor:default"><div class="grow"><div class="small" style="font-weight:600">'+fmtDay(s.date)+'</div>'+
-        '<div class="tiny muted">'+s.sets.map(x=>fmtW(x.w)+'×'+(x.r??(x.dur!=null?x.dur+'s':'—'))).join(', ')+'</div></div>'+
-        (s.best?'<span class="tiny muted">e1RM '+fmtW(s.best)+'</span>':'')+'</div>';
-    }
-    h+='</div>';
-  }
-  openModal(h,{replace:!!replace});   /* F55: re-opens after link/unlink replace in place, no stack churn */
-  if(cat)startVisual(m.vid);
+  h+='<div class="card"><label class="lbl" for="howto" style="display:block;margin-bottom:6px">'+T('xs.notes')+'</label>'+
+    '<textarea class="howto" id="howto" '+dn+' oninput="exNote(this)" placeholder="'+T('xs.notesPh')+'">'+esc(m.howto)+'</textarea></div>';
+  const steps=cat&&cat.t&&cat.t.length?'<ol class="instructions">'+cat.t.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>':'';
+  h+='<div class="card"><div class="lbl">'+T('xm.howto')+'</div>';
+  if(cat){
+    h+=(pic?'<div class="visual" id="visual"><img src="exercises/'+esc(m.vid)+'/0.jpg" alt="'+T('xs.altHow',esc(name))+'"></div>':'<p class="small muted" style="margin:6px 0">'+T('xs.noPic')+'</p>')+
+      '<p class="small muted" style="margin:0 0 10px">'+T('xs.muscles',esc((cat.p||[]).concat(cat.s||[]).join(', ')))+'</p>'+
+      (steps?(pic?'<button class="exset" aria-expanded="false" onclick="toggleWk(this)"><span class="grow">'+T('xs.instructions')+'</span>'+ico('down',16)+'</button><div hidden>'+steps+'</div>':'<div style="margin-top:10px">'+steps+'</div>'):'');
+  }else h+='<p class="small muted" style="margin:6px 0 10px">'+T('xs.noVisual')+'</p><button class="btn small" '+dn+' onclick="openVisualPicker(this.dataset.n)">'+T('xs.chooseVisual')+'</button>';
+  h+='</div>'+exEditHtml(name)+'</div>';
+  openModal(h,{replace:!!replace});   /* F55: an edit re-renders in place, no stack churn */
+  if(stay)ov.scrollTop=stay;
+  if(pic)startVisual(m.vid);
 }
-function unlinkVisual(name){store.ex[name].vid=null;save();openExercise(name,1);}
+const eqOptions=sel=>'<option value="">'+T('eq.none')+'</option>'+EQUIP.map(q=>'<option value="'+q+'"'+(q===sel?' selected':'')+'>'+esc(eqName(q))+'</option>').join('');
+function exEditHtml(name){
+  const m=store.ex[name],dn='data-n="'+esc(name)+'"',open=state.exEdit===name,cat=m.vid?CAT_BY_ID[m.vid]:null;
+  const cats2=Array.isArray(m.cats2)?m.cats2:[],avail=CATS.filter(g=>g!==m.cat&&!cats2.includes(g));
+  const go=(label,val,fn)=>'<button class="exset" '+dn+' onclick="'+fn+'"><span class="grow">'+label+'</span><span class="setval">'+val+'</span><span class="muted">›</span></button>';
+  return '<div class="card exedit"><button class="exset" aria-expanded="'+open+'" '+dn+' onclick="toggleExEdit(this)"><b class="grow">'+T('xs.edit')+'</b>'+ico('down',16)+'</button>'+
+    '<div'+(open?'':' hidden')+'>'+
+    go(T('xs.name'),esc(name),'renameExercise(this.dataset.n)')+
+    '<label class="exset"><span class="grow">'+T('xs.primaryGroup')+'</span>'+
+      /* R23: options DISPLAY catName(); value keeps the English group KEY (data law) */
+      '<select id="excat" '+dn+' onchange="setExCat(this.dataset.n,this.value)">'+CATS.map(c=>'<option value="'+c+'"'+(c===m.cat?' selected':'')+'>'+esc(catName(c))+'</option>').join('')+'</select></label>'+
+    '<div class="exset wrap"><span>'+T('xs.alsoWorks')+'</span><div class="cats2row">'+
+      cats2.map(g=>'<button class="chip cat2chip" '+dn+' data-g="'+esc(g)+'" onclick="removeCat2(this.dataset.n,this.dataset.g)">'+
+        '<span class="dot" style="background:'+(CAT_COLORS[g]||CAT_COLORS.Other)+'"></span>'+esc(catName(g))+'<span class="x">×</span></button>').join('')+
+      (avail.length?'<select class="cat2add" aria-label="'+T('xs.alsoWorks')+'" '+dn+' onchange="addCat2(this.dataset.n,this.value)"><option value="">'+T('xs.addOpt')+'</option>'+
+        avail.map(g=>'<option value="'+g+'">'+esc(catName(g))+'</option>').join('')+'</select>':'')+'</div></div>'+
+    '<label class="exset"><span class="grow">'+T('xs.equipment')+'</span><select id="exeq" '+dn+' onchange="setExEquip(this.dataset.n,this.value)">'+eqOptions(exEquip(name))+'</select></label>'+
+    go(T('xs.picSteps'),cat?esc(cat.n):T('eq.none'),'openVisualPicker(this.dataset.n)')+
+    (cat?'<button class="exset muted" '+dn+' onclick="unlinkVisual(this.dataset.n)">'+T('xs.unlink')+'</button>':'')+
+    '<div class="exset wrap">'+gymTrackHtml(name)+'</div>'+
+    go(T('mg.row'),'','openPicker(\'merge:\'+this.dataset.n)')+
+    '</div></div>';
+}
+function toggleExEdit(btn){toggleWk(btn);state.exEdit=btn.nextElementSibling.hidden?null:btn.dataset.n;}
+/* an edit: save, redraw the page where it stands, and the list behind it */
+function exChanged(name){save();openExercise(name,1);if(state.view==='exercises')exRefresh('tab');}
+let _noteT=null;
+function exNote(el){const m=store.ex[el.dataset.n];if(!m)return;m.howto=el.value.trim();clearTimeout(_noteT);_noteT=setTimeout(save,300);}
+function setExCat(name,g){
+  const m=store.ex[name];if(!m||!CATS.includes(g))return;
+  m.cat=g;if(Array.isArray(m.cats2))m.cats2=m.cats2.filter(x=>x!==g);   /* F57: the main group is never also a secondary one */
+  exChanged(name);
+}
+function setExEquip(name,q){
+  const m=store.ex[name];if(!m)return;
+  delete m.eq;if(EQUIP.includes(q)&&q!==exEquip(name))m.eq=q;
+  exChanged(name);
+}
+/* unlinking or choosing by hand is a decision: Tidy up must not suggest its own pick again */
+function unlinkVisual(name){const m=store.ex[name];if(!m)return;m.vidRev=autoVisual(name);m.vid=null;exChanged(name);}
 /* F91 G7: the per-exercise override. Auto resolves by the linked visual's
    equipment (machine/cable → on); the Auto label says which way it went. */
-function gymTrackCardHtml(name){
+function gymTrackHtml(name){
   const m=store.ex[name];if(!m)return '';
   const mode=m.gymTrack==='on'?'on':m.gymTrack==='off'?'off':'auto';
-  const autoOn=(()=>{const c=m.vid&&CAT_BY_ID[m.vid];return !!c&&(c.q==='machine'||c.q==='cable');})();
-  const c=m.vid&&CAT_BY_ID[m.vid];
-  const sub=mode==='on'?T('gym.alwaysSub'):mode==='off'?T('gym.neverSub'):autoOn?T('gym.autoOnSub',esc(c.q)):T('gym.autoOffSub');
+  const eq=exEquip(name),autoOn=eq==='machine'||eq==='cable';
+  const sub=mode==='on'?T('gym.alwaysSub'):mode==='off'?T('gym.neverSub'):autoOn?T('gym.autoOnSub',eqName(eq).toLowerCase()):T('gym.autoOffSub');
   const b=(k,label)=>'<button class="'+(mode===k?'on':'')+'" data-n="'+esc(name)+'" onclick="setGymTrack(this.dataset.n,\''+k+'\')">'+label+'</button>';
-  return '<div class="card"><h3>'+T('gym.track')+'</h3>'+
+  return '<div><span>'+T('gym.track')+'</span>'+
     '<div class="seg" style="margin:8px 0 6px">'+b('auto',T('gym.auto')+' · '+(autoOn?T('set.on'):T('set.off')))+b('on',T('gym.always'))+b('off',T('gym.never'))+'</div>'+
     '<p class="tiny muted" style="margin:0">'+sub+'</p></div>';
 }
 function setGymTrack(name,mode){
   const m=store.ex[name];if(!m)return;
   if(mode==='on'||mode==='off')m.gymTrack=mode;else delete m.gymTrack;
-  exGymSel.name=null;save();openExercise(name,1);
+  exGymSel.name=null;exChanged(name);
 }
 /* F92 (R28, owner: "i can't rename already made exercises"): rename moves the
    library entry and EVERY reference — workouts, routines, the live workout — in
@@ -4755,6 +4793,30 @@ function renameExerciseData(oldN,newN){
   if(store.active)fix(store.active.entries);
   if(exGymSel.name===oldN)exGymSel.name=newN;
   return true;
+}
+/* F116: merge one exercise into another. Every workout, routine and the live workout
+   then use the one that stays; its own tags win, and notes are joined. */
+function mergeExerciseData(from,to){
+  const a=store.ex[from],b=store.ex[to];if(!a||!b||from===to)return false;
+  if(a.howto&&!(b.howto||'').includes(a.howto))b.howto=[b.howto,a.howto].filter(Boolean).join('\n');
+  for(const k of ['rest','gymTrack','machTag'])if(b[k]===undefined&&a[k]!==undefined)b[k]=a[k];
+  const fix=list=>{for(const e of (list||[]))if(e&&e.name===from)e.name=to;};
+  for(const w of (store.workouts||[]))fix(w.entries);
+  for(const r of (store.routines||[]))fix(r.exercises);
+  if(store.active)fix(store.active.entries);
+  if(state.editRoutine)fix(state.editRoutine.exercises);
+  delete store.ex[from];
+  if(exGymSel.name===from)exGymSel.name=null;
+  return true;
+}
+/* id: the target is a catalog entry, added to your exercises only if you say yes */
+function askMerge(from,to,id){
+  const n=store.workouts.filter(w=>w.entries.some(e=>e.name===from)).length;
+  confirmDialog({title:T('mg.ask',to),message:T('mg.msg',from,to,nPlur('u.workout',n))+(STD()[from]&&!STD()[to]?' '+T('rn.rankWarn',from):''),confirmLabel:T('mg.yes'),onYes:()=>{
+    if(id)catalogEnsureLibrary(id);
+    if(!mergeExerciseData(from,to))return;
+    save();render();openExercise(to);toast(T('mg.done',to));
+  }});
 }
 function renameExercise(name){
   const ranked=!!STD()[name];
@@ -4774,13 +4836,13 @@ function doRenameExercise(oldN){
 function openVisualPicker(name){
   _vpChunks=1;   // F73: reset the chunk window on a fresh open
   openModal('<h2>'+T('vp.title')+'</h2><p class="tiny muted">'+T('vp.for',esc(name))+'</p>'+
-    searchBox('id="vpq" data-n="'+esc(name)+'" oninput="onCatalogSearch(this)"',T('ex.search',873))+
+    searchBox('id="vpq" data-n="'+esc(name)+'" oninput="onCatalogSearch(this)"',T('ex.searchAll'))+
     '<div id="vplist"></div>');
   renderVisualList(name);$('vpq').focus();
 }
 function renderVisualList(name){
   const q=($('vpq')?($('vpq').value||''):'').trim().toLowerCase();
-  const all=CATALOG.filter(c=>!q||(c.n||'').toLowerCase().includes(q));
+  const all=exFind(q,catIndex().items).map(x=>x.c);
   const shown=Math.min(all.length,_vpChunks*CATALOG_CHUNK);
   const hits=all.slice(0,shown);
   /* F63: inline-dataset handlers (data-vp = catalog id, data-n = the exercise
@@ -4788,9 +4850,9 @@ function renderVisualList(name){
      F73: chunked — render `shown` rows + a sentinel row while more remain. */
   let h=hits.map(c=>
     '<div class="listrow" data-vp="'+esc(c.i)+'" data-n="'+esc(name)+'" onclick="vpickVisual(this.dataset.vp,this.dataset.n)">'+
-    '<img class="thumb" loading="lazy" src="exercises/'+esc(c.i)+'/0.jpg" alt="">'+
+    exThumb(c.i,catalogPrimaryGroup(c.i))+
     '<div class="grow"><div style="font-weight:600">'+esc(c.n)+'</div>'+
-    '<div class="tiny muted">'+esc((c.p||[]).join(', '))+(c.q?' · '+esc(c.q):'')+'</div></div></div>').join('')
+    '<div class="tiny muted">'+esc((c.p||[]).join(', '))+(c.q?' · '+esc(eqName(c.q)):'')+'</div></div></div>').join('')
     ||'<p class="muted small">'+T('cb.noMatch')+'</p>';
   if(shown<all.length)h+=catalogSentinel('vplist','renderVisualList',name);
   $('vplist').innerHTML=h;
@@ -4800,58 +4862,13 @@ function renderVisualList(name){
    catalog visual to the exercise and returns to its sheet (no duplicate back-step). */
 function vpickVisual(vid,name){
   if(!store.ex[name])return;
-  store.ex[name].vid=vid;save();
+  store.ex[name].vid=vid;store.ex[name].vidRev=autoVisual(name);save();if(state.view==='exercises')exRefresh('tab');
   dropModalFrame();openExercise(name,1);toast(T('toast.visualLinked'));   /* F55: return to the exercise, no duplicate back-step */
 }
-/* catalog browser: BROWSE the 873-exercise catalog. F62: browsing is looking, not
-   adding — a row opens a read-only preview; adding is an explicit button there.
-   openCatalog(pick): pick truthy = reached via the mid-workout Add-exercise picker
-   ('pick mode'), where the preview's primary action adds to the library AND the
-   live target (active workout / routine / replace) in one deliberate act. */
-function openCatalog(pick){
-  state.catalogPick=!!pick;
-  _catChunks=1;   // F73: reset the chunk window on a fresh open
-  const sub=pick?T('cb.subPick'):T('cb.subBrowse');
-  openModal('<h2>'+T('cb.title')+'</h2><p class="tiny muted" id="cbcount">'+catalogCountLine(CATALOG.length)+' — '+sub+'</p>'+
-    searchBox('id="cbq" oninput="onCatalogSearch(this)"',T('cb.search'))+
-    '<div id="cblist"></div>');
-  renderCatalogList();$('cbq').focus();
-}
-/* F73: chunked catalog render. Show `_catChunks * CATALOG_CHUNK` alphabetical
-   rows plus a sentinel while more remain; the sentinel appends the next chunk
-   when it scrolls into view. Filtered searches chunk the filtered set the same
-   way. The count line reflects the FILTERED count while searching (T(), en+no). */
+/* F73: long lists render in chunks; a sentinel row at the end brings the next one. */
 const CATALOG_CHUNK=60;
-let _catChunks=1, _vpChunks=1;
-function renderCatalogList(){
-  const q=($('cbq')?($('cbq').value||''):'').trim().toLowerCase();
-  const all=CATALOG.filter(c=>!q||(c.n||'').toLowerCase().includes(q)||(c.p||[]).some(p=>p.includes(q)));
-  const shown=Math.min(all.length,_catChunks*CATALOG_CHUNK);
-  const hits=all.slice(0,shown);
-  /* F73: the count line honestly reflects what's being shown while filtering. */
-  const cc=$('cbcount');
-  if(cc)cc.innerHTML=catalogCountLine(all.length,!!q)+' — '+(state.catalogPick?T('cb.subPick'):T('cb.subBrowse'));
-  /* F63: inline-dataset onclick (data-cadd = catalog id) survives an innerHTML
-     restore by construction — no JS-bound closures that pop→restore would drop. */
-  let h=hits.map(c=>
-    '<div class="listrow" data-cadd="'+esc(c.i)+'" onclick="catalogRowTap(this.dataset.cadd)">'+
-    '<img class="thumb" loading="lazy" src="exercises/'+esc(c.i)+'/0.jpg" alt="">'+
-    '<div class="grow"><div style="font-weight:600">'+esc(c.n)+'</div>'+
-    '<div class="tiny muted">'+esc((c.p||[]).join(', '))+(c.q?' · '+esc(c.q):'')+'</div></div>'+
-    (store.ex[c.n]?'<span class="chip">'+T('cb.inLib')+'</span>':'')+'</div>').join('')
-    ||'<p class="muted small">'+T('cb.noMatch')+'</p>';
-  if(shown<all.length)h+=catalogSentinel('cblist','renderCatalogList');
-  $('cblist').innerHTML=h;
-  armCatalogSentinel('cblist',()=>{_catChunks++;renderCatalogList();});
-}
-/* F73: the honest count line, filtered-aware. */
-function catalogCountLine(n,filtered){return filtered?T('cat.countMatch',n,plur('u.exercise',n)):T('cat.countAll',n);}
-/* F73: search input handler shared by both lists — reset the chunk window to the
-   first page so a new query starts at the top, then re-render. */
-function onCatalogSearch(el){
-  if(el&&el.id==='cbq'){_catChunks=1;renderCatalogList();}
-  else{_vpChunks=1;renderVisualList(el&&el.dataset?el.dataset.n:null);}
-}
+let _vpChunks=1;
+function onCatalogSearch(el){_vpChunks=1;renderVisualList(el&&el.dataset?el.dataset.n:null);}
 /* F73: a sentinel row markup. data-sentinel names the list container so a fallback
    scroll listener can find it; the IntersectionObserver watches the element. */
 function catalogSentinel(listId){
@@ -4861,28 +4878,26 @@ function catalogSentinel(listId){
    sentinel inside `listId`; onHit appends the next chunk. Falls back to a scroll
    listener where IntersectionObserver is unavailable. Idempotent per render — the
    previous observer is disconnected first so re-renders/restores never stack. */
-let _catObs=null, _catScrollFb=null;
-function armCatalogSentinel(listId,onHit){
+const _catObs={};   /* one per list: the picker sheet must not disarm the tab behind it */
+function armCatalogSentinel(listId,onHit,rootId){
   try{
-    if(_catObs){_catObs.disconnect();_catObs=null;}
-    if(_catScrollFb){const ov=$('overlay');if(ov&&ov.removeEventListener)ov.removeEventListener('scroll',_catScrollFb);_catScrollFb=null;}
+    const old=_catObs[listId];if(old){old();delete _catObs[listId];}
     const list=$(listId);if(!list)return;
     const sen=list.querySelector?list.querySelector('.catsentinel'):null;
     if(!sen)return;   // no sentinel → all rows shown, nothing to arm
+    const root=$(rootId||'overlay');
     if(typeof IntersectionObserver==='function'){
-      const ov=$('overlay');
-      _catObs=new IntersectionObserver(entries=>{
+      const ob=new IntersectionObserver(entries=>{
         for(const en of entries)if(en.isIntersecting){onHit();return;}
-      },{root:ov||null,rootMargin:'200px'});
-      _catObs.observe(sen);
+      },{root:root||null,rootMargin:'200px'});
+      ob.observe(sen);_catObs[listId]=()=>ob.disconnect();
     }else{
-      const ov=$('overlay');if(!ov||!ov.addEventListener)return;
-      _catScrollFb=()=>{
+      if(!root||!root.addEventListener)return;
+      const fb=()=>{
         const s=list.querySelector('.catsentinel');if(!s||!s.getBoundingClientRect)return;
-        const r=s.getBoundingClientRect(),oh=(ov.getBoundingClientRect?ov.getBoundingClientRect().bottom:window.innerHeight);
-        if(r.top<oh+200)onHit();
+        if(s.getBoundingClientRect().top<root.getBoundingClientRect().bottom+200)onHit();
       };
-      ov.addEventListener('scroll',_catScrollFb,{passive:true});
+      root.addEventListener('scroll',fb,{passive:true});_catObs[listId]=()=>root.removeEventListener('scroll',fb);
     }
   }catch(e){}
 }
@@ -4892,14 +4907,14 @@ function armCatalogSentinel(listId,onHit){
    the push→pop (module state), so the restored HTML and the counter agree. */
 function rearmCatalogSentinelAfterRestore(){
   const sh=$('sheet');if(!sh||!sh.querySelector)return;
-  if(sh.querySelector('#cblist'))armCatalogSentinel('cblist',()=>{_catChunks++;renderCatalogList();});
+  if(sh.querySelector('#exlist-pick'))exRefresh('pick');
   else if(sh.querySelector('#vplist')){
     const inp=sh.querySelector('#vpq');const nm=inp&&inp.dataset?inp.dataset.n:null;
     armCatalogSentinel('vplist',()=>{_vpChunks++;renderVisualList(nm);});
   }
 }
 /* F62/F63: a catalog row now PREVIEWS (read-only), never writes to the store. */
-function catalogRowTap(id){const c=CAT_BY_ID[id];if(c)catalogPreview(id,false);}
+function catalogRowTap(id,ctx){state.catalogPick=ctx==='pick';if(CAT_BY_ID[id])catalogPreview(id,false);}
 /* F62: read-only catalog preview sheet. No store writes on open. The primary
    button reflects state: already-in-library shows an "open in library" action;
    pick mode reads "Add to workout"; otherwise "Add to library". replace===true
@@ -4912,10 +4927,10 @@ function catalogPreview(id,replace,viewOnly){
   let h='<h2>'+esc(c.n)+'</h2>';
   h+='<div class="row" style="margin:8px 0 4px">'+catChip(primary)+secs.map(g=>catChip(g)).join('')+
     (inLib?'<span class="chip">'+T('cb.inLib')+'</span>':'')+'</div>';
-  h+='<div class="visual" id="visual"><img src="exercises/'+esc(id)+'/0.jpg" alt="'+T('xs.altHow',esc(c.n))+'"></div>'+
+  h+=(hasPic(id)?'<div class="visual" id="visual"><img src="exercises/'+esc(id)+'/0.jpg" alt="'+T('xs.altHow',esc(c.n))+'"></div>':'<p class="small muted" style="margin:10px 0">'+T('xs.noPic')+'</p>')+
     '<div class="musclegrid">'+
     '<div><div class="l">'+T('xs.primaryMuscles')+'</div><div class="v">'+esc(c.p.join(', ')||'—')+'</div></div>'+
-    '<div><div class="l">'+T('xs.equipment')+'</div><div class="v">'+esc(c.q||'—')+'</div></div>'+
+    '<div><div class="l">'+T('xs.equipment')+'</div><div class="v">'+esc(eqName(c.q)||'—')+'</div></div>'+
     (c.s&&c.s.length?'<div style="grid-column:1/-1"><div class="l">'+T('xs.secondaryMuscles')+'</div><div class="v">'+esc(c.s.join(', '))+'</div></div>':'')+
     '</div>';
   /* primary action — F86 (2026-07-08): viewOnly opens this same sheet purely as
@@ -4923,7 +4938,7 @@ function catalogPreview(id,replace,viewOnly){
   if(!viewOnly){
     h+='<div class="row" style="margin:12px 0 4px">';
     if(pick){
-      h+='<button class="btn primary grow" data-cadd="'+esc(id)+'" onclick="catalogAddWorkout(this.dataset.cadd)">'+T('cb.addWorkout')+'</button>';
+      h+='<button class="btn primary grow" data-cadd="'+esc(id)+'" onclick="catalogAddWorkout(this.dataset.cadd)">'+T(mergeFrom()?'mg.yes':String(state.pickTarget).startsWith('replace:')?'pk.replace':state.pickTarget==='routine'?'cb.addRoutine':'cb.addWorkout')+'</button>';
     }else if(inLib){
       h+='<button class="btn primary grow" data-n="'+esc(c.n)+'" onclick="catalogOpenLibrary(this.dataset.n)">'+T('cb.openLib')+'</button>';
     }else{
@@ -4934,7 +4949,7 @@ function catalogPreview(id,replace,viewOnly){
   if(c.t&&c.t.length)h+='<div class="card"><h3>'+T('xs.instructions')+'</h3><ol class="instructions">'+
     c.t.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol></div>';
   openModal(h,{replace:!!replace});
-  startVisual(id);
+  if(hasPic(id))startVisual(id);
 }
 /* F62: ensure the library entry exists with the FACTUAL primary + secondary set
    (the F57 block, unchanged). Returns the exercise name. No-op if already present. */
@@ -4950,7 +4965,7 @@ function catalogEnsureLibrary(id){
    the preview in place to the "in library" state (open-in-library button). */
 function catalogAddLibrary(id){
   const name=catalogEnsureLibrary(id);if(!name)return;
-  save();toast(T('toast.addedLib'));
+  save();toast(T('toast.addedLib'));if(state.view==='exercises')exRefresh('tab');
   catalogPreview(id,true);   /* in-place re-render → button becomes "Open in library" */
 }
 /* F62: jump from the preview to the full library exercise sheet (over the
@@ -4962,17 +4977,11 @@ function catalogOpenLibrary(name){if(store.ex[name])openExercise(name);}
    tears the whole stacked chain (picker → catalog → preview) down as a completing
    action — no popping back through dead frames. */
 function catalogAddWorkout(id){
+  if(mergeFrom()){const c=CAT_BY_ID[id];if(c)askMerge(mergeFrom(),c.n,id);return;}
   const name=catalogEnsureLibrary(id);if(!name){closeModal();return;}
   save();
   state.catalogPick=false;
   pickExercise(name);
-}
-function saveExercise(name){
-  const m=store.ex[name];m.howto=$('howto').value.trim();m.cat=$('excat').value;
-  /* F57: the primary must never also appear in cats2 (it can if the select was
-     changed to a group that was a secondary). Keep the invariant on save. */
-  if(Array.isArray(m.cats2))m.cats2=m.cats2.filter(g=>g!==m.cat);
-  save();toast(T('toast.saved'));closeModal();render();
 }
 /* F57: live secondary-group edits — mutate the store and re-render the sheet in
    place (replace → no back-stack churn). addCat2 ignores the primary/dupes. */
@@ -4980,11 +4989,11 @@ function addCat2(name,g){
   const m=store.ex[name];if(!m||!g||!CATS.includes(g))return;
   if(!Array.isArray(m.cats2))m.cats2=[];
   if(g===m.cat||m.cats2.includes(g))return;
-  m.cats2.push(g);save();openExercise(name,1);
+  m.cats2.push(g);exChanged(name);
 }
 function removeCat2(name,g){
   const m=store.ex[name];if(!m||!Array.isArray(m.cats2))return;
-  m.cats2=m.cats2.filter(x=>x!==g);save();openExercise(name,1);
+  m.cats2=m.cats2.filter(x=>x!==g);exChanged(name);
 }
 
 /* ===================== F53: muscle-group review (data hygiene) =====================
@@ -5015,66 +5024,67 @@ function groupDisagreements(){
   }
   return out.sort((a,b)=>a.name.localeCompare(b.name));
 }
-function acceptGroup(name){
-  const m=store.ex[name];if(!m)return;
-  const primary=m.vid?catalogPrimaryGroup(m.vid):null;
-  if(primary&&CATS.includes(primary)){
-    m.cat=primary;
-    m.cats2=catalogGroups(m.vid).filter(g=>g!==primary);   // refresh secondaries around the new primary
+/* F116: Tidy up. What Sett would change about your own exercises: a catalog entry it
+   recognises by name (picture, steps, muscles), and a main muscle that disagrees with it.
+   Names and workouts are never touched. 'soft' = your group is one the exercise does work,
+   it just isn't the main one: shown apart, never counted or nagged about. */
+function tidyFor(n){
+  const m=store.ex[n];if(!m)return null;
+  const cur=m.vid&&CAT_BY_ID[m.vid]?m.vid:null,best=autoVisual(n),b=CAT_BY_ID[best];
+  /* something linked already is only questioned by an entry that didn't exist before */
+  const link=b&&best!==cur&&m.vidRev!==best&&(!cur||b.np)?best:null;
+  const vid=link||cur;if(!vid)return null;
+  const p=catalogPrimaryGroup(vid),set=catalogGroups(vid),t={name:n,link,was:cur,cat:null,cats2:null,gym:false,soft:false};
+  if(p&&!m.catRev&&m.cat!==p){
+    t.soft=set.includes(m.cat);
+    if(!t.soft||!link)t.cat=p;
   }
-  m.catRev=true;save();renderReviewSheet();
+  const main=t.cat||m.cat;
+  if(t.cat||(link&&!(m.cats2||[]).length)){t.cats2=set.filter(g=>g!==main);if(J2(t.cats2)===J2(m.cats2||[]))t.cats2=null;}
+  if(link)t.gym=!gymTracked(n)&&!m.gymTrack&&!m.machTag&&!m.eq&&['machine','cable'].includes(CAT_BY_ID[link].q);
+  if(link)t.soft=false;
+  return link||t.cat?t:null;
 }
-function keepGroup(name){
-  const m=store.ex[name];if(!m)return;
-  m.catRev=true;save();renderReviewSheet();          // cat unchanged; never nags again
+const J2=a=>a.slice().sort().join();
+function tidyAll(){return Object.keys(store.ex).map(tidyFor).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));}
+function tidyList(){return tidyAll().filter(t=>!t.soft);}
+function tidyApply(t){
+  const m=store.ex[t.name];
+  if(t.link){m.vid=t.link;delete m.vidRev;}
+  if(t.cat){m.cat=t.cat;m.catRev=true;}
+  if(t.cats2)m.cats2=t.cats2;
 }
-function acceptAllGroups(){
-  for(const d of groupDisagreements()){
-    const m=store.ex[d.name];if(!m)continue;
-    if(d.catalog&&CATS.includes(d.catalog)){
-      m.cat=d.catalog;
-      m.cats2=catalogGroups(m.vid).filter(g=>g!==d.catalog);
-    }
-    m.catRev=true;
-  }
-  save();renderReviewSheet();
+function tidyYes(name){const t=tidyFor(name);if(t)tidyApply(t);save();render();renderReviewSheet();}
+function tidyNo(name){
+  const t=tidyFor(name),m=store.ex[name];
+  if(t){if(t.link)m.vidRev=t.link;if(t.cat)m.catRev=true;}
+  save();render();renderReviewSheet();
 }
+function tidyYesAll(){for(const t of tidyList())tidyApply(t);save();render();renderReviewSheet();}
 function openReviewGroups(){openModal('<div id="mgreview"></div>');renderReviewSheet();}
 function renderReviewSheet(){
   const box=$('mgreview');if(!box)return;
-  const rows=groupDisagreements();
-  if(!rows.length){
-    box.innerHTML='<h2>'+T('rv.title')+'</h2>'+
-      '<div class="card">'+emptyState(T('rv.allAgreed'),T('rv.allAgreedSub'),64)+'</div>';
-    /* re-render the tab/home so the entry point + nudge drop to zero, then close */
-    render();setTimeout(closeModalAnimated,900);return;
+  const all=tidyAll(),hard=all.filter(t=>!t.soft),soft=all.filter(t=>t.soft);
+  if(!all.length){
+    box.innerHTML='<h2>'+T('td.title')+'</h2><div class="card">'+emptyState(T('td.done'),T('td.doneSub'),64)+'</div>';
+    setTimeout(()=>{if($('sheet').querySelector('#mgreview'))closeModalAnimated();},900);return;
   }
-  box.innerHTML='<h2>'+T('rv.title')+'</h2>'+
-    '<p class="tiny muted" style="margin:0 0 8px">'+T('set.reviewDisagree',rows.length,plur('u.exercise',rows.length))+' '+T('rv.acceptOrKeep')+'</p>'+
-    '<button class="btn primary wide" style="margin-bottom:12px" onclick="acceptAllGroups()">'+T('rv.acceptAll',rows.length)+'</button>'+
-    /* F54 (2026-07-07) OWNER SPEC, verbatim: "categories bleed into the keep and
-       accept buttons." Root cause: the old .listrow packed name+chips into a
-       .grow (measured 126px at 375px) with the buttons in a flex:none row — the
-       stored→catalog chips overflowed the column by up to 57px into the buttons.
-       Fix: name on its own full-width line; a second line with the chips left and
-       Keep/Accept right, wrapping the buttons below the chips when tight. No
-       child ever exceeds its parent's box (F56 sweep asserts it at 375px). */
-    '<div class="card" style="padding:6px 14px">'+rows.map(d=>{
-      /* F57: the factual set beyond the suggested primary, as muted context
-         ("also: Back") so the owner can see WHY the catalog groups it there. */
-      const extra=(d.set||[]).filter(g=>g!==d.catalog);
-      return '<div class="mgrev">'+
-        '<div class="mgrev-name">'+esc(d.name)+'</div>'+
-        '<div class="mgrev-line">'+
-          '<div class="mgrev-chips">'+catChip(d.stored)+'<span class="tiny muted">→</span>'+catChip(d.catalog)+'</div>'+
-          '<div class="mgrev-acts">'+
-            '<button class="btn small" data-n="'+esc(d.name)+'" onclick="keepGroup(this.dataset.n)">'+T('rv.keep')+'</button>'+
-            '<button class="btn primary small" data-n="'+esc(d.name)+'" onclick="acceptGroup(this.dataset.n)">'+T('rv.accept')+'</button>'+
-          '</div>'+
-        '</div>'+
-        (extra.length?'<div class="mgrev-also tiny muted">'+T('rv.also')+esc(extra.map(catName).join(', '))+'</div>':'')+
-      '</div>';
-    }).join('')+'</div>';
+  const line=(k,was,now)=>'<p class="small muted">'+k+': '+(was?'<s>'+esc(was)+'</s> → ':'')+'<span>'+esc(now)+'</span></p>';
+  const names=a=>a.length?a.map(catName).join(', '):T('td.none');
+  const row=t=>{
+    const m=store.ex[t.name],dn='data-n="'+esc(t.name)+'"';
+    return '<div class="mgrev"><div class="mgrev-name">'+esc(t.name)+'</div>'+
+      (t.link?line(T('xs.picSteps'),t.was?CAT_BY_ID[t.was].n:T('td.none'),CAT_BY_ID[t.link].n):'')+
+      (t.cat?line(T('xs.primaryGroup'),catName(m.cat),catName(t.cat)):'')+
+      (t.cats2?line(T('xs.alsoWorks'),names(m.cats2||[]),names(t.cats2)):'')+
+      (t.gym?line(T('gym.track'),T('set.off'),T('set.on')):'')+
+      '<div class="mgrev-acts"><button class="btn small" '+dn+' onclick="tidyNo(this.dataset.n)">'+T('td.keep')+'</button>'+
+      '<button class="btn small yes" '+dn+' onclick="tidyYes(this.dataset.n)">'+T('td.change')+'</button></div></div>';
+  };
+  const card=l=>'<div class="card" style="padding:6px 14px">'+l.map(row).join('')+'</div>';
+  box.innerHTML='<h2>'+T('td.title')+'</h2><p class="small muted" style="margin:4px 0 0">'+T('td.sub')+'</p>'+
+    (hard.length?card(hard)+(hard.length>1?'<button class="btn primary wide" onclick="tidyYesAll()">'+T('td.all',hard.length)+'</button>':''):'')+
+    (soft.length?'<h3 class="sech" style="margin:18px 4px 0">'+T('td.soft')+'</h3><p class="small muted" style="margin:2px 4px 0">'+T('td.softSub')+'</p>'+card(soft):'');
 }
 /* line chart with axis labels; pts=[{t:label, y:number}] ascending in time */
 function lineChart(pts,fmtY){
@@ -5688,7 +5698,7 @@ function muscleBalanceCard(){
   const rest=split.slice(6);
   const restPct=rest.reduce((a,x)=>a+x.pct,0);
   for(const {group,pct} of top){
-    h+='<div class="row small" data-g="'+esc(group)+'" onclick="setView(\'exercises\');state.exGroup=this.dataset.g;render()" style="padding:5px 0;cursor:pointer">'+
+    h+='<div class="row small" data-g="'+esc(group)+'" onclick="setView(\'exercises\');state.exf.tab.g=this.dataset.g;render()" style="padding:5px 0;cursor:pointer">'+
       '<span style="width:78px">'+esc(catName(group))+'</span>'+
       '<div class="grow rankbar" style="margin:0"><i style="width:'+Math.max(2,Math.round(pct))+'%;background:'+(CAT_COLORS[group]||CAT_COLORS.Other)+'"></i></div>'+
       '<span class="tiny muted" style="width:38px;text-align:right">'+Math.round(pct)+'%</span></div>';
@@ -5874,7 +5884,7 @@ function countBar(){return !(store.settings&&store.settings.countBar===false);} 
 function barKg(){const b=store.settings&&store.settings.barKg;return (typeof b==='number'&&b>=0&&b<=100)?b:20;}
 function availPlates(){const p=store.settings&&store.settings.plates;return Array.isArray(p)?p.filter(x=>typeof x==='number'&&x>0):DEFAULT_PLATES;}
 /* only barbell lifts get a plate calc — catalog equipment must be 'barbell' */
-function isBarbell(name){const m=store.ex&&store.ex[name];const c=m&&m.vid&&CAT_BY_ID[m.vid];return !!(c&&c.q==='barbell');}
+function isBarbell(name){return exEquip(name)==='barbell';}
 /* Greedy per-side breakdown, biggest-first from the AVAILABLE plates (so with 25 kg off,
    40/side = 20+20 — how lifters actually rack it). Integer hundredths sidestep the 1.25 kg
    float trap. Returns {perSide, plates:[...], leftover, bar} or {belowBar} or null. */
@@ -6530,7 +6540,7 @@ function backupPage(){
     '<p class="small muted" style="margin:12px 0 0">'+T('set.backupSub')+'</p></div>';
 }
 function dataPage(){
-  const dg=groupDisagreements().length;
+  const dg=tidyList().length;
   let h='<div class="card">'+
     '<label class="btn wide" style="margin-bottom:10px">'+T('set.importCsv')+'<input type="file" accept=".csv,text/csv" style="display:none" id="csvfile"></label>'+
     (window.SETT_LOCAL_CSV?'<button class="btn wide" style="margin-bottom:10px" onclick="importBundled()">'+T('set.importBundled')+'</button>':'')+
@@ -6540,8 +6550,8 @@ function dataPage(){
     (imgStatus&&imgStatus.total?'<p class="small muted" style="margin:12px 0 0">'+
       (imgStatus.have>=imgStatus.total?T('set.imgsAll',imgStatus.total/2):T('set.imgsSome',imgStatus.have/2|0,imgStatus.total/2))+'</p>':'')+'</div>';
   // F53: muscle-group review — only when something disagrees
-  if(dg)h+='<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">'+T('set.reviewGroups')+'</h3>'+
-    '<p class="tiny muted" style="margin:4px 0 0">'+T('set.reviewDisagree',dg,plur('u.exercise',dg))+'</p></div>'+
+  if(dg)h+='<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">'+T('td.title')+'</h3>'+
+    '<p class="tiny muted" style="margin:4px 0 0">'+T('td.nudge',nPlur('u.exercise',dg))+'</p></div>'+
     '<span class="chip" style="background:var(--accent-soft);color:var(--accent)">'+dg+'</span></div>'+
     '<button class="btn wide" style="margin-top:12px" onclick="openReviewGroups()">'+T('set.reviewNow')+'</button></div>';
   return h+'<div style="margin-top:20px"><div class="lbl" style="color:var(--bad);margin-bottom:8px">'+T('set.dangerZone')+'</div>'+
@@ -7533,8 +7543,6 @@ function wireInputs(){
       else if(el.dataset.act==='bw'){store.active.bw=el.value===''?null:numv(el.value);save();}
       else if(el.dataset.act==='wstart'){if(el.value)store.active.start=el.value.replace('T',' ');save();}
       else if(el.dataset.act==='wend'){if(el.value)store.active.end=el.value.replace('T',' ');save();}
-      else if(el.dataset.act==='exq'){state.exQuery=el.value;
-        clearTimeout(wireInputs._t);wireInputs._t=setTimeout(()=>{const el2=document.querySelector('[data-act=exq]');if(!el2)return;const pos=el2.selectionStart;render();const el3=document.querySelector('[data-act=exq]');if(el3){el3.focus();el3.setSelectionRange(pos,pos);}},250);}
     });
   });
   document.querySelectorAll('#main [data-rname]').forEach(el=>el.addEventListener('input',()=>{if(state.editRoutine)state.editRoutine.name=el.value;}));
@@ -7546,7 +7554,6 @@ function wireInputs(){
     s[f]=el.value===''?null:(f==='tw'?numv(el.value):parseInt(el.value,10));
   }));
   document.querySelectorAll('#main .draghandle').forEach(h=>{noHoldSelect(h);h.addEventListener('pointerdown',e=>startDrag(e,h));});
-  document.querySelectorAll('#main [data-ex]').forEach(el=>el.onclick=()=>openExercise(el.dataset.ex));
   const csv=$('csvfile');if(csv)csv.onchange=()=>{
     const f=csv.files[0];if(!f)return;
     f.text().then(t=>{const res=importCsv(t);toast(res.msg);render();if(res.ok&&res.added)askSexIfUnset();});
@@ -7807,7 +7814,7 @@ function checkForUpdates(manual){
 let imgStatus=null;
 function libraryImgUrls(){
   const ids=new Set();
-  for(const m of Object.values(store.ex||{}))if(m&&m.vid&&CAT_BY_ID[m.vid])ids.add(m.vid);
+  for(const m of Object.values(store.ex||{}))if(m&&hasPic(m.vid))ids.add(m.vid);
   const out=[];
   for(const id of [...ids].sort())out.push('exercises/'+id+'/0.jpg','exercises/'+id+'/1.jpg');
   return out;
