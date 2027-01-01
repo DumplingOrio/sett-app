@@ -803,7 +803,7 @@ const APP_VERSION='0.9.39';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b1', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -6089,6 +6089,64 @@ function gymDataCard(){
     '<button class="btn wide" onclick="sendGymData()">'+T('fb.dataSend')+'</button>'+
     '<p class="small muted" style="margin:10px 0 0">'+T('fb.dataSub')+'</p></div>';
 }
+/* R36 F112, a TEST: can a notification reach a locked iPhone on time? One button, 90 seconds,
+   and the phone itself measures how late it came (sw.js writes the log, by the phone's own clock).
+   Developer area only, in English only. The rest timer does not use any of this. */
+const BELL_SEC=90, BELL_LS='sett:bell';
+let bellKey=null,bellBusy=false,bellMsg='';
+function bellCard(){
+  if(!INBOX_URL)return '';
+  return '<div class="card"><div class="row"><h3 class="grow">Locked-phone alert test</h3><span class="chip">dev</span></div>'+
+    '<p class="small muted" style="margin:6px 0 12px">Tap, then lock the phone. An alert should come after '+BELL_SEC+' seconds and say how late it was.</p>'+
+    '<button class="btn primary wide" onclick="bellTest()">Alert me in '+BELL_SEC+' seconds</button>'+
+    '<div id="bellout" role="status"></div>'+
+    '<p class="tiny muted" style="margin:10px 0 0">Sends this phone’s notification address and the '+BELL_SEC+' seconds to Sett’s server. The address is deleted when the alert goes out. No workout data.</p></div>';
+}
+function bellRun(){try{const r=JSON.parse(localStorage.getItem(BELL_LS));return r&&typeof r.id==='string'&&Number.isFinite(r.due)?r:null;}catch(e){return null;}}
+function bellSay(m){bellMsg=m;return bellShow();}
+function bellSecs(ms){return (ms/1000).toFixed(1)+' s';}
+function bellLine(x){return fmtClock(nowStr(new Date(x.due)))+' · '+(x.at>=x.due?bellSecs(x.at-x.due)+' late':bellSecs(x.due-x.at)+' early')+' (server '+bellSecs(x.late)+')';}
+async function bellTest(){
+  if(bellBusy)return;
+  if(!('Notification' in window)||!swReg||!swReg.pushManager)return bellSay('Not possible here. It needs Sett opened from the iPhone Home Screen.');
+  bellBusy=true;
+  try{
+    /* first thing after the tap: iOS only shows the question as an answer to a tap */
+    if(await Notification.requestPermission()!=='granted')return await bellSay('Notifications are off for Sett. Turn them on in the iPhone’s Settings → Notifications → Sett.');
+    await bellSay('Getting ready…');
+    if(!bellKey){const r=await fbPost('/v1/bell/key',{});if(!r.ok)throw new Error('server said '+r.status);bellKey=(await r.json()).key;}
+    const key=Uint8Array.from(atob(bellKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    let sub=await swReg.pushManager.getSubscription();
+    const had=sub&&sub.options&&sub.options.applicationServerKey;
+    if(sub&&(!had||new Uint8Array(had).join()!==key.join())){await sub.unsubscribe();sub=null;}
+    if(!sub)sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+    const j=sub.toJSON(),run={id:[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join(''),due:Date.now()+BELL_SEC*1000};
+    const r=await fbPost('/v1/bell',{id:run.id,sec:BELL_SEC,due:run.due,sub:{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth}});
+    if(!r.ok)throw new Error('server said '+r.status);
+    localStorage.setItem(BELL_LS,JSON.stringify(run));
+    setTimeout(bellShow,BELL_SEC*1000+10000);
+    await bellSay('Started. Lock the phone now.');
+  }catch(e){await bellSay('That didn’t start: '+(e&&e.name==='NotAllowedError'?'the iPhone wants one more tap. Try again.':(e&&e.message)||'unknown error'));}
+  finally{bellBusy=false;}
+}
+async function bellShow(){
+  let log=[];
+  try{const r=await (await caches.open('sett-bell')).match('./bell-log');if(r)log=await r.json();}catch(e){}
+  if(!Array.isArray(log))log=[];
+  const run=bellRun();
+  if(run&&log.some(x=>x.id===run.id)){localStorage.removeItem(BELL_LS);bellMsg='';}
+  else if(run&&Date.now()>run.due+8000){
+    /* nothing arrived: ask the server what Apple answered */
+    bellMsg='No alert has arrived yet.';
+    try{const r=await fbPost('/v1/bell/status',{id:run.id});if(r.ok){const a=await r.json();
+      bellMsg+=a.state==='sent'?' Apple accepted it '+bellSecs(a.late)+' after time.':a.state==='none'?' The server no longer has it.':' Server: '+[a.state,a.http,a.why].filter(Boolean).join(' ')+'.';}}
+    catch(e){bellMsg+=' The server can’t be reached.';}
+    if(Date.now()>run.due+3600000)localStorage.removeItem(BELL_LS);
+  }
+  const el=$('bellout');if(!el)return;
+  el.innerHTML=(bellMsg?'<p class="small" style="margin:10px 0 0">'+esc(bellMsg)+'</p>':'')+
+    (log.length?'<p class="small muted" style="margin:10px 0 0">'+log.slice(0,8).map(x=>esc(bellLine(x))).join('<br>')+'</p>':'');
+}
 function feedbackBody(){
   if(INBOX_URL)return inboxBody();
   const all=fbNotes(),unsent=all.filter(n=>!n.sent),sent=all.filter(n=>n.sent);
@@ -6164,7 +6222,7 @@ function renderSettings(){
     setRow('updates','list',T('set.whatsNew'),'v'+APP_VERSION)]);
   // F60c: the hidden Diagnostics card, shown only while dev mode is on.
   // F111: the owner's gym data file (by mail) sits with it, not under Feedback.
-  if(store.settings&&store.settings.devMode)h+=gymDataCard()+renderDiagCard();
+  if(store.settings&&store.settings.devMode){h+=gymDataCard()+bellCard()+renderDiagCard();setTimeout(bellShow,0);}
   // F49/F60c: the version footer — seven taps unlock developer mode.
   h+='<p class="tiny muted" style="text-align:center;margin:20px 0" onclick="devTap()">Sett v'+BUILD_LABEL+'<span> · '+T('set.onlyPhone')+'</span></p>';
   return h;
@@ -7414,7 +7472,7 @@ function autoStopStale(){
   toast(T('toast.autoStop',fmtClock(w.end)));
   return true;
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoStopStale())render();if(!document.hidden)fbWake();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&autoStopStale())render();if(!document.hidden){fbWake();if($('bellout'))bellShow();}});
 /* F109: send what is waiting and look for answers (at most hourly) */
 function fbWake(){if(!INBOX_URL)return;if(fbNotes().some(n=>n.q)||(store.feedbackDel||[]).length)fbSync();fbPoll();}
 window.addEventListener('online',fbWake);

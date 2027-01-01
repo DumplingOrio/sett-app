@@ -4,7 +4,7 @@
    builds of plate calc + consistency were confirmed on device 2026-07-09).
    For an UNCONFIRMED test build, append -bN and leave APP_VERSION untouched
    (sett-change-control confirmed-only law). */
-const CACHE = 'sett-v0.9.39';
+const CACHE = 'sett-v0.9.39-b1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './exercises.js',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 /* S8 (M3 gym-proof, 2026-10-24): exercise photos live in their OWN cache that a
@@ -82,4 +82,28 @@ self.addEventListener('fetch', e => {
           ? caches.match('./index.html')
           : new Response('', { status: 504, statusText: 'offline' }))))
   );
+});
+
+/* R36 F112, a TEST (developer area): an alert from Sett's server. Writes down when it got here
+   by the phone's own clock, and ALWAYS shows something: iOS takes the permission away from an
+   app that receives a push and stays silent. */
+self.addEventListener('push', e => {
+  const at = Date.now(); let d = {};
+  try { d = e.data.json() || {}; } catch (err) { /* unreadable: still show it */ }
+  const ok = typeof d.id === 'string' && Number.isFinite(d.due) && Number.isFinite(d.late);
+  const off = ok ? (at - d.due) / 1000 : 0;
+  e.waitUntil(Promise.all([
+    self.registration.showNotification('Rest is over', { body: ok ? 'Test: ' + Math.abs(off).toFixed(1) + ' s ' + (off < 0 ? 'early' : 'late') : 'Test alert', tag: 'sett-rest', icon: 'icon-192.png' }),
+    ok ? bellNote({ id: d.id, due: d.due, late: d.late, at }).catch(() => {}) : null
+  ]));
+});
+async function bellNote(x) {
+  const c = await caches.open('sett-bell'), r = await c.match('./bell-log');
+  let log = []; try { if (r) log = await r.json(); } catch (err) { /* damaged: start over */ }
+  await c.put('./bell-log', new Response(JSON.stringify([x].concat(Array.isArray(log) ? log : []).slice(0, 20))));
+}
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then(w => w.length ? w[0].focus() : self.clients.openWindow('./')));
 });
