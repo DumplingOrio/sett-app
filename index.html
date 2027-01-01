@@ -750,6 +750,39 @@
      own line directly under the name — same spot on every row, any name length. */
   .wktitle .nm{display:block; font-weight:700; overflow-wrap:anywhere;}
   .wktitle .gymtag{margin:3px 0 1px;}
+  /* F113: the Log's search, chips, month calendar and rows */
+  .lgsearch{position:relative; margin:8px 0;}
+  .lgsearch>.ico{position:absolute; left:13px; top:13px; color:var(--muted); pointer-events:none;}
+  .lgsearch input{width:100%; height:44px; font-size:16px; padding:0 44px 0 40px; border-radius:12px; background:var(--card); -webkit-appearance:none; appearance:none;}
+  .lgsearch input::-webkit-search-cancel-button{display:none;}
+  .lgsearch .iconbtn{position:absolute; right:3px; top:3px; font-size:14px;}
+  .lgsearch .iconbtn[hidden]{display:none;}
+  .lgchips{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px 0 10px;}
+  .lgchips::-webkit-scrollbar{display:none;}
+  .lgchips button{flex:none; max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:8px 14px; border-radius:99px;
+    border:1px solid var(--line); color:var(--muted); font-size:13px; font-weight:600;}
+  .lgchips button.on{background:var(--accent); border-color:var(--accent); color:#18100a;}
+  .lgcal{padding:8px 10px 12px; margin-top:0;}
+  .lgcal .iconbtn{width:44px; height:44px;}
+  .lgcal .iconbtn:disabled{opacity:.25;}
+  .lggrid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; text-align:center;}
+  .lggrid .wd{font-size:12px; color:var(--muted);}
+  .lgday{height:46px; padding:0; border-radius:12px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; font-size:14px; color:var(--muted);}
+  .lgday.has{background:var(--card2); color:var(--text); font-weight:700;}
+  .lgday.today{color:var(--accent);}
+  .lgday.sel{outline:2px solid var(--accent); outline-offset:-2px;}
+  .lgdots{display:inline-flex; gap:3px; height:6px; flex:none;}
+  .lgdots i{width:6px; height:6px; border-radius:50%;}
+  .lgleg{display:flex; flex-wrap:wrap; gap:4px 12px; padding:12px 4px 0; font-size:12px; color:var(--muted);}
+  .lgleg span{display:inline-flex; align-items:center; gap:5px;}
+  .lgrow{align-items:flex-start;}
+  .swipe+.swipe .lgrow{border-top:1px solid var(--line);}
+  .lgrow>.lgdots{position:absolute; right:4px; top:21px;}
+  .lgrow .nm{padding-right:42px;}
+  .lgex{font-size:13px; line-height:1.4; margin:2px 0; overflow-wrap:anywhere; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+  .lgrec{display:flex; align-items:flex-start; gap:4px; font-size:13px; color:#ffd166;}
+  .lgrec .ico{flex:none; margin-top:3px;}
+  .lgrec span{min-width:0; overflow-wrap:anywhere;}
   .gymchips{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 10px;}
   .gymchips button{padding:5px 11px; border-radius:99px; background:var(--card2); border:1px solid var(--line);
     color:var(--muted); font-size:12px; font-weight:700;}
@@ -803,7 +836,7 @@ const APP_VERSION='0.9.39';
 /* Test-build suffix: 'bN' while sw.js CACHE is sett-vX.Y.Z-bN, '' on a confirmed
    release (REG 174 keeps the two equal). Shown in the footer and stamped on
    feedback, so a report says exactly which build it came from. */
-const BUILD='b1', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
+const BUILD='b2', BUILD_LABEL=APP_VERSION+(BUILD?'-'+BUILD:'');
 /* Changelog convention (2026-07-08, owner ask): a version only gets an entry once
    its change is CONFIRMED working on device. Internal/fix-attempt bumps (needed for
    the service-worker cache to update) do NOT get a changelog line — otherwise the
@@ -1302,6 +1335,8 @@ const STRINGS={
     'log.noneTitle':'No workouts yet',
     'log.noneSub':'The sett is empty. Time to lift. Start one above, pick a routine under <b>Routines</b>, or import a RepCount CSV in <b>Settings</b>.',
     'log.workout':'Workout',
+    'log.search':'Exercise, routine or gym','log.clear':'Clear search','log.all':'All','log.records':'Records',
+    'log.prev':'Earlier month','log.next':'Later month','log.noMatch':'No workouts match','log.noMonth':'No workouts this month','log.earlier':'Earlier: {0}',
     // Routines
     'rt.newRoutine':'＋ New routine','rt.yourRoutines':'Your routines','rt.savedTargets':'saved · with targets',
     'rt.editRoutine':'Edit routine','rt.deleteRoutine':'Delete routine',
@@ -1586,6 +1621,8 @@ const STRINGS={
     'log.noneTitle':'Ingen økter ennå',
     'log.noneSub':'Settet er tomt. På tide å løfte. Start en over, velg en rutine under <b>Rutiner</b>, eller importer en RepCount-CSV i <b>Innstillinger</b>.',
     'log.workout':'Økt',
+    'log.search':'Øvelse, rutine eller treningssted','log.clear':'Tøm søket','log.all':'Alle','log.records':'Rekorder',
+    'log.prev':'Tidligere måned','log.next':'Senere måned','log.noMatch':'Ingen økter passer','log.noMonth':'Ingen økter denne måneden','log.earlier':'Tidligere: {0}',
     'rt.newRoutine':'＋ Ny rutine','rt.yourRoutines':'Dine rutiner','rt.savedTargets':'lagret · med mål',
     'rt.editRoutine':'Rediger rutine','rt.deleteRoutine':'Slett rutine',
     'rt.noneTitle':'Ingen rutiner ennå',
@@ -2547,7 +2584,7 @@ function closestRankUp(){
 }
 
 /* ============================== state & render ============================== */
-const state={view:'home', exQuery:'', exGroup:null, editRoutine:null, pickTarget:null, mgFrame:'week', statFrame:'month', statBarPin:null, setSection:null};   /* F39: muscle-group timeframe, transient. F52: exGroup = selected muscle-group tile (null = tiles landing), transient. F67: statFrame = global Stats timeframe (transient). F66: setSection = the one open Settings accordion (null = all collapsed, transient). R21 (audit 2026-07-08 D): pickTarget=null means "no pick flow armed" — only openPicker arms it, closeModal disarms it; a default of 'active' made a library-context create silently append to a live workout. */
+const state={view:'home', exQuery:'', exGroup:null, editRoutine:null, pickTarget:null, mgFrame:'week', statFrame:'month', statBarPin:null, setSection:null, logQ:'', logF:'', logMonth:null, logDay:0};   /* F39: muscle-group timeframe, transient. F52: exGroup = selected muscle-group tile (null = tiles landing), transient. F67: statFrame = global Stats timeframe (transient). F66: setSection = the one open Settings accordion (null = all collapsed, transient). R21 (audit 2026-07-08 D): pickTarget=null means "no pick flow armed" — only openPicker arms it, closeModal disarms it; a default of 'active' made a library-context create silently append to a live workout. */
 const NAV=['home','log','routines','stats','exercises'];   /* F35: Stats before Exercises. F49: More dropped — five tabs. */
 const TITLES={home:'Home', log:'Log', routines:'Routines', exercises:'Exercises', stats:'Stats', settings:'Settings'};
 /* F49 (2026-07-07): the install card on Home and the version/install text moved
@@ -2653,6 +2690,8 @@ const ICO={
   /* weight plate seen face-on — outer rim + centre hole (plate calculator, 2026-07-09) */
   plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5.5H4.5a3.5 3.5 0 0 0 3.800 4M16 5.5h3.500a3.5 3.5 0 0 1-3.800 4M12 13v5M8.500 20h7"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
   /* speech bubble — the feedback inbox (R29) */
   chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
 };
@@ -2713,6 +2752,7 @@ function setView(v){
   /* F52: leaving Exercises drops the selected group + search so the tab always
      re-lands on the muscle-group tiles (the intended "overview" home). */
   if(state.view==='exercises'&&v!=='exercises'){state.exGroup=null;state.exQuery='';}
+  if(state.view==='log'&&v!=='log'){state.logQ='';state.logF='';state.logMonth=null;state.logDay=0;}   /* F113: the Log always re-opens on the newest month */
   /* F60b: per-day screen-open counter (O(1), silent, own persistence). Only the
      five main tabs + settings are named screens; the counter name is the view
      key, never any workout content. */
@@ -2937,38 +2977,108 @@ function renderHome(){
 }
 
 /* ============================== LOG view ============================== */
-/* LOG = history of past workouts (active workout takes over when in progress) */
+/* LOG = history of past workouts (active workout takes over when in progress).
+   F113 (2027-01-01, owner picked sketch 1 "Calendar": "Looks the most legible"):
+   search + chips + a month calendar with muscle-group dots; the list under it is
+   the shown month (or the tapped day). All of it is view state, nothing is stored. */
 function renderLog(){
   if(store.active)return renderActive();
   let h='<button class="btn primary wide" style="margin:4px 0 6px" onclick="startWorkout()">'+T('log.startEmpty')+'</button>';
   if(!store.workouts.length)
     return h+'<div class="card">'+emptyState(T('log.noneTitle'),T('log.noneSub'))+'</div>';
-  h+='<p class="tiny muted" style="margin:2px 4px 0">'+weekSummary()+'</p>';
-  return h+historyList();
+  const chip=(f,label)=>'<button data-lf="'+esc(f)+'" class="'+(state.logF===f?'on':'')+'" aria-pressed="'+(state.logF===f)+'" onclick="logFilter(this.dataset.lf)">'+esc(label)+'</button>';
+  h+='<div class="lgsearch">'+ico('search',18)+'<input id="logq" type="search" enterkeyhint="search" autocomplete="off" aria-label="'+T('log.search')+'" placeholder="'+T('log.search')+'" value="'+esc(state.logQ)+'" oninput="logSearch(this.value)">'+
+    '<button id="logqx" class="iconbtn" aria-label="'+T('log.clear')+'" onclick="logClear()"'+(state.logQ?'':' hidden')+'>✕</button></div>'+
+    '<div class="lgchips" id="logchips">'+chip('',T('log.all'))+chip('*rec',T('log.records'))+logRoutines().map(r=>chip('r:'+r,r)).join('')+'</div>';
+  return h+'<div id="logbody">'+logBody()+'</div>';
 }
 /* F99: the gym pill for a saved workout ('' when untagged or the gym was deleted) */
 function gymTagHtml(w){const n=w&&w.gym?gymName(w.gym):'';return n?'<span class="gymtag">'+ico('pin')+'<span>'+esc(n)+'</span></span>':'';}
-function historyList(){
-  const perMonth={};
-  for(const w of store.workouts)perMonth[monthKey(w.start)]=(perMonth[monthKey(w.start)]||0)+1;
-  let h='',curMonth='';
-  for(const w of store.workouts){
-    const mk=monthKey(w.start);
-    if(mk!==curMonth){if(curMonth)h+='</div>';curMonth=mk;
-      h+='<div class="row" style="margin:18px 4px 4px"><h3 class="grow" style="font-size:14px;color:var(--muted)">'+fmtMonth(w.start)+'</h3>'+
-         '<span class="tiny muted">'+nPlur('u.workout',perMonth[mk])+'</span></div><div class="card" style="padding:4px 14px">';}
-    const nsets=w.entries.reduce((t,e)=>t+e.sets.length,0);
-    const vol=w.entries.reduce((t,e)=>t+e.sets.reduce((x,s)=>x+(statSet(s)?setVol(s):0),0),0);   // F26: warmups out of volume by default
-    h+='<div class="swipe" data-swipe="wk">'+
-      '<button class="swipe-act del" aria-label="'+T('dw.deleteBtn')+'" title="'+T('ws.delete')+'" data-id="'+esc(w.id)+'" onclick="swipeDeleteWorkout(this.dataset.id)">'+ico('trash')+'</button>'+
-      '<div class="swipe-fg listrow" onclick="openWorkout(\''+esc(w.id)+'\')">'+dateBadge(w.start)+
-      '<div class="grow" style="min-width:0"><div class="wktitle"><span class="nm">'+esc(w.routine||T('log.workout'))+'</span>'+(gymTagHtml(w)?'<div>'+gymTagHtml(w)+'</div>':'')+'</div>'+
-      '<div class="tiny muted">'+nPlur('u.exercise',w.entries.length)+' · '+nPlur('u.set',nsets)+' · '+fmtDur(w.start,w.end)+'</div></div>'+
-      '<div class="right small"><div style="font-weight:700">'+fmtNum(vol)+' kg</div></div></div></div>';
+/* the routine names you use most, for the chips */
+function logRoutines(){
+  const n={};for(const w of store.workouts){const r=(w.routine||'').trim();if(r)n[r]=(n[r]||0)+1;}
+  return Object.keys(n).sort((a,b)=>n[b]-n[a]).slice(0,8);
+}
+/* workout start → the records set in it, best per exercise. Same rule as the Stats
+   tab, minus the first time you ever do an exercise (that would mark everything). */
+function logRecords(){
+  const m={};
+  for(const r of recordEvents())if(r.prev!=null)(m[r.date]=m[r.date]||{})[r.name]=r;
+  return m;
+}
+/* muscle groups trained, most sets first */
+function logGroups(ws){
+  const n={};for(const w of ws)for(const e of w.entries)if(e.sets.length){const c=(store.ex[e.name]||{}).cat||'Other';n[c]=(n[c]||0)+e.sets.length;}
+  return Object.keys(n).sort((a,b)=>n[b]-n[a]);
+}
+function logDots(groups){return '<span class="lgdots">'+groups.slice(0,4).map(c=>'<i style="background:'+(CAT_COLORS[c]||CAT_COLORS.Other)+'"></i>').join('')+'</span>';}
+function logHits(recs){
+  const q=state.logQ.trim().toLowerCase(),f=state.logF;
+  return store.workouts.filter(w=>(!f||(f==='*rec'?!!recs[w.start]:'r:'+(w.routine||'').trim()===f))&&
+    (!q||[w.routine||T('log.workout'),gymName(w.gym),...w.entries.map(e=>e.name+'\n'+machName(e.mach))].join('\n').toLowerCase().includes(q)));
+}
+const shiftMonth=(mk,n)=>{const d=new Date(+mk.slice(0,4),+mk.slice(5,7)-1+n,1);return d.getFullYear()+'-'+pad2(d.getMonth()+1);};
+/* calendar + list. Without a filter the arrows step month by month; with one they
+   jump straight to the next month that has a match. */
+function logBody(){
+  const recs=logRecords(),hits=logHits(recs),filtered=!!(state.logF||state.logQ.trim());
+  const nowMk=monthKey(nowStr()),all=store.workouts,newest=monthKey(all[0].start),oldest=monthKey(all[all.length-1].start);
+  const mk=state.logMonth||(hits.length?monthKey(hits[0].start):newest);
+  const inM=hits.filter(w=>monthKey(w.start)===mk);
+  const older=hits.find(w=>monthKey(w.start)<mk),newer=hits.filter(w=>monthKey(w.start)>mk).pop();
+  const last=newest>nowMk?newest:nowMk;
+  const prev=filtered?(older?monthKey(older.start):''):(mk>oldest?shiftMonth(mk,-1):'');
+  const next=filtered?(newer?monthKey(newer.start):''):(mk<last?shiftMonth(mk,1):'');
+  const byDay={};for(const w of inM){const d=+w.start.slice(8,10);(byDay[d]=byDay[d]||[]).push(w);}
+  const day=byDay[state.logDay]?state.logDay:0;
+  const title=monthName(+mk.slice(5,7)-1)+' '+mk.slice(0,4);
+  const arrow=(to,lab,turn)=>'<button class="iconbtn" aria-label="'+T(lab)+'" data-mk="'+to+'" onclick="logGo(this.dataset.mk)"'+(to?'':' disabled')+'><span style="display:flex;transform:rotate('+turn+'deg)">'+ico('chevron',20)+'</span></button>';
+  let h='<div class="card lgcal"><div class="row">'+arrow(prev,'log.prev',90)+'<b class="grow" style="text-align:center">'+title+'</b>'+arrow(next,'log.next',-90)+'</div><div class="lggrid">';
+  for(let i=1;i<8;i++)h+='<span class="wd">'+dayName(i%7)[0]+'</span>';
+  const y=+mk.slice(0,4),m=+mk.slice(5,7),pad=(new Date(y,m-1,1).getDay()+6)%7,len=new Date(y,m,0).getDate(),today=nowStr().slice(0,10);
+  for(let i=0;i<pad;i++)h+='<span></span>';
+  for(let d=1;d<=len;d++){
+    const ws=byDay[d],cls=(mk+'-'+pad2(d)===today?' today':'')+(day===d?' sel':'');
+    h+=ws?'<button class="lgday has'+cls+'" aria-pressed="'+(day===d)+'" aria-label="'+logDate(d,m)+', '+esc(ws.map(w=>w.routine||T('log.workout')).join(', '))+'" onclick="logDay('+d+')">'+d+logDots(logGroups(ws))+'</button>'
+      :'<span class="lgday'+cls+'">'+d+'<span class="lgdots"></span></span>';
   }
-  if(curMonth)h+='</div>';
+  h+='</div>';
+  const groups=logGroups(inM);
+  if(groups.length)h+='<div class="lgleg">'+groups.map(c=>'<span>'+logDots([c])+esc(catName(c))+'</span>').join('')+'</div>';
+  const list=day?byDay[day]:inM;
+  h+='</div><div class="row" style="margin:16px 4px 6px" aria-live="polite"><h3 class="grow" style="font-size:14px">'+(day?logDate(day,m):title)+'</h3><span class="tiny muted">'+nPlur('u.workout',list.length)+'</span></div>';
+  h+=list.length?'<div class="card" style="padding:4px 14px">'+list.map(w=>logRow(w,recs[w.start])).join('')+'</div>'
+    :'<p class="muted small" style="text-align:center;padding:14px 0">'+(filtered?T('log.noMatch'):T('log.noMonth'))+'</p>';
+  if(!day&&older){const ok=monthKey(older.start);
+    h+='<button class="btn wide" style="margin-top:10px" data-mk="'+ok+'" onclick="logGo(this.dataset.mk,1)">'+T('log.earlier',fmtMonth(older.start))+' · '+hits.filter(w=>monthKey(w.start)===ok).length+'</button>';}
   return h;
 }
+const logDate=(d,m)=>lang()==='no'?d+'. '+monthName(m-1).toLowerCase():d+' '+monthName(m-1);
+function logRow(w,recs){
+  const vol=w.entries.reduce((t,e)=>t+e.sets.reduce((x,s)=>x+(statSet(s)?setVol(s):0),0),0);   // F26: warmups out of volume by default
+  const q=state.logQ.trim().toLowerCase(),hit=n=>q&&n.toLowerCase().includes(q)?0:1;
+  const names=[...new Set(w.entries.map(e=>e.name))].sort((a,b)=>hit(a)-hit(b));   // what you searched for comes first
+  const rs=Object.values(recs||{}),dur=fmtDur(w.start,w.end);
+  return '<div class="swipe" data-swipe="wk">'+
+    '<button class="swipe-act del" aria-label="'+T('dw.deleteBtn')+'" title="'+T('ws.delete')+'" data-id="'+esc(w.id)+'" onclick="swipeDeleteWorkout(this.dataset.id)">'+ico('trash')+'</button>'+
+    '<div class="swipe-fg listrow lgrow" data-id="'+esc(w.id)+'" onclick="openWorkout(this.dataset.id)">'+dateBadge(w.start)+
+    '<div class="grow" style="min-width:0"><div class="wktitle"><span class="nm">'+esc(w.routine||T('log.workout'))+'</span>'+(gymTagHtml(w)?'<div>'+gymTagHtml(w)+'</div>':'')+'</div>'+
+    (names.length?'<div class="lgex">'+esc(names.join(', '))+'</div>':'')+
+    rs.slice(0,2).map((r,i)=>'<div class="lgrec">'+ico('trophy',13)+'<span>'+esc(r.name)+' '+(r.kind==='e1'?fmtW(r.w)+' kg × '+r.r:r.r+' '+T('u.rep'))+(i===1&&rs.length>2?' +'+(rs.length-2):'')+'</span></div>').join('')+
+    '<div class="tiny muted">'+(dur?dur+' · ':'')+fmtNum(vol)+' kg</div></div>'+
+    logDots(logGroups([w]))+'</div></div>';
+}
+function logRefresh(){
+  closeSwipe();
+  const b=$('logbody');if(b)b.innerHTML=logBody();
+  const x=$('logqx');if(x)x.hidden=!state.logQ;
+  document.querySelectorAll('#logchips button').forEach(c=>{const on=c.dataset.lf===state.logF;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);});
+}
+function logSearch(v){state.logQ=v;state.logMonth=null;state.logDay=0;clearTimeout(logSearch._t);logSearch._t=setTimeout(logRefresh,150);}
+function logClear(){const i=$('logq');if(i)i.value='';state.logQ='';state.logMonth=null;state.logDay=0;logRefresh();}
+function logFilter(f){state.logF=f;state.logMonth=null;state.logDay=0;logRefresh();}
+function logGo(mk,top){if(!mk)return;state.logMonth=mk;state.logDay=0;logRefresh();if(top){const m=$('main');if(m)m.scrollTop=0;}}
+function logDay(d){state.logDay=state.logDay===d?0:d;logRefresh();}
 /* ROUTINES = start a workout: empty, from your own history, or a popular split */
 function renderRoutines(){
   if(state.editRoutine)return renderRoutineEditor();
@@ -5050,11 +5160,11 @@ function recordEvents(){
         if(s.w!=null&&s.w>0){
           const v=epley(s.w,s.r);
           if(v!=null&&v>0&&(bestE1[nm]==null||v>bestE1[nm])){
-            out.push({name:nm,kind:'e1',val:v,prev:bestE1[nm]??null,date:w.start});bestE1[nm]=v;
+            out.push({name:nm,kind:'e1',val:v,prev:bestE1[nm]??null,date:w.start,w:s.w,r:s.r});bestE1[nm]=v;
           }
         }else if(s.r){
           if(bestReps[nm]==null||s.r>bestReps[nm]){
-            out.push({name:nm,kind:'reps',val:s.r,prev:bestReps[nm]??null,date:w.start});bestReps[nm]=s.r;
+            out.push({name:nm,kind:'reps',val:s.r,prev:bestReps[nm]??null,date:w.start,w:null,r:s.r});bestReps[nm]=s.r;
           }
         }
       }
