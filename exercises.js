@@ -70,6 +70,8 @@ Body Saw|body only|abdominals|shoulders|sliding plank|Get into a forearm plank w
 Garhammer Raise|body only|abdominals|forearms||Hang from a bar with your knees pulled up level with your hips. / Curl your hips up and bring your knees towards your chest. / Lower only until your thighs are level again. / Keep the movement short, so your stomach never rests.
 Windshield Wiper|body only|abdominals|lats,forearms|hanging windshield wiper|Hang from a bar and lift your legs until they point up. / Lower them to one side with control. / Bring them back up and over to the other side. / Keep your shoulders still. Bend your knees to make it easier.
 Rotary Torso Machine|machine|abdominals||rotary torso,torso rotation machine,oblique|Sit in the machine and set how far you want to turn. / Hold the handles or pads with your chest up. / Turn slowly with your stomach, not your arms. / Return with control. Do all reps, then switch sides.
+Reverse-Grip Incline Smith Press|machine|chest|triceps,shoulders,biceps|reverse incline smith press,reverse grip incline bench press,reverse grip incline press|Set a bench to a low incline in a Smith machine, with the bar above your upper chest. / Take the bar with your palms facing your face, about shoulder-width apart, and wrap your thumbs around it. / Unlock the bar and lower it to your upper chest with your elbows close to your sides. / Press up until your arms are straight, then lock the bar again after the last rep.
+Crossbody Dumbbell Raise|dumbbell|chest|shoulders|crossbody raise,cross body dumbbell raise,low to high dumbbell fly|Stand tall with a light dumbbell at your side, palm facing forward. / Raise it up and across your body with your elbow slightly bent, until your hand is in front of your opposite shoulder. / Squeeze your chest for a second at the top. / Lower slowly. Do all reps, then switch arms. Light weight works well as a chest warm-up.
 Bird Dog|body only|lower back|abdominals,glutes||Get on your hands and knees with a flat back. / Reach one arm forward and the opposite leg back. / Hold for a second without turning your hips. / Return and switch sides.
 `.trim().split('\n')){
   const f=line.split('|'),L=s=>s?s.split(','):[];
@@ -100,6 +102,7 @@ window.SETT_WORDS={
   'One-Arm_Dumbbell_Row':['dumbbell row','single arm dumbbell row']
 };
 })();
-/* these two used to point at the closest lift with a picture */
+/* these used to point at the closest lift with a picture */
+delete window.SETT_ALIAS['Crossbody Dumbbell Raise'];
 delete window.SETT_ALIAS['Bayesian curl'];
 delete window.SETT_ALIAS['Cable Lateral Raise'];
